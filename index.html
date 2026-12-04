@@ -286,7 +286,7 @@ small.ifecha{display:block!important;margin-top:3px;font-size:12px}
 .qbox{background:none;border:0;color:inherit;padding:0;cursor:pointer;transition:opacity .45s;display:block;width:100%}.qbox.fade{opacity:0}
 .mus{display:flex;gap:6px;align-items:center}.musa{flex:1;display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-height:60px}
 .musi{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background-color:var(--night);color:#e2b86f;flex:none}.musa b{display:block;font-weight:500}.musa small{color:var(--mut)}
-.page-flora::before{background-image:linear-gradient(rgba(10,12,18,.38),rgba(10,12,18,.58)),url('bg/flora.webp')}.page-mito::before{background-image:linear-gradient(rgba(10,12,18,.38),rgba(10,12,18,.58)),url('bg/mito.webp')}.page-poli::before{background-image:linear-gradient(rgba(10,12,18,.38),rgba(10,12,18,.58)),url('bg/poli.webp'),url('data:image/webp;base64,UklGRq4BAABXRUJQVlA4IKIBAACQEQCdASo8AFoAPsFSnEynpSKiO/edUPAYCWUAw2isOW4EBqYY/wpSq/6fOvVurbp6tUfjzVse1NnnuUcftclUUlA7vpUW34RAWX9JgIG2xZEX8qmI4IaNUcDPmlWcx3rXGMmYZtIY7viEEMUNhEDxbyB7NrgjoKxx3/CzJq6XIDY/m5F6bZ34ybSG6OAHG20ZWrQIAAD+7EuCZYa5DyjcWa/ly+g8j6ob2UCUuwlUFFr63DnsyFo6q8xVGSv1QvQY2yhLT8IIR0lfavRT2FfzdAzS9eJaHldGLS1WWn+eo4pGx0QBwigcLz7aXOwJlhyZe2fVtjhnXnISL/kH00HTVfuSfmVbCoKitAt/r8NZR/AnBcv6aJ0z89qc09Y6LrlrVJzwYPG9ZVszN9c7ppU7RIvrHKSwr3qhdjLVQYdmgB/bHTcqJ2H/HnMjAVOnP/TNURGqglawxs3yGzoXwyowqd3wXuCYLgrERBA/x12DAZ8dK2eEyPURC4xcXmCKTYgY5VN4mJiLGEzNJ4GqHsPmGyuwtFbZJXov3PexZIhrH+AA')}.page-lengua::before{background-image:linear-gradient(rgba(10,12,18,.14),rgba(10,12,18,.38)),url('bg/lengua.webp')}
+.page-flora::before{background-image:linear-gradient(rgba(10,12,18,.38),rgba(10,12,18,.58)),url('bg/flora.webp')}.page-mito::before{background-image:linear-gradient(rgba(10,12,18,.38),rgba(10,12,18,.58)),url('bg/mito.webp')}.page-poli::before{background-image:linear-gradient(rgba(10,12,18,.38),rgba(10,12,18,.58)),url('bg/poli.webp')}.page-lengua::before{background-image:linear-gradient(rgba(10,12,18,.14),rgba(10,12,18,.38)),url('bg/lengua.webp')}
 .etb{display:flex;gap:2px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:53px;z-index:4;background:var(--paper);scrollbar-width:none}.etb .btn{min-width:38px;min-height:36px;padding:4px 8px;font-size:15px;white-space:nowrap}.etsep{width:1px;height:22px;background:var(--line);margin:0 6px;flex:none}.hl{background:color-mix(in srgb,var(--gold) 40%,transparent);padding:0 3px;border-radius:3px}
 @media(max-width:760px){.etb{top:105px}}
 .busq{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--card)}.busq input{flex:1;min-width:120px;min-height:38px}
@@ -640,6 +640,17 @@ body.con-lector #mpag,body.foco #mpag{display:none}
   .page-flora::before{background-image:linear-gradient(rgba(10,12,18,.3),rgba(10,12,18,.5)),url('bg/h/flora.webp')}
 }
 </style>
+<style id="fondos-otto-3">
+.page-gene::before{background-image:linear-gradient(rgba(10,12,18,.38),rgba(10,12,18,.58)),url('bg/gene.webp')}
+.page-planos::before{background-image:linear-gradient(rgba(10,12,18,.38),rgba(10,12,18,.58)),url('bg/planos.webp')}
+.page-fuentes::before{background-image:linear-gradient(rgba(10,12,18,.38),rgba(10,12,18,.58)),url('bg/fuentes.webp')}
+@media (min-width:761px) and (orientation:landscape){
+  .page-gene::before{background-image:linear-gradient(rgba(10,12,18,.3),rgba(10,12,18,.5)),url('bg/h/gene.webp')}
+  .page-planos::before{background-image:linear-gradient(rgba(10,12,18,.3),rgba(10,12,18,.5)),url('bg/h/planos.webp')}
+  .page-fuentes::before{background-image:linear-gradient(rgba(10,12,18,.3),rgba(10,12,18,.5)),url('bg/h/fuentes.webp')}
+  .page-poli::before{background-image:linear-gradient(rgba(10,12,18,.38),rgba(10,12,18,.58)),url('bg/h/poli.webp')}
+}
+</style>
 </head>
 <body>
 <div id="top"></div>
@@ -778,7 +789,7 @@ function render(){if(DR&&DR.on){DR.pend=1;return}
   $('#top').style.display=V.sec==='inicio'?'none':'';$('#top').innerHTML=`${STAR}<span class="booklbl sp" style="margin:0;font-size:15px">${esc((get(V.libro)||{}).titulo)}</span><button class="btn sm ghost" style="color:var(--nink)" data-act="menu" aria-label="Más">⋯</button>`;
   $('#tabbar').innerHTML=SECS.map(([k,t])=>`<button class="nv" data-act="sec" data-v="${k}" aria-current="${V.sec===k}">${TABICO[k]&&embSrc(TABICO[k])?`<img class="tico" src="${esc(embSrc(TABICO[k]))}" alt="">`:''}<span>${t}</span></button>`).join('');
   const L=get(V.libro),M=get(L.mundoId)||{id:L.mundoId,nombre:''};
-  const SUBBG={lugares:'page-lugares',cronologia:'page-crono',lengua:'page-lengua',flora:'page-flora',mitologia:'page-mito',politica:'page-poli'};const pageBg=()=>V.sec==='plotear'?(V.sub.plotear==='piedras'?'page-piedras':'page-taller'):V.sec==='mundo'?(SUBBG[V.sub.mundo]||'page-mar'):'';const f={inicio:rInicio,escribir:rEscribir,leer:rLeer,clima:rClima,plotear:rPlotear,mundo:rMundo,citas:rCitas,propuestas:rProps}[V.sec]||rEscribir;
+  const SUBBG={lugares:'page-lugares',cronologia:'page-crono',lengua:'page-lengua',flora:'page-flora',mitologia:'page-mito',politica:'page-poli',genealogias:'page-gene',planos:'page-planos',fuentes:'page-fuentes'};const pageBg=()=>V.sec==='plotear'?(V.sub.plotear==='piedras'?'page-piedras':'page-taller'):V.sec==='mundo'?(SUBBG[V.sub.mundo]||'page-mar'):'';const f={inicio:rInicio,escribir:rEscribir,leer:rLeer,clima:rClima,plotear:rPlotear,mundo:rMundo,citas:rCitas,propuestas:rProps}[V.sec]||rEscribir;
   const pb=pageBg();main.innerHTML=pb?`<div class="pagebg ${pb}">${f(L,M)}</div>`:f(L,M);
   if(V.sec==='escribir'){const ed=$('#ed'),e=get(V.escena);if(ed&&e)ed.innerHTML=clean(e.texto);updWc();if(V.folio){setTimeout(()=>{folioSetup();folioInfo()},0)}}
   if($('#fig'))drawMap();
@@ -1109,7 +1120,7 @@ function rPiedras(M){const xs=semillasSaga(M),LS=libsOf(M.id);const capN=id=>{co
 function rPlotear(L,M){const s=V.sub.plotear||'';
   const ps=persOf(M.id),nrel=ps.reduce((a,p)=>a+(p.relaciones||[]).length,0),caps=capsOf(L.id),nesc=all('escena').filter(e=>e.libroId===L.id).length,nsin=['sin1','sin2','sin3'].filter(f=>String(L[f]||'').trim()).length;
   const T=[['sinopsis','Sinopsis',nsin+' de 3','Una frase, un párrafo y la larga'],['escaleta','Escaleta',caps.length+' cap. · '+nesc+' esc.','Relato y escenas en orden'],['personajes','Personajes',ps.length,'Fichas y facciones'],['relaciones','Relaciones',nrel,'Los vínculos en el tiempo'],['citas','Citas',all('cita').filter(c=>c.mundoId===M.id).length,'Las frases que no quieres perder'],['ideas','Ideas',all('idea').filter(x=>x.mundoId===M.id&&!x.hecha).length,'Lo que apuntas al vuelo']];
-  if(!s)return sechero('plotear','Despacho',L.titulo,M.embRel)+`<div class="body">${libSw(L)}<nav class="tlist" aria-label="Secciones del taller">${T.map(([k,n,c,d])=>`<button class="tli" data-act="sub" data-v="${k}"><b>${esc(n)}</b><small>${esc(d)}</small><span class="tcnt">${esc(c)}</span></button>`).join('')}</nav></div>`;
+  if(!s)return sechero('plotear','Despacho de don Rafael',L.titulo,M.embRel)+`<div class="body">${libSw(L)}<nav class="tlist" aria-label="Secciones del taller">${T.map(([k,n,c,d])=>`<button class="tli" data-act="sub" data-v="${k}"><b>${esc(n)}</b><small>${esc(d)}</small><span class="tcnt">${esc(c)}</span></button>`).join('')}</nav></div>`;
   let b='';
   if(s==='sinopsis')b=`<div class="stack" style="max-width:760px">${[['sin1','En una frase','La premisa, como se la dirías a una agente en un ascensor.',2],['sin2','En un párrafo','Para cartas de presentación y contracubierta.',5],['sin3','Larga','La historia completa, final incluido.',16]].map(([f,t,h,r])=>`<label class="sinbox"><span class="sinh"><b>${t}</b><small>${h}</small></span><textarea class="auto" rows="${r}" data-id="${esc(L.id)}" data-f="${f}">${esc(L[f])}</textarea></label>`).join('')}</div>`;
   if(s==='escaleta')b=rEscaleta(L);
@@ -1614,7 +1625,7 @@ document.addEventListener('change',e=>{const el=e.target;
 document.addEventListener('keydown',e=>{if(e.target.id==='notaN'&&e.key==='Enter'){e.preventDefault();A.notaA()}});
 
 /* ---------- precarga de fondos ---------- */
-(()=>{const H=matchMedia('(min-width:761px) and (orientation:landscape)').matches;const fs=H?['h/clima','h/taller','h/mundo','h/piedras','h/lengua','h/lugares','h/crono','h/flora','h/mito','poli']:['mundo','taller','clima','piedras','lugares','crono','lengua','flora','mito','poli'];const go=()=>{let i=0;const next=()=>{if(i>=fs.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(next,60);im.src='bg/'+fs[i++]+'.webp'};next();next()};setTimeout(()=>{window.requestIdleCallback?requestIdleCallback(go,{timeout:1200}):go()},400)})();
+(()=>{const H=matchMedia('(min-width:761px) and (orientation:landscape)').matches;const fs=H?['h/clima','h/taller','h/mundo','h/piedras','h/lengua','h/lugares','h/crono','h/flora','h/mito','h/poli','h/gene','h/planos','h/fuentes']:['mundo','taller','clima','piedras','lugares','crono','lengua','flora','mito','poli','gene','planos','fuentes'];const go=()=>{let i=0;const next=()=>{if(i>=fs.length)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(next,60);im.src='bg/'+fs[i++]+'.webp'};next();next()};setTimeout(()=>{window.requestIdleCallback?requestIdleCallback(go,{timeout:1200}):go()},400)})();
 
 /* ---------- conexión ---------- */
 (async()=>{const timer=setTimeout(()=>{if(!S.loaded){S.error='';render()}},10000);
