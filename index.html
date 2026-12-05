@@ -1692,6 +1692,7 @@ document.addEventListener('keydown',e=>{if(e.target.id==='notaN'&&e.key==='Enter
    9. Fuentes: etiquetas propias. */
 (()=>{
 const FE='︎';
+const OTTO_VER='1.3 · 5 de diciembre de 2026';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- nombres de secciones ---------- */
@@ -2011,7 +2012,7 @@ document.addEventListener('change',e=>{const el=e.target;if(!el||!el.dataset||!e
 const m0=A.menu;
 Object.assign(A,{
   personalizar:()=>personalizar(),
-  menu:(...a)=>{m0(...a);const f=document.getElementById('dlgf');if(!f)return;const h=f.querySelector('h3');if(h&&h.textContent==='Exportar y copias'){h.textContent='Ajustes y copias';h.insertAdjacentHTML('afterend','<button type="button" class="btn pri" data-act="personalizar">Personalizar secciones y fondos</button>')}},
+  menu:(...a)=>{m0(...a);const f=document.getElementById('dlgf');if(!f)return;const h=f.querySelector('h3');if(h&&h.textContent==='Exportar y copias'){h.textContent='Ajustes y copias';h.insertAdjacentHTML('afterend','<button type="button" class="btn pri" data-act="personalizar">Personalizar secciones y fondos</button>');f.insertAdjacentHTML('beforeend','<p class="mut small" style="margin:4px 0 0;text-align:center">Versión '+OTTO_VER+'</p>')}},
   fondoX:el=>{const k=el.dataset.v;all('fondo').filter(f=>f.clave===k).forEach(f=>remove(f.id));el.hidden=true;const lab=el.parentElement.querySelector('label.btn');if(lab)lab.firstChild.textContent='Poner fondo';render();toast('Vuelve el fondo de siempre.')}
 });
 
