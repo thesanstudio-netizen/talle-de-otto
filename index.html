@@ -717,6 +717,9 @@ html.gfs .gview[data-gz]{box-shadow:0 0 0 100vmax rgba(6,11,20,.96)}
 /* pareja que también es progenitor o descendiente */
 .gwrap path.infp{stroke:none}
 .gwrap text.inf{fill:var(--gold);font:400 17px/1 Georgia,serif;letter-spacing:6px;dominant-baseline:middle}
+/* pareja: doble línea (trazo ancho con el centro del color del fondo) */
+.gwrap path.pa2{stroke-width:7.5}
+.gwrap path.pa2i{stroke:var(--paper);stroke-width:3.5}
 </style>
 </head>
 <body>
@@ -1260,7 +1263,7 @@ function rPersonajes(M){const ps=persOf(M.id);const sel=get(V.sel);const p=sel&&
 function relAt(M){const tl=timeline(M.id);let t=tl.length?(V.t==null||V.t>=tl.length?tl.length-1:V.t):-1;V.t=tl.length?t:null;const act=[];
   persOf(M.id).forEach(p=>(p.relaciones||[]).forEach(r=>{if(!get(r.con))return;const d=r.desde?posOf(tl,r.desde):-1,hh=r.hasta?posOf(tl,r.hasta):-1,h=hh<0?1e9:hh;if(d<=t&&t<h)act.push({a:p.id,b:r.con,tipo:r.tipo,nota:r.nota})}));return {tl,t,act}}
 function rRelaciones(M){const {tl,t}=relAt(M);const rf=V.rtipos||(V.rtipos={});const ps=persOf(M.id);const gs=GRP.filter(g=>ps.some(p=>grupo(p)===g));
-  return tbar(`<span class="small mut">Mostrar</span>${TIPOS.map(x=>`<button class="tab tchip" data-act="rtipo" data-v="${x}" aria-pressed="${!rf[x]}"><i style="background:${RC[x]}"></i>${x}</button>`).join('')}`)+`<div class="row" style="margin:-4px 0 12px;gap:6px"><span class="small mut">Grupo</span><button class="tab" data-act="rgrupo" data-v="" aria-pressed="${!V.rgrupo}">Todos</button>${gs.map(g=>`<button class="tab" data-act="rgrupo" data-v="${g}" aria-pressed="${V.rgrupo===g}">${g}</button>`).join('')}</div><div class="card" style="padding:14px"><div class="row" style="margin-bottom:10px"><input id="tSlider" type="range" min="0" max="${Math.max(tl.length-1,0)}" value="${Math.max(t,0)}" ${tl.length?'':'disabled'} aria-label="Momento de la historia" class="sp" style="min-height:30px;padding:0"><b id="tLbl" style="min-width:12ch">${esc(tl.length?tl[t].label:'Sin capítulos aún')}</b></div><div class="fig" id="fig"></div><p class="mut small" style="margin:10px 0 0">Toca a alguien para resaltar sus vínculos.</p></div><div id="relList" style="margin-top:14px"></div>`}
+  return tbar(`<span class="small mut">Mostrar</span>${TIPOS.map(x=>`<button class="tab tchip" data-act="rtipo" data-v="${x}" aria-pressed="${!rf[x]}"><i style="background:${RC[x]}"></i>${tcap(x)}</button>`).join('')}`)+`<div class="row" style="margin:-4px 0 12px;gap:6px"><span class="small mut">Grupo</span><button class="tab" data-act="rgrupo" data-v="" aria-pressed="${!V.rgrupo}">Todos</button>${gs.map(g=>`<button class="tab" data-act="rgrupo" data-v="${g}" aria-pressed="${V.rgrupo===g}">${g}</button>`).join('')}</div><div class="card" style="padding:14px"><div class="row" style="margin-bottom:10px"><input id="tSlider" type="range" min="0" max="${Math.max(tl.length-1,0)}" value="${Math.max(t,0)}" ${tl.length?'':'disabled'} aria-label="Momento de la historia" class="sp" style="min-height:30px;padding:0"><b id="tLbl" style="min-width:12ch">${esc(tl.length?tl[t].label:'Sin capítulos aún')}</b></div><div class="fig" id="fig"></div><p class="mut small" style="margin:10px 0 0">Toca a alguien para resaltar sus vínculos.</p></div><div id="relList" style="margin-top:14px"></div>`}
 function drawMap(){const f=$('#fig'),M=mundo();if(!f||!M)return;const rf=V.rtipos||{};const ps=persOf(M.id).filter(p=>!p.propuesta&&(!V.rgrupo||grupo(p)===V.rgrupo));const ids=new Set(ps.map(p=>p.id));const R0=relAt(M),tl=R0.tl,t=R0.t,act=R0.act.filter(r=>!rf[r.tipo]&&ids.has(r.a)&&ids.has(r.b));const W=f.clientWidth,H=f.clientHeight,n=ps.length;
   if(!n){f.innerHTML='<p class="empty" style="padding:20px">Crea fichas de personaje y sus relaciones para ver el mapa.</p>';$('#relList').innerHTML='';return}
   const small=W<520,R=Math.max(50,Math.min(W,H)/2-(small?62:96)),cx=W/2,cy=H/2,pos={};
@@ -1717,7 +1720,7 @@ document.addEventListener('keydown',e=>{if(e.target.id==='notaN'&&e.key==='Enter
 const FE='︎';
 try{const x=JSON.parse(localStorage.getItem('otto-x')||'{}');if(x.gz)V.gz=x.gz;if(x.cls)V.cls=x.cls}catch(e){}
 const saveX=()=>{saveV();try{localStorage.setItem('otto-x',JSON.stringify({gz:V.gz||{},cls:V.cls||{}}))}catch(e){}};
-const OTTO_VER='1.6 · 5 de diciembre de 2026';
+const OTTO_VER='1.7 · 5 de diciembre de 2026';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- nombres de secciones ---------- */
@@ -1966,15 +1969,33 @@ rArbol=function(a){const {X,g,NW,RH,by,pr,hr,ms,P,inf}=layoutArbol(a);if(!ms.len
   const W=Math.max(...ms.map(m=>X[m.id]))+NW+20+(inf.length?70:0),H=(Math.max(...ms.map(m=>g[m.id]))+1)*RH;let L='';
   // cada hijo, unido a todos sus progenitores
   const fam={};ms.forEach(m=>{const ps=P(m);if(!ps.length)return;const k=[...ps].sort().join('|')+'>'+g[m.id];(fam[k]=fam[k]||{ps,kids:[]}).kids.push(m)});
-  const lane={};Object.values(fam).forEach(F=>{const r=g[F.kids[0].id];lane[r]=lane[r]||0;F.lane=lane[r]++});
-  Object.values(fam).forEach(F=>{const cy=g[F.kids[0].id]*RH+T,yb=cy-14-(F.lane%6)*7;const ps=F.ps.filter(p=>g[p]*RH+T+NH<yb);if(!ps.length)return;
-    const xs=[...ps.map(p=>X[p]+NW/2),...F.kids.map(k=>X[k.id]+NW/2)];
-    ps.forEach(p=>{L+=`<path d="M${X[p]+NW/2} ${g[p]*RH+T+NH}V${yb}"/>`});L+=`<path d="M${Math.min(...xs)} ${yb}H${Math.max(...xs)}"/>`;F.kids.forEach(k=>{L+=`<path d="M${X[k.id]+NW/2} ${yb}V${cy}"/>`})});
-  const dn=new Set();ms.forEach(m=>(pr[m.id]||[]).forEach(o=>{const k=[m.id,o].sort().join();if(dn.has(k)||g[m.id]!==g[o])return;dn.add(k);const a1=Math.min(X[m.id],X[o])+NW,a2=Math.max(X[m.id],X[o]),y=g[m.id]*RH+T+NH/2;L+=`<path class="pa" d="M${a1} ${y-3}H${a2}M${a1} ${y+3}H${a2}"/>`}));
-  ms.forEach(m=>(hr[m.id]||[]).forEach(o=>{const k=[m.id,o].sort().join()+'h';if(dn.has(k)||g[m.id]!==g[o])return;dn.add(k);if(P(m).some(p=>P(by[o]).includes(p)))return;const y=g[m.id]*RH+T;L+=`<path class="hm" d="M${X[m.id]+NW/2} ${y}V${y-12}H${X[o]+NW/2}V${y}"/>`}));
+  const FS=Object.values(fam);FS.forEach(F=>F.cx=F.kids.reduce((s,k)=>s+X[k.id],0)/F.kids.length);
+  const lane={};[...FS].sort((p,q)=>p.cx-q.cx).forEach(F=>{const r=g[F.kids[0].id];lane[r]=lane[r]||0;F.lane=lane[r]++});
+  // si un cuadro es progenitor en varias familias, cada línea sale de un punto distinto de su base
+  const sal={};FS.forEach(F=>F.ps.forEach(p=>(sal[p]=sal[p]||[]).push(F)));Object.values(sal).forEach(a=>a.sort((p,q)=>p.cx-q.cx));
+  const sx=(p,F)=>{const a=sal[p],i=a.indexOf(F),n=a.length;return X[p]+NW/2+(i-(n-1)/2)*12};
+  FS.forEach(F=>{const cy=g[F.kids[0].id]*RH+T,yb=cy-14-(F.lane%6)*7;const ps=F.ps.filter(p=>g[p]*RH+T+NH<yb);if(!ps.length)return;
+    const xs=[...ps.map(p=>sx(p,F)),...F.kids.map(k=>X[k.id]+NW/2)];
+    ps.forEach(p=>{L+=`<path d="M${sx(p,F)} ${g[p]*RH+T+NH}V${yb}"/>`});L+=`<path d="M${Math.min(...xs)} ${yb}H${Math.max(...xs)}"/>`;F.kids.forEach(k=>{L+=`<path d="M${X[k.id]+NW/2} ${yb}V${cy}"/>`})});
+  // parejas y hermanos se unen por los lados; si salen varias líneas del mismo lado, cada una a su altura
+  const lado={},bajo={},OFS=[0,14,-14,28,-28];
+  const une=(x,y,tipo)=>{let [a,b]=X[x]<=X[y]?[x,y]:[y,x];const top=g[a]*RH+T;
+    if(g[a]!==g[y===a?x:y]){// hermanos en filas distintas: codo desde el lado del de arriba
+      const [u,d]=g[x]<g[y]?[x,y]:[y,x],su=X[d]>=X[u]?'R':'L',k=lado[u+su]||0;lado[u+su]=k+1;const yu=g[u]*RH+T+NH/2+OFS[k%5],xu=su==='R'?X[u]+NW:X[u],xo=su==='R'?xu+8+k*4:xu-8-k*4,sd=xo<=X[d]?'L':'R',kd=lado[d+sd]||0;lado[d+sd]=kd+1;const yd=g[d]*RH+T+NH/2+OFS[kd%5];
+      L+=`<path class="${tipo}" d="M${xu} ${yu}H${xo}V${yd}H${sd==='L'?X[d]:X[d]+NW}"/>`;return}
+    const k=Math.max(lado[a+'R']||0,lado[b+'L']||0);lado[a+'R']=k+1;lado[b+'L']=k+1;const y0=top+NH/2+OFS[k%5],x1=X[a]+NW,x2=X[b];
+    const entre=ms.some(m=>g[m.id]===g[a]&&X[m.id]>X[a]&&X[m.id]<X[b]);let d;
+    if(!entre)d=`M${x1} ${y0}H${x2}`;
+    else{const r=g[a],j=bajo[r]=(bajo[r]||0)+1,yu=top+NH+7+(j-1)*6,o=6+(k%5)*4;d=`M${x1} ${y0}H${x1+o}V${yu}H${x2-o}V${y0}H${x2}`}
+    L+=tipo==='pa'?`<path class="pa2" d="${d}"/><path class="pa2i" d="${d}"/>`:`<path class="${tipo}" d="${d}"/>`};
+  const dn=new Set();ms.forEach(m=>(pr[m.id]||[]).forEach(o=>{const k=[m.id,o].sort().join();if(dn.has(k)||g[m.id]!==g[o])return;dn.add(k);une(m.id,o,'pa')}));
+  ms.forEach(m=>(hr[m.id]||[]).forEach(o=>{const k=[m.id,o].sort().join()+'h';if(dn.has(k))return;dn.add(k);if(P(m).some(p=>P(by[o]).includes(p)))return;une(m.id,o,'hm')}));
   // pareja que también es progenitor o descendiente: línea de símbolos de infinito
-  inf.forEach(([x,y],i)=>{if(g[x]>g[y])[x,y]=[y,x];const izq=X[y]<X[x]||(X[y]===X[x]&&X[x]<W/2),o=izq?0:NW,x1=X[x]+o,y1=g[x]*RH+T+NH/2,x2=X[y]+o,y2=g[y]*RH+T+NH/2,bx=izq?Math.max(4,Math.min(x1,x2)-60):Math.max(x1,x2)+60;const id='gi'+String(a.id).replace(/\W/g,'')+i;
-    const d=g[x]===g[y]?`M${x1} ${y1}C${bx} ${y1-40} ${bx} ${y2+40} ${x2} ${y2}`:`M${x1} ${y1}C${bx} ${y1} ${bx} ${y2} ${x2} ${y2}`;const n=Math.ceil((Math.hypot(x2-x1,y2-y1)+140)/18);
+  inf.forEach(([x,y],i)=>{if(g[x]>g[y])[x,y]=[y,x];const izq=X[y]<X[x]||(X[y]===X[x]&&X[x]<W/2),id='gi'+String(a.id).replace(/\W/g,'')+i;
+    const x1=izq?X[x]:X[x]+NW,y1=g[x]*RH+T+NH/2;let d,x2,y2;
+    if(g[x]===g[y]){x2=izq?X[y]+NW:X[y];y2=y1;d=`M${x1} ${y1}C${x1} ${y1-60} ${x2} ${y2-60} ${x2} ${y2}`}
+    else{x2=X[y]+(izq?24:NW-24);y2=g[y]*RH+T;const bx=izq?Math.max(4,Math.min(x1,x2)-50):Math.max(x1,x2)+50;d=`M${x1} ${y1}C${bx} ${y1} ${x2} ${y2-70} ${x2} ${y2}`}
+    const n=Math.ceil((Math.hypot(x2-x1,y2-y1)+160)/18);
     L+=`<path id="${id}" class="infp" d="${d}"/><text class="inf"><textPath href="#${id}" startOffset="4">${'∞'.repeat(n)}</textPath></text>`});
   const z=gzDe(a.id);return gzBar(a.id,z)+`<div class="gview" data-gz="${esc(a.id)}"><div class="gsz" style="width:${Math.round(W*z+20)}px;height:${Math.round(H*z)}px"><div class="gwrap" data-arbol="${esc(a.id)}" data-w="${W}" data-h="${H}" data-z="${z}" style="width:${W}px;height:${H}px;transform:scale(${z})"><svg width="${W}" height="${H}" aria-hidden="true">${L}</svg>${ms.map(m=>{const p=get(m.personajeId),c=GCOL.includes(m.color)?m.color:'';return `<button class="gnode${V.am===m.id?' on':''}${p?' linked':''}${c?' gcol':''}" style="left:${X[m.id]}px;top:${g[m.id]*RH+T}px;width:${NW}px;height:${NH}px${c?';--gc:'+c:''}" data-act="gSel" data-id="${esc(m.id)}" data-gid="${esc(m.id)}"><b>${esc(m.nombre||nm(p)||'Sin nombre')}</b>${m.anos?`<small>${esc(m.anos)}</small>`:''}</button>`}).join('')}</div></div></div>`};
 const gLista=ns=>ns.length>1?ns.slice(0,-1).join(', ')+' y '+ns[ns.length-1]:ns[0]||'';
