@@ -714,6 +714,9 @@ html.gfs .gview[data-gz]{position:fixed;z-index:1000;top:calc(env(safe-area-inse
 html.gfs .gficha{position:fixed;z-index:1002;left:calc(env(safe-area-inset-left) + 16px);right:calc(env(safe-area-inset-right) + 16px);bottom:calc(env(safe-area-inset-bottom) + 16px);max-height:42vh;overflow:auto;margin:0!important;max-width:560px;margin-left:auto!important;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 html.gfs .gzbar{flex-wrap:nowrap} html.gfs .gzbar .gzh{display:none!important}
 html.gfs .gview[data-gz]{box-shadow:0 0 0 100vmax rgba(6,11,20,.96)}
+/* pareja que también es progenitor o descendiente */
+.gwrap path.infp{stroke:none}
+.gwrap text.inf{fill:var(--gold);font:400 17px/1 Georgia,serif;letter-spacing:6px;dominant-baseline:middle}
 </style>
 </head>
 <body>
@@ -729,6 +732,7 @@ const P8='M12 12L12.00 1.00M12 12L13.95 7.29M12 12L16.14 7.86M12 12L17.01 9.92M1
 const STAR=`<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="${P8}"/></svg>`;
 const ORN=`<div class="orn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${P8}"/></svg></div>`;
 const SECS=[['inicio','Umbral'],['escribir','Cuaderno'],['clima','Clima'],['plotear','Despacho'],['mundo','Mundo']];
+const tcap=t=>{t=String(t??'');return t.charAt(0).toLocaleUpperCase('es')+t.slice(1)};
 const TIPOS=['familia','amor','alianza','amistad','rivalidad','enemistad','lealtad','deuda','otra'];
 const RC={familia:'#b0873a',amor:'#c0566b',alianza:'#2f8a80',amistad:'#5a8fc4',rivalidad:'#d07a2c',enemistad:'#9b3434',lealtad:'#7a62b0',deuda:'#6f7f3a',otra:'#8a8a8a'};
 const CATS=[['galeria','Galería de inspiración'],['planos','Planos y mapas'],['genealogias','Genealogías'],['lengua','Lengua y expresiones'],['lugares','Lugares'],['mitologia','Leyendas y creencias'],['politica','Política'],['flora','Flora y fauna'],['cronologia','Cronología'],['fuentes','Fuentes'],['otros','Otros']];
@@ -884,7 +888,7 @@ function rLeer(L){const caps=capsOf(L.id).filter(c=>escsOf(c.id).some(e=>strip(e
   return `<div class="lector" style="--fs:${fs}px"><div class="lbar"><button class="btn sm" data-act="irCuaderno" aria-label="Volver al cuaderno">‹</button><button class="btn sm" data-act="lIndice" aria-expanded="${!!V.lIndice}">Índice</button><span class="sp mut small" style="text-align:center">${esc(L.titulo)} · ${i+1} de ${caps.length}</span><button class="btn sm" data-act="lPag" title="Vista de páginas, como el PDF">Páginas</button><button class="btn sm" data-act="lfs" data-d="-1" aria-label="Letra más pequeña">A−</button><button class="btn sm" data-act="lfs" data-d="1" aria-label="Letra más grande">A+</button></div>${V.lIndice?`<nav class="lidx list">${caps.map(x=>`<button class="item" data-act="lcap" data-id="${esc(x.id)}" aria-current="${x.id===c.id}">${esc(x.titulo||'Capítulo')}</button>`).join('')}</nav>`:''}<article class="libro">${ORN}<h2>${esc(c.titulo||'Capítulo')}</h2>${escsOf(c.id).filter(e=>strip(e.texto).trim()).map((e,k)=>(k?'<p class="lsep" aria-hidden="true">⁂</p>':'')+`<div class="ltexto">${clean(e.texto)}</div>`).join('')}<div class="lnav">${i?`<button class="btn" data-act="lcap" data-id="${esc(caps[i-1].id)}">‹ Anterior</button>`:'<span></span>'}${i<caps.length-1?`<button class="btn pri" data-act="lcap" data-id="${esc(caps[i+1].id)}">${esc(caps[i+1].titulo||'Siguiente')} ›</button>`:'<span class="mut small">Fin de lo escrito</span>'}</div></article></div>`}
 
 /* ---------- herramientas del editor ---------- */
-const ETB=`<div class="etb" role="toolbar" aria-label="Formato">${[['eCmd','bold','<b>N</b>','Negrita'],['eCmd','italic','<i style="font-family:Georgia,serif">K</i>','Cursiva'],['eCmd','underline','<u>S</u>','Subrayado'],['eCmd','strikeThrough','<s>abc</s>','Tachado'],['eMark','','<span class="hl">R</span>','Resaltar'],['|'],['eBlock','h2','Título','Título'],['eBlock','blockquote','Cita','Cita aparte'],['eBlock','p','Párrafo','Texto normal'],['eCenter','','≡','Centrar'],['|'],['eIns','raya','—','Raya de diálogo'],['eIns','comillas','« »','Comillas'],['eIns','sep','⁂','Separador de escena'],['|'],['eCmd','undo','↶','Deshacer'],['eCmd','redo','↷','Rehacer'],['|'],['eFs','-1','A−','Letra más pequeña'],['eFs','1','A+','Letra más grande']].map(b=>b[0]==='|'?'<span class="etsep"></span>':`<button class="btn sm ghost" data-act="${b[0]}" data-v="${b[1]}" title="${b[3]}" aria-label="${b[3]}">${b[2]}</button>`).join('')}</div>`;
+const ETB=`<div class="etb" role="toolbar" aria-label="Formato">${[['eCmd','bold','<b>N</b>','Negrita'],['eCmd','italic','<i style="font-family:Georgia,serif">K</i>','Cursiva'],['eCmd','underline','<u>S</u>','Subrayado'],['eCmd','strikeThrough','<s>abc</s>','Tachado'],['eCase','up','AA','Mayúsculas'],['eCase','lo','aa','Minúsculas'],['eMark','','<span class="hl">R</span>','Resaltar'],['|'],['eBlock','h2','Título','Título'],['eBlock','blockquote','Cita','Cita aparte'],['eBlock','p','Párrafo','Texto normal'],['eCenter','','≡','Centrar'],['|'],['eIns','raya','—','Raya de diálogo'],['eIns','comillas','« »','Comillas'],['eIns','sep','⁂','Separador de escena'],['|'],['eCmd','undo','↶','Deshacer'],['eCmd','redo','↷','Rehacer'],['|'],['eFs','-1','A−','Letra más pequeña'],['eFs','1','A+','Letra más grande']].map(b=>b[0]==='|'?'<span class="etsep"></span>':`<button class="btn sm ghost" data-act="${b[0]}" data-v="${b[1]}" title="${b[3]}" aria-label="${b[3]}">${b[2]}</button>`).join('')}</div>`;
 document.addEventListener('mousedown',e=>{if(e.target.closest('.etb'))e.preventDefault()});
 function edSel(){const ed=$('#ed'),s=getSelection();if(!ed)return null;if(!s.rangeCount||!ed.contains(s.anchorNode)){ed.focus();return null}return s}
 function edBlock(){const s=getSelection(),ed=$('#ed');if(!s.rangeCount)return null;let n=s.anchorNode;while(n&&n!==ed){if(n.nodeType===1&&/^(P|DIV|H2|H3|BLOCKQUOTE)$/.test(n.tagName))return n;n=n.parentNode}return null}
@@ -1246,10 +1250,10 @@ function rPersonajes(M){const ps=persOf(M.id);const sel=get(V.sel);const p=sel&&
   const inv=ps.flatMap(x=>(x.relaciones||[]).filter(r=>r.con===p.id).map(r=>`${nm(x)} — ${r.tipo}`));
   let v;
   if(!V.edit){const rels=(p.relaciones||[]).filter(r=>get(r.con)),r0=retSrc(p);
-    v=`<article class="card ficha">${r0?`<div class="retrato" style="background-image:url('${esc(r0)}')" role="img" aria-label="Retrato de ${esc(nm(p))}"></div>`:''}<div class="fhead"><div class="row" style="align-items:flex-start"><h2 class="sp">${esc(nm(p))}</h2><button class="btn sm" data-act="editar">Editar</button></div>${p.rol?`<p class="rol">${esc(p.rol)}</p>`:''}</div>${[['aspecto','Datos'],['psicologia','Psicología'],['objetivos','Objetivos vitales'],['notas','Notas']].filter(([f])=>String(p[f]||'').trim()).map(([f,l],i)=>`<details${i<1?' open':''}><summary>${l}</summary>${rich(p[f])}</details>`).join('')}${rels.length?`<details open><summary>Relaciones</summary><div class="rels">${rels.map(r=>{const o=get(r.con),ro=retSrc(o);return `<button class="relc" data-act="sel" data-id="${esc(r.con)}"><span class="av dot" style="background:${RC[r.tipo]||RC.otra}"></span><span class="sp"><b>${esc(nm(o))}</b><span class="tipo"><i style="background:${RC[r.tipo]||RC.otra}"></i>${esc(r.tipo)}</span>${r.nota?`<span class="rnota">${esc(r.nota).replace(/ · /g,'<br>')}</span>`:''}</span></button>`}).join('')}</div>${inv.length?`<p class="mut small" style="margin-top:14px">También se relacionan con ${esc(nm(p))}: ${esc(inv.join(' · '))}</p>`:''}</details>`:''}</article>`}
+    v=`<article class="card ficha">${r0?`<div class="retrato" style="background-image:url('${esc(r0)}')" role="img" aria-label="Retrato de ${esc(nm(p))}"></div>`:''}<div class="fhead"><div class="row" style="align-items:flex-start"><h2 class="sp">${esc(nm(p))}</h2><button class="btn sm" data-act="editar">Editar</button></div>${p.rol?`<p class="rol">${esc(p.rol)}</p>`:''}</div>${[['aspecto','Datos'],['psicologia','Psicología'],['objetivos','Objetivos vitales'],['notas','Notas']].filter(([f])=>String(p[f]||'').trim()).map(([f,l],i)=>`<details${i<1?' open':''}><summary>${l}</summary>${rich(p[f])}</details>`).join('')}${rels.length?`<details open><summary>Relaciones</summary><div class="rels">${rels.map(r=>{const o=get(r.con),ro=retSrc(o);return `<button class="relc" data-act="sel" data-id="${esc(r.con)}"><span class="av dot" style="background:${RC[r.tipo]||RC.otra}"></span><span class="sp"><b>${esc(nm(o))}</b><span class="tipo"><i style="background:${RC[r.tipo]||RC.otra}"></i>${esc(tcap(r.tipo))}</span>${r.nota?`<span class="rnota">${esc(r.nota).replace(/ · /g,'<br>')}</span>`:''}</span></button>`}).join('')}</div>${inv.length?`<p class="mut small" style="margin-top:14px">También se relacionan con ${esc(nm(p))}: ${esc(inv.join(' · '))}</p>`:''}</details>`:''}</article>`}
   else{const tl=timeline(M.id),others=ps.filter(x=>x.id!==p.id);
     const opt=(val,arr,none)=>`<option value="">${none}</option>`+arr.map(x=>`<option value="${esc(x.id)}"${x.id===val?' selected':''}>${esc(x.label||nm(x))}</option>`).join('');
-    const rels=(p.relaciones||[]).map((r,i)=>`<div class="relrow"><select data-rel="${i}" data-rf="con" aria-label="Con quién">${opt(r.con,others,'¿Con quién?')}</select><select data-rel="${i}" data-rf="tipo" aria-label="Tipo">${TIPOS.map(t=>`<option${t===r.tipo?' selected':''}>${t}</option>`).join('')}</select><input data-rel="${i}" data-rf="nota" value="${esc(r.nota)}" placeholder="Nota" aria-label="Nota"><select data-rel="${i}" data-rf="desde" aria-label="Desde">${opt(r.desde,tl,'Desde el principio')}</select><select data-rel="${i}" data-rf="hasta" aria-label="Hasta">${opt(r.hasta,tl,'Sigue')}</select><button class="btn sm ghost" data-act="relD" data-i="${i}" aria-label="Quitar relación">✕</button></div>`).join('');
+    const rels=(p.relaciones||[]).map((r,i)=>`<div class="relrow"><select data-rel="${i}" data-rf="con" aria-label="Con quién">${opt(r.con,others,'¿Con quién?')}</select><select data-rel="${i}" data-rf="tipo" aria-label="Tipo">${TIPOS.map(t=>`<option value="${t}"${t===r.tipo?' selected':''}>${tcap(t)}</option>`).join('')}</select><input data-rel="${i}" data-rf="nota" value="${esc(r.nota)}" placeholder="Nota" aria-label="Nota"><select data-rel="${i}" data-rf="desde" aria-label="Desde">${opt(r.desde,tl,'Desde el principio')}</select><select data-rel="${i}" data-rf="hasta" aria-label="Hasta">${opt(r.hasta,tl,'Sigue')}</select><button class="btn sm ghost" data-act="relD" data-i="${i}" aria-label="Quitar relación">✕</button></div>`).join('');
     const fld=(f,l,rows)=>`<label>${l}${rows?`<textarea rows="${Math.min(18,Math.max(rows,String(p[f]||'').split('\n').length+1))}" data-id="${esc(p.id)}" data-f="${f}">${esc(p[f])}</textarea>`:`<input data-id="${esc(p.id)}" data-f="${f}" value="${esc(p[f])}">`}</label>`;
     v=`<div class="card stack"><div class="row"><h2 class="sp">${esc(nm(p))}</h2><button class="btn sm pri" data-act="editar">Listo</button></div>${fld('nombre','Nombre')}<div class="row"><label class="sp">Tipo<select data-id="${esc(p.id)}" data-f="clase"><option value="personaje"${p.clase!=='faccion'?' selected':''}>Personaje</option><option value="faccion"${p.clase==='faccion'?' selected':''}>Facción</option></select></label><label class="sp">Grupo<select data-id="${esc(p.id)}" data-f="grupo">${GRP.map(g=>`<option${g===grupo(p)?' selected':''}>${g}</option>`).join('')}</select></label></div><label>Retrato (imagen)<input type="file" accept="image/*" data-ret="${esc(p.id)}"></label>${p.retrato?`<button class="btn sm" data-act="quitarRet" data-id="${esc(p.id)}">Quitar retrato</button>`:''}${fld('rol','Rol en la historia',2)}${fld('aspecto','Datos y aspecto',3)}${fld('psicologia','Psicología',5)}${fld('objetivos','Objetivos vitales',3)}${fld('notas','Notas',4)}<div><h3>Relaciones</h3><p class="mut small">Marca desde qué capítulo existe cada relación y cuándo cambia; el mapa lo dibuja solo.</p>${rels||'<p class="empty">Sin relaciones.</p>'}<button class="btn sm" data-act="relA" style="margin-top:8px">＋ Relación</button></div><div class="row end"><button class="btn sm ghost danger" data-act="del" data-id="${esc(p.id)}">Borrar ficha</button></div></div>`}
   return tbar(srch('pq',V.pq||'','Busca un personaje')+'<button class="btn sm" data-act="addPer" data-v="faccion">＋ Facción</button><button class="btn sm pri" data-act="addPer" data-v="personaje">＋ Personaje</button>')+`<div class="grid2 has-sel">${list}<div class="detail">${back}${v}</div></div>`}
@@ -1268,7 +1272,7 @@ function drawMap(){const f=$('#fig'),M=mundo();if(!f||!M)return;const rf=V.rtipo
   f.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa de relaciones">${s}</svg>`;
   const lab=$('#tLbl');if(lab)lab.textContent=tl.length?tl[t].label:'Sin capítulos aún';
   const shown=act.filter(r=>!hi||r.a===hi||r.b===hi);
-  $('#relList').innerHTML=shown.length?`<div class="list small">${shown.map(r=>`<div class="item"><b>${esc(nm(get(r.a)))}</b> — <span style="color:${RC[r.tipo]||RC.otra}">${esc(r.tipo)}</span> — <b>${esc(nm(get(r.b)))}</b>${r.nota?` <span class="mut">· ${esc(r.nota)}</span>`:''}</div>`).join('')}</div>`:'<p class="empty">No hay relaciones activas en este punto.</p>'}
+  $('#relList').innerHTML=shown.length?`<div class="list small">${shown.map(r=>`<div class="item"><b>${esc(nm(get(r.a)))}</b> — <span style="color:${RC[r.tipo]||RC.otra}">${esc(tcap(r.tipo))}</span> — <b>${esc(nm(get(r.b)))}</b>${r.nota?` <span class="mut">· ${esc(r.nota)}</span>`:''}</div>`).join('')}</div>`:'<p class="empty">No hay relaciones activas en este punto.</p>'}
 let ro=null;addEventListener('resize',()=>{clearTimeout(ro);ro=setTimeout(()=>{if($('#fig'))drawMap()},150)});
 
 /* ---------- mundo ---------- */
@@ -1713,7 +1717,7 @@ document.addEventListener('keydown',e=>{if(e.target.id==='notaN'&&e.key==='Enter
 const FE='︎';
 try{const x=JSON.parse(localStorage.getItem('otto-x')||'{}');if(x.gz)V.gz=x.gz;if(x.cls)V.cls=x.cls}catch(e){}
 const saveX=()=>{saveV();try{localStorage.setItem('otto-x',JSON.stringify({gz:V.gz||{},cls:V.cls||{}}))}catch(e){}};
-const OTTO_VER='1.5 · 5 de diciembre de 2026';
+const OTTO_VER='1.6 · 5 de diciembre de 2026';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- nombres de secciones ---------- */
@@ -1870,11 +1874,11 @@ function fmtIn(h){return h.replace(new RegExp('\\*\\*'+RX()+'\\*\\*','g'),'<b>$1
 const FMQ=/\*\*|__|~~|\*[^\s*]/;
 const SKIP='textarea,input,select,option,script,style,svg,[contenteditable],.fbar,#ed,.ltexto,.pgw';
 let fmQ=false;
-function fmScan(){fmQ=false;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const ns=[];let n;while(n=w.nextNode())if(FMQ.test(n.nodeValue))ns.push(n);
+function fmScan(){fmQ=false;if(typeof fbar!=='undefined'&&!fbar.hidden&&!fbTa())fbar.hidden=true;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const ns=[];let n;while(n=w.nextNode())if(FMQ.test(n.nodeValue))ns.push(n);
   ns.forEach(t=>{const p=t.parentElement;if(!p||p.closest(SKIP))return;const e=esc(t.nodeValue),h=fmtIn(e);if(h===e)return;const tp=document.createElement('template');tp.innerHTML=h;t.replaceWith(tp.content)})}
 new MutationObserver(()=>{if(!fmQ){fmQ=true;requestAnimationFrame(fmScan)}}).observe(document.body,{childList:true,subtree:true});
 
-const FB=[['**','<b>N</b>','Negrita (Ctrl+B)'],['*','<i>K</i>','Cursiva (Ctrl+I)'],['__','<u>S</u>','Subrayado (Ctrl+U)'],['~~','<s>abc</s>','Tachado (Ctrl+Mayús+X)']];
+const FB=[['**','<b>N</b>','Negrita (Ctrl+B)'],['*','<i>K</i>','Cursiva (Ctrl+I)'],['__','<u>S</u>','Subrayado (Ctrl+U)'],['~~','<s>abc</s>','Tachado (Ctrl+Mayús+X)'],['AA','AA','Mayúsculas (Ctrl+Mayús+U)'],['aa','aa','Minúsculas (Ctrl+Mayús+L)']];
 const fbar=document.createElement('div');fbar.className='fbar';fbar.hidden=true;fbar.setAttribute('role','toolbar');fbar.setAttribute('aria-label','Formato del texto');
 fbar.innerHTML=FB.map(([m,h,t])=>`<button type="button" data-mk="${m}" title="${t}" aria-label="${t.replace(/ \(.*/,'')}">${h}</button>`).join('');
 document.body.appendChild(fbar);let fbT=null;
@@ -1887,17 +1891,22 @@ function marcar(ta,mk){const v=ta.value,L=mk.length;let a=ta.selectionStart,b=ta
   if(sel.length>=2*L&&sel.startsWith(mk)&&sel.endsWith(mk)){ta.setRangeText(sel.slice(L,-L),a,b,'select');return fin(ta)}
   const out=sel.split('\n').map(l=>{const t=l.trim();if(!t)return l;const i=l.indexOf(t);return l.slice(0,i)+mk+t+mk+l.slice(i+t.length)}).join('\n');
   ta.setRangeText(out,a,b,'select');if(!sel.includes('\n'))ta.setSelectionRange(a+L,a+L+sel.length);return fin(ta)}
+function caso(ta,up){const v=ta.value;let a=ta.selectionStart,b=ta.selectionEnd;
+  if(a===b){while(a>0&&esLetra(v[a-1]))a--;while(b<v.length&&esLetra(v[b]))b++;if(a===b)return fin(ta)}
+  const t=v.slice(a,b),n=up?t.toLocaleUpperCase('es'):t.toLocaleLowerCase('es');ta.setRangeText(n,a,b,'select');return fin(ta)}
 function fin(ta){ta.dispatchEvent(new Event('input',{bubbles:true}));ta.focus();fbPos()}
-function fbTa(){const a=document.activeElement;return a&&a.tagName==='TEXTAREA'&&!a.readOnly&&!a.disabled?a:null}
+const esTxt=a=>!!a&&!a.readOnly&&!a.disabled&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&a.type==='text'&&!a.list&&!/busca/i.test(a.placeholder||'')&&!a.closest('.fbar')));
+function fbTa(){const a=document.activeElement;return esTxt(a)?a:null}
 function fbPos(){const ta=fbTa();if(!ta){fbar.hidden=true;return}const r=ta.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.width<120){fbar.hidden=true;return}
   fbar.hidden=false;const w=fbar.offsetWidth||150,h=fbar.offsetHeight||32;let top=r.top-h-4;if(top<4)top=Math.min(r.bottom-h-4,r.top+4);fbar.style.top=top+'px';fbar.style.left=clamp(r.right-w,4,innerWidth-w-4)+'px'}
-document.addEventListener('focusin',e=>{if(e.target.tagName==='TEXTAREA'){clearTimeout(fbT);requestAnimationFrame(fbPos)}});
+document.addEventListener('focusin',e=>{if(esTxt(e.target)){clearTimeout(fbT);requestAnimationFrame(fbPos)}});
 document.addEventListener('focusout',()=>{clearTimeout(fbT);fbT=setTimeout(()=>{if(!fbTa())fbar.hidden=true},120)});
 addEventListener('scroll',()=>{if(!fbar.hidden)fbPos()},true);addEventListener('resize',fbPos);window.visualViewport&&visualViewport.addEventListener('resize',fbPos);
 document.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'&&!fbar.hidden)requestAnimationFrame(fbPos)});
-const fbDown=e=>{const b=e.target.closest('button[data-mk]');e.preventDefault();if(!b)return;const ta=fbTa();if(ta)marcar(ta,b.dataset.mk)};
+const fbDown=e=>{const b=e.target.closest('button[data-mk]');e.preventDefault();if(!b)return;const ta=fbTa();if(!ta)return;const mk=b.dataset.mk;if(mk==='AA'||mk==='aa')caso(ta,mk==='AA');else marcar(ta,mk)};
 fbar.addEventListener('pointerdown',fbDown);fbar.addEventListener('mousedown',e=>e.preventDefault());fbar.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
-document.addEventListener('keydown',e=>{const ta=e.target;if(!ta||ta.tagName!=='TEXTAREA'||!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=e.key.toLowerCase();
+document.addEventListener('keydown',e=>{const ta=e.target;if(!esTxt(ta)||!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=e.key.toLowerCase();
+  if(e.shiftKey&&(k==='u'||k==='l')){e.preventDefault();caso(ta,k==='u');return}
   const mk=!e.shiftKey&&k==='b'?'**':!e.shiftKey&&k==='i'?'*':!e.shiftKey&&k==='u'?'__':e.shiftKey&&k==='x'?'~~':null;if(mk){e.preventDefault();marcar(ta,mk)}});
 
 /* ---------- 3. Genealogías ---------- */
@@ -1908,12 +1917,15 @@ const gHer=m=>[...new Set(m.hermanos||[])].filter(x=>x&&x!==m.id);
 const gYear=m=>{const r=String(m.anos||'').match(/-?\d{3,4}/)||String(m.anos||'').match(/-?\d+/);return r?+r[0]:null};
 layoutArbol=function(a){const ms=a.miembros||[],by=Object.fromEntries(ms.map(m=>[m.id,m]));
   const P=m=>(m.padres||[]).filter(p=>by[p]&&p!==m.id);
-  const pr={},hr={},link=(o,x,y)=>{if(!by[x]||!by[y]||x===y)return;(o[x]=o[x]||new Set()).add(y);(o[y]=o[y]||new Set()).add(x)};
-  ms.forEach(m=>{gPar(m).forEach(o=>link(pr,m.id,o));gHer(m).forEach(o=>link(hr,m.id,o))});
+  const ANC={},anc=id=>{if(ANC[id])return ANC[id];const s=new Set(),st=[...P(by[id])];while(st.length){const c=st.pop();if(s.has(c)||c===id)continue;s.add(c);st.push(...P(by[c]))}return ANC[id]=s};
+  const ancestral=(x,y)=>anc(x).has(y)||anc(y).has(x);
+  // parejas que además son progenitor y descendiente: no comparten fila; se unen con una línea de ∞
+  const pr={},hr={},inf=[],dinf=new Set(),link=(o,x,y)=>{if(!by[x]||!by[y]||x===y)return;(o[x]=o[x]||new Set()).add(y);(o[y]=o[y]||new Set()).add(x)};
+  ms.forEach(m=>{gPar(m).forEach(o=>{if(!by[o]||o===m.id)return;if(ancestral(m.id,o)){const k=[m.id,o].sort().join();if(!dinf.has(k)){dinf.add(k);inf.push([m.id,o])}return}link(pr,m.id,o)});gHer(m).forEach(o=>link(hr,m.id,o))});
   const kids={};ms.forEach(m=>P(m).forEach(p=>(kids[p]=kids[p]||[]).push(m.id)));
-  // misma fila: parejas, hermanos (marcados o con un progenitor en común) y quienes nacen el mismo año
-  const U={};ms.forEach(m=>U[m.id]=m.id);const f=x=>{while(U[x]!==x){U[x]=U[U[x]];x=U[x]}return x};const un=(x,y)=>{U[f(x)]=f(y)};
-  [pr,hr].forEach(o=>Object.entries(o).forEach(([x,s])=>s.forEach(y=>un(x,y))));Object.values(kids).forEach(k=>k.forEach(y=>un(k[0],y)));
+  // grupos de partida: hermanos (marcados o con un progenitor en común) y quienes nacen el mismo año
+  const U={};ms.forEach(m=>U[m.id]=m.id);const f=x=>{while(U[x]!==x){U[x]=U[U[x]];x=U[x]}return x};const un=(x,y)=>{if(!ancestral(x,y))U[f(x)]=f(y)};
+  Object.entries(hr).forEach(([x,s])=>s.forEach(y=>un(x,y)));Object.values(kids).forEach(k=>k.forEach(y=>un(k[0],y)));
   const yr={};ms.forEach(m=>{const y=gYear(m);if(y==null)return;if(yr[y])un(m.id,yr[y]);else yr[y]=m.id});
   const G={};ms.forEach(m=>{const r=f(m.id);(G[r]=G[r]||[]).push(m)});const gs=Object.keys(G);
   const gy={};gs.forEach(k=>{const ys=G[k].map(gYear).filter(y=>y!=null);gy[k]=ys.length?Math.min(...ys):null});
@@ -1922,18 +1934,36 @@ layoutArbol=function(a){const ms=a.miembros||[],by=Object.fromEntries(ms.map(m=>
   // más abajo quien nace después (salvo que eso contradiga el parentesco)
   const Y=gs.filter(k=>gy[k]!=null).sort((x,y)=>gy[x]-gy[y]);for(let i=0;i<Y.length;i++)for(let j=i+1;j<Y.length;j++)if(gy[Y[i]]<gy[Y[j]]&&!D[Y[j]].has(Y[i]))E.push([Y[i],Y[j]]);
   const R={};gs.forEach(k=>R[k]=0);for(let it=0;it<=gs.length;it++){let c=false;for(const [x,y] of E)if(R[y]<R[x]+1&&R[x]<gs.length){R[y]=R[x]+1;c=true}if(!c)break}
-  const used=[...new Set(gs.map(k=>R[k]))].sort((x,y)=>x-y),ri=Object.fromEntries(used.map((r,i)=>[r,i]));const g={};ms.forEach(m=>g[m.id]=ri[R[f(m.id)]]);
-  const NW=156,GAP=26,RH=150,X={},rows=[];ms.forEach((m,i)=>{(rows[g[m.id]]=rows[g[m.id]]||[]).push([m,i])});
+  // las parejas van en la misma fila: baja solo quien tiene que bajar, sin arrastrar a sus hermanos
+  const rw={};ms.forEach(m=>rw[m.id]=R[f(m.id)]);
+  for(let it=0;it<=ms.length*2;it++){let c=false;
+    ms.forEach(m=>{(pr[m.id]||[]).forEach(o=>{if(rw[o]<rw[m.id]){rw[o]=rw[m.id];c=true}});P(m).forEach(p=>{if(rw[m.id]<rw[p]+1&&rw[p]<ms.length*2){rw[m.id]=rw[p]+1;c=true}})});if(!c)break}
+  const used=[...new Set(ms.map(m=>rw[m.id]))].sort((x,y)=>x-y),ri=Object.fromEntries(used.map((r,i)=>[r,i]));const g={};ms.forEach(m=>g[m.id]=ri[rw[m.id]]);
+  const NW=156,GAP=26,RH=150,S=NW+GAP,X={};if(!ms.length)return {X,g,NW,RH,by,pr,hr,ms,P,inf};
+  const nr=used.length,rows=Array.from({length:nr},()=>[]);ms.forEach((m,i)=>rows[g[m.id]].push([m,i]));
   const man=ms.some(m=>typeof m.col==='number');const cv=(m,i)=>typeof m.col==='number'?m.col:1e6+i;
-  rows.forEach(row=>{if(!row)return;const want=m=>{const ps=P(m).filter(p=>X[p]!=null);return ps.length?ps.reduce((s,p)=>s+X[p],0)/ps.length:null};let seq;
-    if(man)seq=[...row].sort((x,y)=>cv(x[0],x[1])-cv(y[0],y[1])).map(r=>r[0]);
-    else{const ord=[...row].sort((x,y)=>{const wa=want(x[0]),wb=want(y[0]);return (wa??x[1]*1e-3)-(wb??y[1]*1e-3)}).map(r=>r[0]);seq=[];const us=new Set(),inR=new Set(row.map(r=>r[0].id));
+  const media=a=>a.reduce((s,v)=>s+v,0)/a.length;
+  const arriba=m=>P(m).filter(p=>g[p]<g[m.id]&&X[p]!=null),abajo=m=>(kids[m.id]||[]).filter(k=>g[k]>g[m.id]&&X[k]!=null);
+  // coloca una fila respetando el orden y la separación, lo más cerca posible de donde quiere ir cada cuadro
+  // que ninguna línea de un progenitor lejano atraviese un cuadro de una fila intermedia
+  const cruza=(seq,r)=>{const cr=[];ms.forEach(c=>{if(g[c.id]<=r)return;P(c).forEach(p=>{if(g[p]<r&&X[p]!=null)cr.push(X[p]+NW/2)})});if(!cr.length)return;
+    let cur=-1e9;seq.forEach(m=>{let x=Math.max(X[m.id],cur);for(let k=0;k<50;k++){const c=cr.find(cx=>cx>x-10&&cx<x+NW+10);if(c==null)break;x=c+GAP/2+4}X[m.id]=x;cur=x+S})};
+  const coloca=(seq,ws)=>{const cl=[];ws.forEach(w=>{cl.push({n:1,s:w});while(cl.length>1){const A1=cl[cl.length-2],B1=cl[cl.length-1];if(A1.s/A1.n+A1.n*S>B1.s/B1.n+.01){cl.splice(-2,2,{n:A1.n+B1.n,s:A1.s+B1.s-B1.n*A1.n*S})}else break}});
+    let i=0;cl.forEach(c=>{const p=c.s/c.n;for(let k=0;k<c.n;k++)X[seq[i++].id]=p+k*S})};
+  const SEQ=[];
+  rows.forEach((row,r)=>{const want=m=>{const ps=arriba(m);return ps.length?media(ps.map(p=>X[p])):null};let seq;
+    if(man)seq=[...row].sort((x,y)=>cv(x[0],x[1])-cv(y[0],y[1])).map(q=>q[0]);
+    else{const ord=[...row].sort((x,y)=>{const wa=want(x[0]),wb=want(y[0]);return (wa??x[1]*1e-3)-(wb??y[1]*1e-3)}).map(q=>q[0]);seq=[];const us=new Set(),inR=new Set(row.map(q=>q[0].id));
       ord.forEach(m=>{if(us.has(m.id))return;us.add(m.id);seq.push(m);[...(pr[m.id]||[])].forEach(o=>{if(!us.has(o)&&inR.has(o)){us.add(o);seq.push(by[o])}})})}
-    const r=g[row[0][0].id],cruces=[];ms.forEach(c=>{if(g[c.id]<=r)return;P(c).forEach(p=>{if(g[p]<r&&X[p]!=null)cruces.push(X[p]+NW/2)})});
-    let cur=0;seq.forEach(m=>{const w=want(m);let x=Math.max(cur,w==null?cur:w);for(let k=0;k<50;k++){const c=cruces.find(cx=>cx>x-10&&cx<x+NW+10);if(c==null)break;x=c+GAP/2+4}X[m.id]=x;cur=x+NW+GAP})});
-  return {X,g,NW,RH,by,pr,hr,ms,P}};
-rArbol=function(a){const {X,g,NW,RH,by,pr,hr,ms,P}=layoutArbol(a);if(!ms.length)return '<p class="empty">Añade el primer miembro del linaje. Empieza por el más antiguo que conozcas.</p>';const NH=78,T=20;
-  const W=Math.max(...ms.map(m=>X[m.id]))+NW+20,H=(Math.max(...ms.map(m=>g[m.id]))+1)*RH;let L='';
+    let last=-S;const ws=seq.map(m=>{const w=want(m);last=w==null?last+S:w;return last});coloca(seq,ws);SEQ[r]=seq});
+  const baja=()=>{for(let r=1;r<nr;r++){coloca(SEQ[r],SEQ[r].map(m=>{const ps=arriba(m);return ps.length?media(ps.map(p=>X[p])):X[m.id]}));cruza(SEQ[r],r)}};
+  const sube=()=>{for(let r=nr-2;r>=0;r--){coloca(SEQ[r],SEQ[r].map(m=>{const ks=abajo(m);return ks.length?media(ks.map(k=>X[k])):X[m.id]}));cruza(SEQ[r],r)}};
+  // progenitores centrados sobre su descendencia (y la descendencia, bajo ellos)
+  for(let it=0;it<6;it++){sube();baja()}
+  const mn=Math.min(...ms.map(m=>X[m.id]))-(inf.length?70:0);ms.forEach(m=>X[m.id]=Math.round(X[m.id]-mn));
+  return {X,g,NW,RH,by,pr,hr,ms,P,inf}};
+rArbol=function(a){const {X,g,NW,RH,by,pr,hr,ms,P,inf}=layoutArbol(a);if(!ms.length)return '<p class="empty">Añade el primer miembro del linaje. Empieza por el más antiguo que conozcas.</p>';const NH=78,T=20;
+  const W=Math.max(...ms.map(m=>X[m.id]))+NW+20+(inf.length?70:0),H=(Math.max(...ms.map(m=>g[m.id]))+1)*RH;let L='';
   // cada hijo, unido a todos sus progenitores
   const fam={};ms.forEach(m=>{const ps=P(m);if(!ps.length)return;const k=[...ps].sort().join('|')+'>'+g[m.id];(fam[k]=fam[k]||{ps,kids:[]}).kids.push(m)});
   const lane={};Object.values(fam).forEach(F=>{const r=g[F.kids[0].id];lane[r]=lane[r]||0;F.lane=lane[r]++});
@@ -1942,6 +1972,10 @@ rArbol=function(a){const {X,g,NW,RH,by,pr,hr,ms,P}=layoutArbol(a);if(!ms.length)
     ps.forEach(p=>{L+=`<path d="M${X[p]+NW/2} ${g[p]*RH+T+NH}V${yb}"/>`});L+=`<path d="M${Math.min(...xs)} ${yb}H${Math.max(...xs)}"/>`;F.kids.forEach(k=>{L+=`<path d="M${X[k.id]+NW/2} ${yb}V${cy}"/>`})});
   const dn=new Set();ms.forEach(m=>(pr[m.id]||[]).forEach(o=>{const k=[m.id,o].sort().join();if(dn.has(k)||g[m.id]!==g[o])return;dn.add(k);const a1=Math.min(X[m.id],X[o])+NW,a2=Math.max(X[m.id],X[o]),y=g[m.id]*RH+T+NH/2;L+=`<path class="pa" d="M${a1} ${y-3}H${a2}M${a1} ${y+3}H${a2}"/>`}));
   ms.forEach(m=>(hr[m.id]||[]).forEach(o=>{const k=[m.id,o].sort().join()+'h';if(dn.has(k)||g[m.id]!==g[o])return;dn.add(k);if(P(m).some(p=>P(by[o]).includes(p)))return;const y=g[m.id]*RH+T;L+=`<path class="hm" d="M${X[m.id]+NW/2} ${y}V${y-12}H${X[o]+NW/2}V${y}"/>`}));
+  // pareja que también es progenitor o descendiente: línea de símbolos de infinito
+  inf.forEach(([x,y],i)=>{if(g[x]>g[y])[x,y]=[y,x];const izq=X[y]<X[x]||(X[y]===X[x]&&X[x]<W/2),o=izq?0:NW,x1=X[x]+o,y1=g[x]*RH+T+NH/2,x2=X[y]+o,y2=g[y]*RH+T+NH/2,bx=izq?Math.max(4,Math.min(x1,x2)-60):Math.max(x1,x2)+60;const id='gi'+String(a.id).replace(/\W/g,'')+i;
+    const d=g[x]===g[y]?`M${x1} ${y1}C${bx} ${y1-40} ${bx} ${y2+40} ${x2} ${y2}`:`M${x1} ${y1}C${bx} ${y1} ${bx} ${y2} ${x2} ${y2}`;const n=Math.ceil((Math.hypot(x2-x1,y2-y1)+140)/18);
+    L+=`<path id="${id}" class="infp" d="${d}"/><text class="inf"><textPath href="#${id}" startOffset="4">${'∞'.repeat(n)}</textPath></text>`});
   const z=gzDe(a.id);return gzBar(a.id,z)+`<div class="gview" data-gz="${esc(a.id)}"><div class="gsz" style="width:${Math.round(W*z+20)}px;height:${Math.round(H*z)}px"><div class="gwrap" data-arbol="${esc(a.id)}" data-w="${W}" data-h="${H}" data-z="${z}" style="width:${W}px;height:${H}px;transform:scale(${z})"><svg width="${W}" height="${H}" aria-hidden="true">${L}</svg>${ms.map(m=>{const p=get(m.personajeId),c=GCOL.includes(m.color)?m.color:'';return `<button class="gnode${V.am===m.id?' on':''}${p?' linked':''}${c?' gcol':''}" style="left:${X[m.id]}px;top:${g[m.id]*RH+T}px;width:${NW}px;height:${NH}px${c?';--gc:'+c:''}" data-act="gSel" data-id="${esc(m.id)}" data-gid="${esc(m.id)}"><b>${esc(m.nombre||nm(p)||'Sin nombre')}</b>${m.anos?`<small>${esc(m.anos)}</small>`:''}</button>`}).join('')}</div></div></div>`};
 const gLista=ns=>ns.length>1?ns.slice(0,-1).join(', ')+' y '+ns[ns.length-1]:ns[0]||'';
 const gHerTodos=(a,m)=>{const ms=a.miembros||[],ps=(m.padres||[]);return [...new Set([...gHer(m),...ms.filter(x=>x.id!==m.id&&(gHer(x).includes(m.id)||(x.padres||[]).some(p=>ps.includes(p)))).map(x=>x.id)])]};
@@ -1952,7 +1986,7 @@ rArboles=function(M){const xs=all('arbol').filter(a=>a.mundoId===M.id).sort(byO)
   const bloque=(t,ids)=>{const ns=ids.filter(x=>by[x]).map(nmOf).filter(Boolean);return ns.length?`<h4 class="lab">${t}</h4><p>${esc(gLista(ns))}</p>`:''};
   return tbar(`<button class="btn sm" data-act="sel" data-id="">‹ Genealogías</button><b class="sp ptit">${esc(a.nombre)}</b><button class="btn sm pri" data-act="gAdd">＋ Miembro</button><button class="btn sm" data-act="gMenu" aria-label="Opciones">⋯</button>`)+rArbol(a)
    +(m?`<article class="card ficha gficha" style="margin-top:14px"><div class="fhead"><div class="row" style="align-items:flex-start"><div class="sp"><h2>${esc(m.nombre||nm(p))}</h2>${m.anos?`<p class="rol">${esc(m.anos)}</p>`:''}</div><button class="btn sm" data-act="gEdit" data-id="${esc(m.id)}">Editar</button><button class="btn sm ghost" data-act="gSel" data-id="${esc(m.id)}" aria-label="Cerrar">✕</button></div></div><div class="fbody">${bloque('Hijo o hija de',m.padres||[])}${bloque('Hermanos',gHerTodos(a,m))}${bloque(gParTodos(a,m).length>1?'Parejas':'Pareja',gParTodos(a,m))}${bloque('Descendencia',ms.filter(x=>(x.padres||[]).includes(m.id)).map(x=>x.id))}${m.nota?`<h4 class="lab">Nota</h4>${rich(m.nota)}`:''}${p?`<button class="btn sm" style="margin-top:14px" data-act="irFicha" data-id="${esc(p.id)}">Abrir la ficha de ${esc(nm(p))}</button>`:''}</div></article>`:'')
-   +`<p class="phint" style="margin-top:12px">Toca a alguien para ver sus datos. Para cambiar el orden, arrastra un cuadro sobre otro de su misma fila (en el iPhone o el iPad, mantenlo pulsado antes de arrastrar). En la misma fila van las parejas, los hermanos y quienes nacen el mismo año; más abajo, la descendencia y quien nace después. Las líneas dobles unen parejas; las discontinuas, hermanos.</p>`};
+   +`<p class="phint" style="margin-top:12px">Toca a alguien para ver sus datos. Para cambiar el orden, arrastra un cuadro sobre otro de su misma fila (en el iPhone o el iPad, mantenlo pulsado antes de arrastrar). En la misma fila van las parejas, los hermanos y quienes nacen el mismo año; más abajo, la descendencia y quien nace después. Las líneas dobles unen parejas; las discontinuas, hermanos; la de ∞∞∞, una pareja que además es progenitor o descendiente.</p>`};
 gDlg=function(a,mid){const ms=(a.miembros||[]).map(x=>({...x}));const i=ms.findIndex(x=>x.id===mid);const m=i>=0?ms[i]:{id:'m'+Date.now().toString(36),nombre:'',anos:'',padres:[],parejas:[],hermanos:[],personajeId:'',nota:'',color:''};
   const otros=ms.filter(x=>x.id!==m.id);const M=mundo();const ps=persOf(M.id);
   const sel=(n,v,arr,none)=>`<select name="${n}"><option value="">${none}</option>${arr.map(x=>`<option value="${esc(x.id)}"${x.id===v?' selected':''}>${esc(x.nombre||nm(x))}</option>`).join('')}</select>`;
@@ -2076,6 +2110,15 @@ Object.assign(A,{
 });
 
 {const _rG=render;render=function(){const r=_rG.apply(this,arguments);if(!document.querySelector('.gview'))document.documentElement.classList.remove('gfs');return r}}
+/* mayúsculas y minúsculas en el cuaderno */
+Object.assign(A,{eCase:el=>{const ed=document.querySelector('#ed'),sl=getSelection();if(!ed||!sl.rangeCount||!ed.contains(sl.anchorNode)){ed&&ed.focus();return}
+  if(sl.isCollapsed&&sl.modify){sl.modify('move','backward','word');sl.modify('extend','forward','word')}
+  const r=sl.getRangeAt(0);if(r.collapsed)return;const up=el.dataset.v==='up';const ts=[];
+  if(r.commonAncestorContainer.nodeType===3)ts.push(r.commonAncestorContainer);else{const w=document.createTreeWalker(r.commonAncestorContainer,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(r.intersectsNode(n))ts.push(n)}
+  const sc=r.startContainer,so=r.startOffset,ec=r.endContainer,eo=r.endOffset;
+  ts.forEach(t=>{const v=t.nodeValue,i=t===sc?so:0,j=t===ec?eo:v.length;if(j<=i)return;const m=v.slice(i,j),n=up?m.toLocaleUpperCase('es'):m.toLocaleLowerCase('es');if(n.length!==m.length)return;if(n!==m)t.nodeValue=v.slice(0,i)+n+v.slice(j)});
+  try{const nr=document.createRange();nr.setStart(sc,so);nr.setEnd(ec,eo);sl.removeAllRanges();sl.addRange(nr)}catch(_){}
+  edDone()}});
 window.OTTO_X={CLS,fmtIn,marcar};
 })();
 
