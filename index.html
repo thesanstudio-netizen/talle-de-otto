@@ -704,6 +704,16 @@ html:not(.tableta) .gzh{display:none}
 .gsz{position:relative}
 .gsz .gwrap{transform-origin:0 0}
 .gview{touch-action:pan-x pan-y}
+/* ventana del árbol: alta, casi toda la pantalla */
+.gview[data-gz]{height:max(340px,calc(100vh - 230px));height:max(340px,calc(100dvh - 230px));max-height:none}
+/* pantalla completa */
+html.gfs{overflow:hidden}
+html.gfs .gzbar{position:fixed;z-index:1001;top:calc(env(safe-area-inset-top) + 8px);left:calc(env(safe-area-inset-left) + 8px);right:calc(env(safe-area-inset-right) + 8px);margin:0;padding:8px 10px;border-radius:14px;background:var(--paper);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+html.gfs .gzbar .gzv,html.gfs .gzbar .gzh{color:var(--ink);text-shadow:none}
+html.gfs .gview[data-gz]{position:fixed;z-index:1000;top:calc(env(safe-area-inset-top) + 66px);left:calc(env(safe-area-inset-left) + 8px);right:calc(env(safe-area-inset-right) + 8px);bottom:calc(env(safe-area-inset-bottom) + 8px);height:auto;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+html.gfs .gficha{position:fixed;z-index:1002;left:calc(env(safe-area-inset-left) + 16px);right:calc(env(safe-area-inset-right) + 16px);bottom:calc(env(safe-area-inset-bottom) + 16px);max-height:42vh;overflow:auto;margin:0!important;max-width:560px;margin-left:auto!important;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+html.gfs .gzbar{flex-wrap:nowrap} html.gfs .gzbar .gzh{display:none!important}
+html.gfs .gview[data-gz]{box-shadow:0 0 0 100vmax rgba(6,11,20,.96)}
 </style>
 </head>
 <body>
@@ -1703,7 +1713,7 @@ document.addEventListener('keydown',e=>{if(e.target.id==='notaN'&&e.key==='Enter
 const FE='︎';
 try{const x=JSON.parse(localStorage.getItem('otto-x')||'{}');if(x.gz)V.gz=x.gz;if(x.cls)V.cls=x.cls}catch(e){}
 const saveX=()=>{saveV();try{localStorage.setItem('otto-x',JSON.stringify({gz:V.gz||{},cls:V.cls||{}}))}catch(e){}};
-const OTTO_VER='1.4 · 5 de diciembre de 2026';
+const OTTO_VER='1.5 · 5 de diciembre de 2026';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- nombres de secciones ---------- */
@@ -1941,7 +1951,7 @@ rArboles=function(M){const xs=all('arbol').filter(a=>a.mundoId===M.id).sort(byO)
   const ms=a.miembros||[],m=ms.find(x=>x.id===V.am),p=m&&get(m.personajeId),by=Object.fromEntries(ms.map(x=>[x.id,x]));const nmOf=id=>by[id]?(by[id].nombre||nm(get(by[id].personajeId))):'';
   const bloque=(t,ids)=>{const ns=ids.filter(x=>by[x]).map(nmOf).filter(Boolean);return ns.length?`<h4 class="lab">${t}</h4><p>${esc(gLista(ns))}</p>`:''};
   return tbar(`<button class="btn sm" data-act="sel" data-id="">‹ Genealogías</button><b class="sp ptit">${esc(a.nombre)}</b><button class="btn sm pri" data-act="gAdd">＋ Miembro</button><button class="btn sm" data-act="gMenu" aria-label="Opciones">⋯</button>`)+rArbol(a)
-   +(m?`<article class="card ficha" style="margin-top:14px"><div class="fhead"><div class="row" style="align-items:flex-start"><div class="sp"><h2>${esc(m.nombre||nm(p))}</h2>${m.anos?`<p class="rol">${esc(m.anos)}</p>`:''}</div><button class="btn sm" data-act="gEdit" data-id="${esc(m.id)}">Editar</button><button class="btn sm ghost" data-act="gSel" data-id="${esc(m.id)}" aria-label="Cerrar">✕</button></div></div><div class="fbody">${bloque('Hijo o hija de',m.padres||[])}${bloque('Hermanos',gHerTodos(a,m))}${bloque(gParTodos(a,m).length>1?'Parejas':'Pareja',gParTodos(a,m))}${bloque('Descendencia',ms.filter(x=>(x.padres||[]).includes(m.id)).map(x=>x.id))}${m.nota?`<h4 class="lab">Nota</h4>${rich(m.nota)}`:''}${p?`<button class="btn sm" style="margin-top:14px" data-act="irFicha" data-id="${esc(p.id)}">Abrir la ficha de ${esc(nm(p))}</button>`:''}</div></article>`:'')
+   +(m?`<article class="card ficha gficha" style="margin-top:14px"><div class="fhead"><div class="row" style="align-items:flex-start"><div class="sp"><h2>${esc(m.nombre||nm(p))}</h2>${m.anos?`<p class="rol">${esc(m.anos)}</p>`:''}</div><button class="btn sm" data-act="gEdit" data-id="${esc(m.id)}">Editar</button><button class="btn sm ghost" data-act="gSel" data-id="${esc(m.id)}" aria-label="Cerrar">✕</button></div></div><div class="fbody">${bloque('Hijo o hija de',m.padres||[])}${bloque('Hermanos',gHerTodos(a,m))}${bloque(gParTodos(a,m).length>1?'Parejas':'Pareja',gParTodos(a,m))}${bloque('Descendencia',ms.filter(x=>(x.padres||[]).includes(m.id)).map(x=>x.id))}${m.nota?`<h4 class="lab">Nota</h4>${rich(m.nota)}`:''}${p?`<button class="btn sm" style="margin-top:14px" data-act="irFicha" data-id="${esc(p.id)}">Abrir la ficha de ${esc(nm(p))}</button>`:''}</div></article>`:'')
    +`<p class="phint" style="margin-top:12px">Toca a alguien para ver sus datos. Para cambiar el orden, arrastra un cuadro sobre otro de su misma fila (en el iPhone o el iPad, mantenlo pulsado antes de arrastrar). En la misma fila van las parejas, los hermanos y quienes nacen el mismo año; más abajo, la descendencia y quien nace después. Las líneas dobles unen parejas; las discontinuas, hermanos.</p>`};
 gDlg=function(a,mid){const ms=(a.miembros||[]).map(x=>({...x}));const i=ms.findIndex(x=>x.id===mid);const m=i>=0?ms[i]:{id:'m'+Date.now().toString(36),nombre:'',anos:'',padres:[],parejas:[],hermanos:[],personajeId:'',nota:'',color:''};
   const otros=ms.filter(x=>x.id!==m.id);const M=mundo();const ps=persOf(M.id);
@@ -1979,7 +1989,7 @@ document.addEventListener('click',e=>{if(GSUP&&e.target.closest&&e.target.closes
 /* zoom del árbol: botones, pellizco con dos dedos y Ctrl + rueda */
 const GZMIN=.25,GZMAX=2.5;
 const gzDe=id=>{const v=(V.gz||{})[id];return typeof v==='number'&&v>=GZMIN&&v<=GZMAX?Math.round(v*100)/100:1};
-const gzBar=(id,z)=>`<div class="gzbar" role="group" aria-label="Zoom del árbol"><button class="btn sm" data-act="gZoom" data-d="-1" aria-label="Alejar">−</button><span class="gzv">${Math.round(z*100)}%</span><button class="btn sm" data-act="gZoom" data-d="1" aria-label="Acercar">+</button><button class="btn sm" data-act="gFit">Ajustar</button><span class="mut small gzh">Pellizca con dos dedos para acercar o alejar</span></div>`;
+const gzBar=(id,z)=>`<div class="gzbar" role="group" aria-label="Zoom del árbol"><button class="btn sm" data-act="gZoom" data-d="-1" aria-label="Alejar">−</button><span class="gzv">${Math.round(z*100)}%</span><button class="btn sm" data-act="gZoom" data-d="1" aria-label="Acercar">+</button><button class="btn sm" data-act="gFit">Ajustar</button><button class="btn sm gfsb" data-act="gFull">${document.documentElement.classList.contains('gfs')?'✕ Salir':'⛶ Pantalla completa'}</button><span class="mut small gzh">Pellizca con dos dedos para acercar o alejar</span></div>`;
 function gzPon(gv,z,cx,cy,px,py){const w=gv.querySelector('.gwrap'),sz=gv.querySelector('.gsz');if(!w||!sz)return;z=clamp(z,GZMIN,GZMAX);
   w.style.transform=`scale(${z})`;w.dataset.z=z;sz.style.width=Math.round(+w.dataset.w*z+20)+'px';sz.style.height=Math.round(+w.dataset.h*z)+'px';
   if(px!=null){gv.scrollLeft=px*z-cx;gv.scrollTop=py*z-cy}const lb=gv.previousElementSibling&&gv.previousElementSibling.querySelector('.gzv');if(lb)lb.textContent=Math.round(z*100)+'%';return z}
@@ -2000,7 +2010,8 @@ document.addEventListener('wheel',e=>{if(!e.ctrlKey)return;const gv=e.target.clo
 Object.assign(A,{
   gZoom:el=>{const gv=el.closest('.gzbar').nextElementSibling;if(!gv)return;const w=gv.querySelector('.gwrap'),z=+w.dataset.z||1,cx=gv.clientWidth/2,cy=gv.clientHeight/2;
     gzGuarda(gv,gzPon(gv,+el.dataset.d>0?z*1.25:z/1.25,cx,cy,(gv.scrollLeft+cx)/z,(gv.scrollTop+cy)/z))},
-  gFit:el=>{const gv=el.closest('.gzbar').nextElementSibling;if(!gv)return;const w=gv.querySelector('.gwrap');const z=clamp(Math.min((gv.clientWidth-24)/+w.dataset.w,1),GZMIN,GZMAX);gzGuarda(gv,gzPon(gv,z,0,0,0,0))}
+  gFull:()=>{document.documentElement.classList.toggle('gfs');render();requestAnimationFrame(()=>{const b=document.querySelector('[data-act=gFit]');if(b)A.gFit(b)})},
+  gFit:el=>{const gv=el.closest('.gzbar').nextElementSibling;if(!gv)return;const w=gv.querySelector('.gwrap');const z=clamp(Math.min((gv.clientWidth-24)/+w.dataset.w,(gv.clientHeight-24)/+w.dataset.h,1),GZMIN,GZMAX);gzGuarda(gv,gzPon(gv,z,0,0,0,0))}
 });
 Object.assign(A,{
   gMas:el=>{const box=el.parentElement.querySelector('.gsel'),ss=box.querySelectorAll('select');if(ss.length>=GMAX)return;const c=ss[0].cloneNode(true);c.name=el.dataset.k+ss.length;c.value='';box.appendChild(c);if(ss.length+1>=GMAX)el.hidden=true;c.focus()},
@@ -2019,6 +2030,7 @@ const fondoDe=k=>all('fondo').filter(f=>f.clave===k&&/^data:image\/(webp|jpeg|pn
 const fkAhora=()=>V.sec==='plotear'?(V.sub.plotear?'plotear/'+V.sub.plotear:'plotear'):V.sec==='mundo'?(V.sub.mundo?'mundo/'+V.sub.mundo:'mundo'):V.sec==='clima'?'clima':'';
 const fst=document.createElement('style');fst.id='fondos-propios';document.head.appendChild(fst);let fcss=null;
 const r1=render;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.documentElement.classList.contains('gfs')&&!document.querySelector('dialog[open]')){document.documentElement.classList.remove('gfs');render()}});
 render=function(){const oc=ocultas();
   if(oc.has(V.sec))V.sec='inicio';
   ['plotear','mundo'].forEach(k=>{if(V.sub&&V.sub[k]&&oc.has(k+'/'+V.sub[k]))V.sub={...V.sub,[k]:''}});
@@ -2063,6 +2075,7 @@ Object.assign(A,{
   retCentrar:el=>{patch(el.dataset.id,{retPos:'50% 50%'},true);render()}
 });
 
+{const _rG=render;render=function(){const r=_rG.apply(this,arguments);if(!document.querySelector('.gview'))document.documentElement.classList.remove('gfs');return r}}
 window.OTTO_X={CLS,fmtIn,marcar};
 })();
 
