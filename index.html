@@ -688,6 +688,13 @@ body.con-lector #mpag,body.foco #mpag{display:none}
 .gcolo span{display:block;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:repeating-linear-gradient(45deg,transparent 0 5px,var(--line) 5px 6px)}
 .gcolo input:checked+span{outline:2px solid var(--gold);outline-offset:2px}
 .gcolo input:focus-visible+span{outline:2px solid currentColor;outline-offset:2px}
+.prow{display:flex;gap:6px 8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}
+.prow .sp{min-width:150px}
+.dlg .cchk,.cchk{display:flex!important;flex-direction:row!important;gap:8px;align-items:center;font-weight:500}
+.cchk input{width:auto;margin:0}
+.ccat{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:4px}.ccat select{width:auto}
+.pers{margin-top:16px}
+.pagebg .pers{color:#f7ead6;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 </style>
 </head>
 <body>
@@ -1710,39 +1717,72 @@ const sym=t=>t?`<span class="csym" style="--c:${t[3]}" aria-hidden="true">${t[2]
 const est=cat=>{V.cls=V.cls||{};const s=V.cls[cat]=V.cls[cat]||{};if(!('t' in s))s.t='';if(!('f' in s))s.f='';if(!('v' in s))s.v=null;return s};
 const valores=(M,f)=>[...new Set(all('entrada').filter(x=>x.mundoId===M.id).map(x=>String(x[af(f)]||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
 
+/* Fenómenos y dolencias: campos propios de cada tipo */
+const FCAT={leve:'Leve',cronica:'Crónica',mortal:'Mortal',congenita:'Congénita',no_congenita:'No congénita',infecciosa:'Infecciosa',no_infecciosa:'No infecciosa'};
+const CAUS=[['causas','Causas','area'],['consecuencias','Consecuencias','area']];
+const UBI=['ubicacion','Ubicación','txt'];
+CLS.fenomenos={t:'Tipo',tipos:[['natural','Fenómeno natural','☈','#2f8a80'],['artificial','Fenómeno artificial','⚙','#8d9aab'],['enfermedad','Enfermedad','☣','#b04545'],['dolencia','Dolencia','✚','#d07a2c'],['condicion','Condición','◐','#8a6fc0']],grupos:[],
+  ver:[['subtipo','Tipo de fenómeno natural'],['ubicacion','Ubicación'],['categoria','Categoría']],
+  porTipo:{natural:[['subtipo','Tipo de fenómeno','sel',['Geológico','Hidrometeorológico','Astronómico','Biológico']],...CAUS],
+    artificial:[UBI,...CAUS],
+    enfermedad:[UBI,['categoria','Categoría','cat',['leve','cronica','mortal','congenita','infecciosa']],['sintomas','Síntomas','area'],...CAUS,['medicinas','Medicinas','area'],['tratamiento','Tratamiento','area']],
+    dolencia:[UBI,['categoria','Categoría','cat',['leve','cronica','mortal','congenita','infecciosa']],['sintomas','Síntomas','area'],...CAUS,['tratamiento','Tratamiento','area']],
+    condicion:[UBI,['categoria','Categoría','cat',['leve','cronica','congenita']],['caracteristicas','Características','area'],...CAUS,['tratamiento','Tratamiento','area']]}};
+if(!CATS.some(c=>c[0]==='fenomenos'))CATS.splice(CATS.findIndex(c=>c[0]==='flora')+1,0,['fenomenos','Fenómenos y dolencias']);
+const verDe=cat=>CLS[cat].ver||campos(cat);
+const lblVer=(cat,f)=>(verDe(cat).find(x=>x[0]===f)||['',f])[1];
+const camposTipo=(cat,x)=>(CLS[cat].porTipo&&CLS[cat].porTipo[x.clasif])||[];
+const catLbls=x=>(Array.isArray(x.a_categoria)?x.a_categoria:[]).filter(k=>FCAT[k]).map(k=>FCAT[k]);
+const fvs=(x,f)=>f==='categoria'?catLbls(x):[String(x[af(f)]||'').trim()];
+
 const rE0=rEntradas;
 rEntradas=function(M,cat){if(!CLS[cat])return rE0(M,cat);
-  const C=CLS[cat],F=campos(cat),s=est(cat);if(s.f&&!F.some(x=>x[0]===s.f)){s.f='';s.v=null}
+  const C=CLS[cat],F=campos(cat),FV=verDe(cat),s=est(cat);if(s.f&&!FV.some(x=>x[0]===s.f)){s.f='';s.v=null}
   const xs=all('entrada').filter(x=>x.mundoId===M.id&&x.cat===cat).sort((a,b)=>nm(a).localeCompare(nm(b),'es'));const sel=xs.find(x=>x.id===V.sel);
-  const fv=x=>String(x[af(s.f)]||'').trim();
   const base=()=>s.t?xs.filter(x=>(x.clasif||'')===s.t):xs;
-  const filt=()=>{const q=fold(V.eq||'');let ys=base();if(s.f&&s.v!=null)ys=ys.filter(x=>fv(x)===s.v);if(q)ys=ys.filter(x=>fold([nm(x),x.texto,...F.map(([f])=>x[af(f)])].join(' ')).includes(q));return ys};
-  const sub=x=>F.map(([f])=>String(x[af(f)]||'').trim()).filter(Boolean).slice(-3).join(' · ');
+  const tiene=(x,v)=>{const a=fvs(x,s.f).filter(Boolean);return v===''?!a.length:a.includes(v)};
+  const textoDe=x=>[nm(x),x.texto,...FV.flatMap(([f])=>fvs(x,f)),...camposTipo(cat,x).filter(c=>c[2]==='area').map(c=>x[af(c[0])])].join(' ');
+  const filt=()=>{const q=fold(V.eq||'');let ys=base();if(s.f&&s.v!=null)ys=ys.filter(x=>tiene(x,s.v));if(q)ys=ys.filter(x=>fold(textoDe(x)).includes(q));return ys};
+  const sub=x=>(C.ver?FV.flatMap(([f])=>fvs(x,f)):F.map(([f])=>String(x[af(f)]||'').trim())).filter(Boolean).slice(C.ver?0:-3).slice(0,4).join(' · ');
   const fila=x=>{const sb=sub(x);return `<button class="item cls" data-act="sel" data-id="${esc(x.id)}" aria-current="${!!(sel&&sel.id===x.id)}">${sym(tipoDe(cat,x))}<span class="cbody"><b>${esc(nm(x))}</b>${sb?`<small class="mut">${esc(sb)}</small>`:''}</span></button>`};
   const el=()=>{const ys=filt();if(!ys.length)return `<p class="empty">${V.eq||s.t||s.v!=null?'Nada coincide.':'Aún no hay entradas.'}</p>`;
-    if(s.f&&s.v==null){const g={};ys.forEach(x=>{const k=fv(x);(g[k]=g[k]||[]).push(x)});const ks=Object.keys(g).sort((a,b)=>!a?1:!b?-1:a.localeCompare(b,'es'));
-      return ks.map(k=>`<div class="cgrp">${esc(k||'Sin '+lblDe(cat,s.f).toLowerCase())}</div>`+g[k].map(fila).join('')).join('')}
+    if(s.f&&s.v==null){const g={};ys.forEach(x=>{const a=fvs(x,s.f).filter(Boolean);(a.length?a:['']).forEach(k=>(g[k]=g[k]||[]).push(x))});const ks=Object.keys(g).sort((a,b)=>!a?1:!b?-1:a.localeCompare(b,'es'));
+      return ks.map(k=>`<div class="cgrp">${esc(k||'Sin '+lblVer(cat,s.f).toLowerCase())}</div>`+g[k].map(fila).join('')).join('')}
     return ys.map(fila).join('')};
   ELIST=el;
   const nT=k=>xs.filter(x=>(x.clasif||'')===k).length;
   const tchips=`<div class="itags cniv ctips">${[['','Todas',''],...C.tipos].map(t=>`<button class="ich" data-act="clsT" data-c="${cat}" data-v="${t[0]}" aria-pressed="${s.t===t[0]}">${t[0]?sym(t)+' ':''}${t[1]} <span class="n">${t[0]?nT(t[0]):xs.length}</span></button>`).join('')}</div>`;
-  let vbar=`<div class="cver"><label class="cversel">Ver por<select data-clsf="${cat}"><option value="">Todo junto</option>${C.grupos.map(([g,fs])=>`<optgroup label="${g}">${fs.map(([f,l])=>`<option value="${f}"${s.f===f?' selected':''}>${l}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
-  if(s.f){const g={};base().forEach(x=>{const k=fv(x);g[k]=(g[k]||0)+1});const ks=Object.keys(g).filter(Boolean).sort((a,b)=>a.localeCompare(b,'es'));
-    vbar+=`<div class="itags cniv"><button class="ich" data-act="clsV" data-c="${cat}" data-all="1" aria-pressed="${s.v==null}">Todos</button>${ks.map(k=>`<button class="ich" data-act="clsV" data-c="${cat}" data-v="${esc(k)}" aria-pressed="${s.v===k}">${esc(k)} <span class="n">${g[k]}</span></button>`).join('')}${g['']?`<button class="ich" data-act="clsV" data-c="${cat}" data-v="" aria-pressed="${s.v===''}">Sin ${esc(lblDe(cat,s.f).toLowerCase())} <span class="n">${g['']}</span></button>`:''}</div>`}
+  const opts=C.ver?FV.map(([f,l])=>`<option value="${f}"${s.f===f?' selected':''}>${l}</option>`).join(''):C.grupos.map(([g,fs])=>`<optgroup label="${g}">${fs.map(([f,l])=>`<option value="${f}"${s.f===f?' selected':''}>${l}</option>`).join('')}</optgroup>`).join('');
+  let vbar=`<div class="cver"><label class="cversel">Ver por<select data-clsf="${cat}"><option value="">Todo junto</option>${opts}</select></label>`;
+  if(s.f){const g={};let sin=0;base().forEach(x=>{const a=fvs(x,s.f).filter(Boolean);if(!a.length)sin++;a.forEach(k=>g[k]=(g[k]||0)+1)});const ks=Object.keys(g).sort((a,b)=>a.localeCompare(b,'es'));
+    vbar+=`<div class="itags cniv"><button class="ich" data-act="clsV" data-c="${cat}" data-all="1" aria-pressed="${s.v==null}">Todos</button>${ks.map(k=>`<button class="ich" data-act="clsV" data-c="${cat}" data-v="${esc(k)}" aria-pressed="${s.v===k}">${esc(k)} <span class="n">${g[k]}</span></button>`).join('')}${sin?`<button class="ich" data-act="clsV" data-c="${cat}" data-v="" aria-pressed="${s.v===''}">Sin ${esc(lblVer(cat,s.f).toLowerCase())} <span class="n">${sin}</span></button>`:''}</div>`}
   vbar+='</div>';
   const back=`<button class="btn sm only-m" style="margin-bottom:10px" data-act="sel" data-id="">‹ Volver</button>`;
   let d='<div class="card mut">Elige una entrada o crea una nueva.</div>';
-  if(sel){const T=tipoDe(cat,sel),id=esc(sel.id);
+  if(sel){const T=tipoDe(cat,sel),id=esc(sel.id),CT=camposTipo(cat,sel);
+    const campoEd=([f,l,k,op])=>{const v=sel[af(f)];
+      if(k==='area')return `<label>${l}<textarea rows="${Math.min(14,Math.max(3,String(v||'').split('\n').length+1))}" data-id="${id}" data-f="${af(f)}">${esc(v)}</textarea></label>`;
+      if(k==='sel')return `<label>${l}<select data-id="${id}" data-f="${af(f)}"><option value="">—</option>${op.map(o=>`<option${v===o?' selected':''}>${o}</option>`).join('')}</select></label>`;
+      if(k==='cat'){const a=Array.isArray(sel.a_categoria)?sel.a_categoria:[];return `<div class="semi">${l}<div class="ccat" data-catid="${id}">${op.map(o=>o==='congenita'||o==='infecciosa'?`<select data-cat="${o}" aria-label="${FCAT[o]}"><option value="">${FCAT[o]}: —</option><option value="${o}"${a.includes(o)?' selected':''}>${FCAT[o]}</option><option value="no_${o}"${a.includes('no_'+o)?' selected':''}>${FCAT['no_'+o]}</option></select>`:`<label class="cchk"><input type="checkbox" data-cat="${o}"${a.includes(o)?' checked':''}> ${FCAT[o]}</label>`).join('')}</div></div>`}
+      return `<label>${l}<input data-id="${id}" data-f="${af(f)}" value="${esc(v)}" list="cdl-${f}" autocomplete="off"></label>`};
     if(V.edit)d=`<div class="card stack"><div class="row"><h2 class="sp">${esc(nm(sel))}</h2><button class="btn sm pri" data-act="editar">Listo</button></div><label>Nombre<input data-id="${id}" data-f="nombre" value="${esc(sel.nombre)}"></label>
-      <label>${C.t}<select data-id="${id}" data-f="clasif"><option value="">Sin clasificar</option>${C.tipos.map(t=>`<option value="${t[0]}"${sel.clasif===t[0]?' selected':''}>${t[2]}${FE}  ${t[1]}</option>`).join('')}</select></label>
+      <label>${C.t}<select data-id="${id}" data-f="clasif"${C.porTipo?' data-rr="1"':''}><option value="">Sin clasificar</option>${C.tipos.map(t=>`<option value="${t[0]}"${sel.clasif===t[0]?' selected':''}>${t[2]}${FE}  ${t[1]}</option>`).join('')}</select></label>
       ${C.grupos.map(([g,fs])=>`<fieldset class="cfs"><legend>${g}</legend><div class="cgrid">${fs.map(([f,l])=>`<label>${l}<input data-id="${id}" data-f="${af(f)}" value="${esc(sel[af(f)])}" list="cdl-${f}" autocomplete="off"></label>`).join('')}</div></fieldset>`).join('')}
-      ${F.map(([f])=>`<datalist id="cdl-${f}">${valores(M,f).map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`).join('')}
-      <label>Descripción<textarea rows="${Math.min(22,Math.max(8,String(sel.texto||'').split('\n').length+2))}" data-id="${id}" data-f="texto">${esc(sel.texto)}</textarea></label><div class="row end"><button class="btn sm ghost danger" data-act="del" data-id="${id}">Borrar</button></div></div>`;
-    else{const kv=F.filter(([f])=>String(sel[af(f)]||'').trim());
-      d=`<article class="card ficha"><div class="fhead"><div class="row" style="align-items:flex-start"><div class="sp">${T?`<span class="cbadge" style="--c:${T[3]}">${T[2]}${FE} ${T[1]}</span>`:''}<h2${T?' style="margin-top:10px"':''}>${esc(nm(sel))}</h2></div><button class="btn sm" data-act="editar">Editar</button></div></div><div class="fbody">${kv.length?`<dl class="cdl">${kv.map(([f,l])=>{const v=String(sel[af(f)]).trim();return `<dt>${l}</dt><dd><button class="lnk" data-act="clsIr" data-c="${cat}" data-f="${f}" data-v="${esc(v)}" title="Ver todo lo de ${esc(v)}">${esc(v)}</button></dd>`}).join('')}</dl>`:''}${String(sel.texto||'').trim()?rich(sel.texto):'<p class="empty">Sin descripción todavía.</p>'}${cat==='lugares'?enPlanos(sel):''}</div></article>`}}
+      ${CT.length?`<fieldset class="cfs"><legend>${esc(T?T[1]:'')}</legend><div class="stack">${CT.map(campoEd).join('')}</div></fieldset>`:C.porTipo?'<p class="mut small">Elige el tipo para ver sus campos.</p>':''}
+      ${[...F.map(([f])=>f),...CT.filter(c=>c[2]==='txt').map(c=>c[0])].map(f=>`<datalist id="cdl-${f}">${valores(M,f).map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`).join('')}
+      <label>${C.porTipo?'Notas':'Descripción'}<textarea rows="${Math.min(22,Math.max(C.porTipo?4:8,String(sel.texto||'').split('\n').length+2))}" data-id="${id}" data-f="texto">${esc(sel.texto)}</textarea></label><div class="row end"><button class="btn sm ghost danger" data-act="del" data-id="${id}">Borrar</button></div></div>`;
+    else{const lnk=(f,v)=>`<button class="lnk" data-act="clsIr" data-c="${cat}" data-f="${f}" data-v="${esc(v)}" title="Ver todo lo de ${esc(v)}">${esc(v)}</button>`;
+      const kv=[...F.filter(([f])=>String(sel[af(f)]||'').trim()).map(([f,l])=>[l,lnk(f,String(sel[af(f)]).trim())]),
+        ...CT.filter(c=>c[2]!=='area').map(([f,l,k])=>k==='cat'?[l,catLbls(sel).map(v=>lnk('categoria',v)).join(' · ')]:[l,String(sel[af(f)]||'').trim()?lnk(f,String(sel[af(f)]).trim()):'']).filter(r=>r[1])];
+      const largos=CT.filter(c=>c[2]==='area'&&String(sel[af(c[0])]||'').trim()).map(([f,l])=>`<h4 class="lab">${l}</h4>${rich(sel[af(f)])}`).join('');
+      const tx=String(sel.texto||'').trim();
+      d=`<article class="card ficha"><div class="fhead"><div class="row" style="align-items:flex-start"><div class="sp">${T?`<span class="cbadge" style="--c:${T[3]}">${T[2]}${FE} ${T[1]}</span>`:''}<h2${T?' style="margin-top:10px"':''}>${esc(nm(sel))}</h2></div><button class="btn sm" data-act="editar">Editar</button></div></div><div class="fbody">${kv.length?`<dl class="cdl">${kv.map(([l,v])=>`<dt>${l}</dt><dd>${v}</dd>`).join('')}</dl>`:''}${largos}${tx?(largos?'<h4 class="lab">Notas</h4>':'')+rich(sel.texto):largos?'':'<p class="empty">Sin descripción todavía.</p>'}${cat==='lugares'?enPlanos(sel):''}</div></article>`}}
   return tbar(srch('eq',V.eq||'','Busca una entrada')+`<button class="btn sm pri" data-act="addEnt" data-v="${cat}">＋ Entrada</button>`)+tchips+vbar+`<div class="grid2 ${sel?'has-sel':''}"><div class="list" id="elist">${el()}</div><div class="detail">${sel?back:''}${d}</div></div>`};
 
-document.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.clsf){const s=est(el.dataset.clsf);s.f=el.value;s.v=null;saveV();render()}});
+document.addEventListener('change',e=>{const el=e.target;if(!el||!el.dataset)return;
+  if(el.dataset.clsf){const s=est(el.dataset.clsf);s.f=el.value;s.v=null;saveV();render();return}
+  if(el.dataset.rr&&el.dataset.id){patch(el.dataset.id,{[el.dataset.f]:el.value},true);render();return}
+  if(el.dataset.cat){const box=el.closest('[data-catid]');if(!box)return;const a=[];box.querySelectorAll('[data-cat]').forEach(c=>{if(c.type==='checkbox'){if(c.checked)a.push(c.dataset.cat)}else if(c.value)a.push(c.value)});patch(box.dataset.catid,{a_categoria:a},true)}});
 
 /* ---------- Lengua: idioma, dialecto y registro ---------- */
 const LCAMPOS=[['idioma','Idioma'],['dialecto','Dialecto'],['registro','Registro']];
@@ -1929,6 +1969,50 @@ Object.assign(A,{
   gDel:el=>{$('#modal').innerHTML='';const a=get(V.sel);const id=el.dataset.id;const ms=(a.miembros||[]).filter(x=>x.id!==id).map(x=>{const pp=gPar(x).filter(p=>p!==id);return {...x,padres:(x.padres||[]).filter(p=>p!==id),parejas:pp,pareja:pp[0]||'',hermanos:gHer(x).filter(h=>h!==id)}});V.am=null;patch(a.id,{miembros:ms},true);render()},
   gMenu:()=>{const a=get(V.sel);const man=(a.miembros||[]).some(m=>typeof m.col==='number');dlg(`<h3>${esc(a.nombre)}</h3>${fIn('n','Nombre',a.nombre)}${man?'<button type="button" class="btn sm" data-act="gAuto">Volver al orden automático</button>':''}<button type="button" class="btn sm ghost danger" data-act="del" data-id="${esc(a.id)}">Borrar genealogía</button>${btns('Guardar')}`,o=>{if(o.n.trim()){patch(a.id,{nombre:o.n.trim()},true);render()}})},
   gAuto:()=>{$('#modal').innerHTML='';const a=get(V.sel);patch(a.id,{miembros:(a.miembros||[]).map(m=>{const x={...m};delete x.col;return x})},true);render()}
+});
+
+/* ---------- 11. Personalizar: secciones visibles y fondos propios ---------- */
+const PSEC=[['escribir','Cuaderno'],['clima','Clima'],['plotear','Despacho'],['mundo','Mundo']];
+const PDES=[['sinopsis','Sinopsis'],['escaleta','Escaleta'],['personajes','Personajes'],['relaciones','Relaciones'],['citas','Citas'],['ideas','Ideas']];
+const CLAVE=/^[a-z]+(\/[a-z]+)?$/;
+const aj=()=>all('ajustes').sort((a,b)=>String(a.id).localeCompare(String(b.id)))[0]||null;
+const ocultas=()=>new Set(((aj()||{}).ocultas||[]).filter(k=>CLAVE.test(k)));
+const fondoDe=k=>all('fondo').filter(f=>f.clave===k&&/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(f.img||'')).sort((a,b)=>(b.fecha||0)-(a.fecha||0))[0]||null;
+const fkAhora=()=>V.sec==='plotear'?(V.sub.plotear?'plotear/'+V.sub.plotear:'plotear'):V.sec==='mundo'?(V.sub.mundo?'mundo/'+V.sub.mundo:'mundo'):V.sec==='clima'?'clima':'';
+const fst=document.createElement('style');fst.id='fondos-propios';document.head.appendChild(fst);let fcss=null;
+const r1=render;
+render=function(){const oc=ocultas();
+  if(oc.has(V.sec))V.sec='inicio';
+  ['plotear','mundo'].forEach(k=>{if(V.sub&&V.sub[k]&&oc.has(k+'/'+V.sub[k]))V.sub={...V.sub,[k]:''}});
+  r1();
+  document.querySelectorAll('#nav .nv[data-v],#tabbar .nv[data-v]').forEach(b=>{b.style.display=oc.has(b.dataset.v)?'none':''});
+  const mb=document.querySelector('#nav .nv[data-act="menu"]');if(mb)mb.textContent='Ajustes y copias';
+  if(V.sec==='plotear'||V.sec==='mundo'){const ts=document.querySelectorAll('#main .tli[data-v]');ts.forEach(b=>{b.style.display=oc.has(V.sec+'/'+b.dataset.v)?'none':''});
+    const fe=document.querySelector('#main .tli[data-v="fenomenos"] small');if(fe&&!fe.textContent)fe.textContent='Lo que amenaza';
+    const nv=ts.length&&ts[0].closest('nav');if(nv&&!nv.parentElement.querySelector('.pers'))nv.insertAdjacentHTML('afterend','<button class="btn sm ghost pers" data-act="personalizar">⚙ Personalizar secciones y fondos</button>')}
+  document.body.dataset.fk=fkAhora();
+  const css=[...new Set(all('fondo').map(f=>f.clave))].filter(k=>CLAVE.test(k)).map(k=>{const f=fondoDe(k);if(!f)return '';const u=`url("${f.img}")`;
+    return k==='clima'?`body[data-fk="clima"] .estbg i[data-i]{background-image:${u}!important;background-size:cover!important;background-position:center!important}`:`body[data-fk="${k}"] .pagebg::before{background-image:linear-gradient(rgba(10,12,18,.3),rgba(10,12,18,.5)),${u}!important;background-size:cover!important;background-position:center!important;filter:none!important;transform:none!important}`}).join('\n');
+  if(css!==fcss){fcss=css;fst.textContent=css}};
+function personalizar(){const oc=ocultas();
+  const fila=(k,l,vis,bg=true)=>{const f=fondoDe(k);return `<div class="prow">${vis?`<label class="cchk sp"><input type="checkbox" name="v:${k}"${oc.has(k)?'':' checked'}> ${esc(l)}</label>`:`<span class="sp">${esc(l)}</span>`}${bg?`<label class="btn sm ghost">${f?'Cambiar fondo':'Poner fondo'}<input type="file" accept="image/*" data-fondo="${k}" hidden></label><button type="button" class="btn sm ghost" data-act="fondoX" data-v="${k}"${f?'':' hidden'}>Quitar</button>`:''}</div>`};
+  dlg(`<h3>Personalizar el taller</h3><p class="mut small" style="margin:0">Desmarca lo que no vayas a usar y quedará oculto. No se borra nada: al volver a marcarlo, reaparece con todo lo que tenía. Los fondos que pongas aquí se guardan con tu novela y llegan también al otro dispositivo. Al quitar un fondo vuelve el de siempre.</p>
+    <h4 class="lab">Secciones</h4>${PSEC.map(([k,l])=>fila(k,l,true,k!=='escribir')).join('')}
+    <h4 class="lab">Despacho</h4>${fila('plotear','Portada del Despacho',false)}${PDES.map(([k,l])=>fila('plotear/'+k,l,true)).join('')}${fila('plotear/piedras','Semillas',false)}
+    <h4 class="lab">Mundo</h4>${fila('mundo','Portada de Mundo',false)}${CATS.map(([k,l])=>fila('mundo/'+k,l,true)).join('')}
+    ${btns('Guardar')}`,o=>{const keys=[...PSEC.map(x=>x[0]),...PDES.map(x=>'plotear/'+x[0]),...CATS.map(x=>'mundo/'+x[0])];const arr=keys.filter(k=>!o['v:'+k]);
+      const a=aj();if(a)patch(a.id,{ocultas:arr},true);else create({type:'ajustes',ocultas:arr});setTimeout(render,50);toast(arr.length?'Guardado. '+arr.length+(arr.length===1?' apartado oculto.':' apartados ocultos.'):'Guardado. Todo está visible.')})}
+document.addEventListener('change',e=>{const el=e.target;if(!el||!el.dataset||!el.dataset.fondo||!el.files||!el.files[0])return;const k=el.dataset.fondo,fl=el.files[0];el.value='';if(!CLAVE.test(k))return;
+  const lab=el.closest('label');if(lab)lab.firstChild.textContent='Preparando…';
+  imgData(fl,1800,1800,380000).then(async u=>{if(!u){toast('La imagen es demasiado grande.');if(lab)lab.firstChild.textContent='Poner fondo';return}
+    const f=fondoDe(k);if(f)patch(f.id,{img:u,fecha:Date.now()},true);else await create({type:'fondo',clave:k,img:u,fecha:Date.now()});
+    if(lab){lab.firstChild.textContent='Cambiar fondo ✓';const x=lab.parentElement.querySelector('[data-act="fondoX"]');if(x)x.hidden=false}render();toast('Fondo guardado.')})
+  .catch(()=>{toast('No he podido abrir esa imagen.');if(lab)lab.firstChild.textContent='Poner fondo'})});
+const m0=A.menu;
+Object.assign(A,{
+  personalizar:()=>personalizar(),
+  menu:(...a)=>{m0(...a);const f=document.getElementById('dlgf');if(!f)return;const h=f.querySelector('h3');if(h&&h.textContent==='Exportar y copias'){h.textContent='Ajustes y copias';h.insertAdjacentHTML('afterend','<button type="button" class="btn pri" data-act="personalizar">Personalizar secciones y fondos</button>')}},
+  fondoX:el=>{const k=el.dataset.v;all('fondo').filter(f=>f.clave===k).forEach(f=>remove(f.id));el.hidden=true;const lab=el.parentElement.querySelector('label.btn');if(lab)lab.firstChild.textContent='Poner fondo';render();toast('Vuelve el fondo de siempre.')}
 });
 
 /* ---------- acciones ---------- */
