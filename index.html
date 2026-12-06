@@ -737,6 +737,78 @@ html.gfs .gview[data-gz]{box-shadow:0 0 0 100vmax rgba(6,11,20,.96)}
 .gnode.dif::before{content:"";position:absolute;top:10px;left:-22px;width:70px;height:10px;background:#09090b;transform:rotate(-45deg);box-shadow:0 0 0 1px rgba(255,255,255,.14);pointer-events:none}
 .gnode .gcruz{font-family:Georgia,serif}
 .gnode .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ===== Parche 1.9 ===== */
+/* 1.4 soltar un documento sobre el botón */
+label.dropok{outline:2px dashed var(--gold);outline-offset:3px;background:color-mix(in srgb,var(--gold) 22%,transparent)!important}
+/* 2.3 conceptos clave: un brillo dorado y un punteado fino, distinto de negrita, subrayado o resaltado */
+.kc,#ed mark.kc{color:inherit;background:none;padding:0;border-bottom:1px dotted color-mix(in srgb,var(--gold) 85%,transparent);text-shadow:0 0 .55em color-mix(in srgb,var(--gold) 60%,transparent),0 0 .15em color-mix(in srgb,var(--gold) 35%,transparent);cursor:help}
+.kc{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;border-radius:2px;transition:background-color 2s linear}
+.kc.kchold{background:color-mix(in srgb,var(--gold) 30%,transparent)}
+.kcpop{position:fixed;z-index:1200;width:min(330px,calc(100vw - 16px));max-height:min(62vh,460px);overflow:auto;padding:12px;border-radius:14px;background:var(--paper);color:var(--ink);border:1px solid color-mix(in srgb,var(--gold) 60%,var(--line));box-shadow:0 14px 40px -10px rgba(0,0,0,.55);font:400 15px/1.35 Figtree,sans-serif;text-shadow:none}
+.kcpop .kch{display:flex;align-items:center;gap:8px}.kcpop .kch b{flex:1;font:400 19px/1.2 Forum,serif;letter-spacing:.03em;color:var(--gold)}
+.kcpop .kcx{border:0;background:none;color:var(--mut);font-size:16px;padding:4px 6px;cursor:pointer}
+.kcpop .kcn{margin:2px 0 8px;color:var(--mut);font-size:13px}
+.kcpop .kcg{margin:8px 0 4px}.kcpop .kcgt{font:600 12px Figtree,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:0 0 4px}.kcpop .kcgt span{opacity:.7}
+.kcpop .kcgo{display:block;width:100%;text-align:left;padding:8px 10px;margin:3px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.kcpop .kcgo:hover,.kcpop .kcgo:focus-visible{border-color:var(--gold)}
+.kcpop .kcsolo b{display:block;font-weight:600}.kcpop .kcsolo small{display:block;color:var(--mut);font-size:13px}
+/* pestañas de Cronología y de Genealogía y ramificaciones */
+.ctabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.ctab{padding:8px 14px;border-radius:999px;border:1px solid rgba(226,194,142,.75);background:rgba(12,14,20,.32);color:#f7ead6;font:500 14px Figtree,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.7);cursor:pointer}
+.ctab[aria-selected=true]{background:#b8844c;border-color:#e2c28e;color:#fff8ec}
+.clin .cadd{border-style:dashed}
+/* comparar cronologías */
+.cmph0{margin:0 0 8px;color:#f7ead6;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.cmpw{overflow:auto;max-height:max(360px,calc(100dvh - 260px));border-radius:14px;border:1px solid var(--line);background:var(--paper)}
+.cmpg{display:grid;min-width:min-content}
+.cmph{position:sticky;top:0;z-index:2;padding:10px 12px;background:var(--night);color:#f7ead6;font:400 17px/1.2 Forum,serif;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid #e2b86f}
+.cmpf{position:sticky;left:0;z-index:1;padding:10px;background:var(--card);color:var(--gold);font:600 13px/1.3 Figtree,sans-serif;border-right:1px solid var(--line);border-top:1px solid var(--line)}
+.cmph.cmpf{z-index:3;background:var(--night);color:#e6d6bb}
+.cmpc{padding:6px;border-top:1px solid var(--line);border-left:1px solid color-mix(in srgb,var(--line) 60%,transparent);display:flex;flex-direction:column;gap:6px}
+.cmpc.imp,.cmpf.imp{background-color:color-mix(in srgb,var(--card) 70%,var(--paper))}
+.cmpe{text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:400 14px/1.3 Figtree,sans-serif;cursor:pointer;border-left:3px solid var(--gold)}
+.cmpe.menor{border-left-color:var(--line);opacity:.92}
+.cmpe small{display:block;color:var(--mut);font-size:12px}.cmpe b{font-weight:600}
+/* calendarios */
+.calnav{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.calt{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 12px;padding:10px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.calt b{font:400 24px/1.1 Forum,serif;text-transform:uppercase;letter-spacing:.06em}
+.caly{display:inline-flex;align-items:center;gap:6px;font:500 14px Figtree,sans-serif}.caly input{width:96px;padding:4px 8px}
+.calg{display:grid;gap:4px;padding:8px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.calw{padding:6px 2px;text-align:center;font:600 12px Figtree,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cald{min-height:64px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:5px 6px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left;cursor:pointer;overflow:hidden;min-width:0}
+.cald .caln{font:600 14px Figtree,sans-serif}
+.cald small{display:block;max-width:100%;font-size:11px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cald.senal{border-color:var(--gold);box-shadow:inset 0 3px 0 var(--gold)}
+.cald .calnota{color:var(--gold);font-weight:600}
+.cald .calev{color:var(--ink);padding:1px 4px;border-radius:4px;background:color-mix(in srgb,var(--gold) 20%,transparent)}
+.calres ul{margin:4px 0 8px;padding-left:18px}
+@media(max-width:600px){.cald{min-height:48px;padding:4px}.cald small{font-size:10px}.calw{font-size:10px}}
+.caled .calrows{display:grid;gap:6px;margin-bottom:8px}
+.calrow{display:flex;align-items:center;gap:6px}.calrow input{min-width:0}
+.caln0{min-width:22px;color:var(--mut);font:500 13px Figtree,sans-serif;text-align:right}
+.cald0{display:inline-flex;align-items:center;gap:4px;font-size:13px;white-space:nowrap}.cald0 input{width:74px}
+/* árboles de contenido */
+.gnode.ctn{justify-content:center;padding:8px 10px;overflow:hidden}
+.gnode.ctn b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.gnode.ctn .ctsub{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:italic}
+.gnode.ctn .ctfe{display:block;font:600 11px Figtree,sans-serif;letter-spacing:.06em;color:var(--gold)}
+.gnode.ctn.on .ctfe{color:#e2b86f}
+.gnode.ctn .ctimg{display:block;flex:none;width:calc(100% + 20px);height:92px;margin:-8px -10px 6px;background:center/cover no-repeat;border-bottom:1px solid var(--line)}
+.gnode.ctn.raiz{border-width:2px;border-color:color-mix(in srgb,var(--gold) 70%,var(--line))}
+.gwrap path.rl-continua{stroke-width:2}
+.gwrap path.rl-discontinua{stroke-width:2;stroke-dasharray:9 6}
+.gwrap path.rl-puntos{stroke-width:3;stroke-dasharray:0 8;stroke-linecap:round}
+.gwrap text.rast{fill:var(--gold);font:700 30px/1 Georgia,serif;letter-spacing:2px;dominant-baseline:central;transform:translateY(5px)}
+.ctficha .ctbig{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:12px 12px 0 0}
+.ctimgrow{align-items:center}.ctprev{width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.rcomp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,48px);gap:4px;max-width:330px;margin:6px auto 0}
+.rdir{display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rdir input{position:absolute;opacity:0;pointer-events:none}
+.rdir span{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--gold);font:600 20px/1 Figtree,sans-serif;transform:rotate(var(--a))}
+.rdir input:checked+span{background:#b8844c;border-color:#e2c28e;color:#fff8ec}
+.rdir input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.rdc{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;border-radius:12px;border:2px solid color-mix(in srgb,var(--gold) 70%,var(--line));background:var(--card);font:400 16px/1.15 Forum,serif;text-transform:uppercase;letter-spacing:.04em;overflow:hidden}
 </style>
 </head>
 <body>
@@ -785,7 +857,7 @@ const fmt=n=>(n||0).toLocaleString('es-ES');
 const nextO=arr=>arr.reduce((m,x)=>Math.max(m,x.orden||0),0)+1;
 const niv=x=>x&&x.nivel==='menor'?'menor':'mayor';const evLbl=x=>x?(x.fecha?x.fecha+' · ':'')+nm(x):'';
 const prop=x=>x.propuesta?'':'';
-const OK={B:1,I:1,EM:1,STRONG:1,P:1,BR:1,DIV:1,H2:1,H3:1,BLOCKQUOTE:1,MARK:1,S:1,STRIKE:1,DEL:1,U:1};const OKC={c:1,sep:1};
+const OK={B:1,I:1,EM:1,STRONG:1,P:1,BR:1,DIV:1,H2:1,H3:1,BLOCKQUOTE:1,MARK:1,S:1,STRIKE:1,DEL:1,U:1};const OKC={c:1,sep:1,kc:1};
 function clean(html){const d=new DOMParser().parseFromString('<body>'+(html||''),'text/html');const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3)return;if(c.nodeType!==1){c.remove();return}walk(c);if(!OK[c.tagName]){c.replaceWith(...c.childNodes);return}[...c.attributes].forEach(a=>{if(!(a.name==='class'&&OKC[a.value]))c.removeAttribute(a.name)})})};walk(d.body);return d.body.innerHTML}
 function timeline(m){const ls=libsOf(m),one=ls.length<2,tl=[];ls.forEach((l,li)=>capsOf(l.id).forEach(c=>tl.push({id:c.id,label:(one?'':(l.titulo||'Libro '+(li+1))+' · ')+(c.titulo||'Capítulo')})));return tl}
 const posOf=(tl,id)=>tl.findIndex(x=>x.id===id);
@@ -916,7 +988,7 @@ function rLeer(L){const caps=capsOf(L.id).filter(c=>escsOf(c.id).some(e=>strip(e
   return `<div class="lector" style="--fs:${fs}px"><div class="lbar"><button class="btn sm" data-act="irCuaderno" aria-label="Volver al cuaderno">‹</button><button class="btn sm" data-act="lIndice" aria-expanded="${!!V.lIndice}">Índice</button><span class="sp mut small" style="text-align:center">${esc(L.titulo)} · ${i+1} de ${caps.length}</span><button class="btn sm" data-act="lPag" title="Vista de páginas, como el PDF">Páginas</button><button class="btn sm" data-act="lfs" data-d="-1" aria-label="Letra más pequeña">A−</button><button class="btn sm" data-act="lfs" data-d="1" aria-label="Letra más grande">A+</button></div>${V.lIndice?`<nav class="lidx list">${caps.map(x=>`<button class="item" data-act="lcap" data-id="${esc(x.id)}" aria-current="${x.id===c.id}">${esc(x.titulo||'Capítulo')}</button>`).join('')}</nav>`:''}<article class="libro">${ORN}<h2>${esc(c.titulo||'Capítulo')}</h2>${escsOf(c.id).filter(e=>strip(e.texto).trim()).map((e,k)=>(k?'<p class="lsep" aria-hidden="true">⁂</p>':'')+`<div class="ltexto">${clean(e.texto)}</div>`).join('')}<div class="lnav">${i?`<button class="btn" data-act="lcap" data-id="${esc(caps[i-1].id)}">‹ Anterior</button>`:'<span></span>'}${i<caps.length-1?`<button class="btn pri" data-act="lcap" data-id="${esc(caps[i+1].id)}">${esc(caps[i+1].titulo||'Siguiente')} ›</button>`:'<span class="mut small">Fin de lo escrito</span>'}</div></article></div>`}
 
 /* ---------- herramientas del editor ---------- */
-const ETB=`<div class="etb" role="toolbar" aria-label="Formato">${[['eCmd','bold','<b>N</b>','Negrita'],['eCmd','italic','<i style="font-family:Georgia,serif">K</i>','Cursiva'],['eCmd','underline','<u>S</u>','Subrayado'],['eCmd','strikeThrough','<s>abc</s>','Tachado'],['eCase','up','AA','Mayúsculas'],['eCase','lo','aa','Minúsculas'],['eMark','','<span class="hl">R</span>','Resaltar'],['|'],['eBlock','h2','Título','Título'],['eBlock','blockquote','Cita','Cita aparte'],['eBlock','p','Párrafo','Texto normal'],['eCenter','','≡','Centrar'],['|'],['eIns','raya','—','Raya de diálogo'],['eIns','comillas','« »','Comillas'],['eIns','sep','⁂','Separador de escena'],['|'],['eCmd','undo','↶','Deshacer'],['eCmd','redo','↷','Rehacer'],['|'],['eFs','-1','A−','Letra más pequeña'],['eFs','1','A+','Letra más grande']].map(b=>b[0]==='|'?'<span class="etsep"></span>':`<button class="btn sm ghost" data-act="${b[0]}" data-v="${b[1]}" title="${b[3]}" aria-label="${b[3]}">${b[2]}</button>`).join('')}</div>`;
+const ETB=`<div class="etb" role="toolbar" aria-label="Formato">${[['eCmd','bold','<b>N</b>','Negrita'],['eCmd','italic','<i style="font-family:Georgia,serif">K</i>','Cursiva'],['eCmd','underline','<u>S</u>','Subrayado'],['eCmd','strikeThrough','<s>abc</s>','Tachado'],['eCase','up','AA','Mayúsculas'],['eCase','lo','aa','Minúsculas'],['eKc','','◈','Concepto clave'],['eMark','','<span class="hl">R</span>','Resaltar'],['|'],['eBlock','h2','Título','Título'],['eBlock','blockquote','Cita','Cita aparte'],['eBlock','p','Párrafo','Texto normal'],['eCenter','','≡','Centrar'],['|'],['eIns','raya','—','Raya de diálogo'],['eIns','comillas','« »','Comillas'],['eIns','sep','⁂','Separador de escena'],['|'],['eCmd','undo','↶','Deshacer'],['eCmd','redo','↷','Rehacer'],['|'],['eFs','-1','A−','Letra más pequeña'],['eFs','1','A+','Letra más grande']].map(b=>b[0]==='|'?'<span class="etsep"></span>':`<button class="btn sm ghost" data-act="${b[0]}" data-v="${b[1]}" title="${b[3]}" aria-label="${b[3]}">${b[2]}</button>`).join('')}</div>`;
 document.addEventListener('mousedown',e=>{if(e.target.closest('.etb'))e.preventDefault()});
 function edSel(){const ed=$('#ed'),s=getSelection();if(!ed)return null;if(!s.rangeCount||!ed.contains(s.anchorNode)){ed.focus();return null}return s}
 function edBlock(){const s=getSelection(),ed=$('#ed');if(!s.rangeCount)return null;let n=s.anchorNode;while(n&&n!==ed){if(n.nodeType===1&&/^(P|DIV|H2|H3|BLOCKQUOTE)$/.test(n.tagName))return n;n=n.parentNode}return null}
@@ -1307,7 +1379,7 @@ let ro=null;addEventListener('resize',()=>{clearTimeout(ro);ro=setTimeout(()=>{i
 
 /* ---------- mundo ---------- */
 function rMundo(L,M){const s=V.sub.mundo||'';const cnt=c=>c==='fuentes'?all('fuente').filter(x=>x.mundoId===M.id).length:c==='galeria'?all('imagen').filter(x=>x.mundoId===M.id).length:c==='genealogias'?all('arbol').filter(x=>x.mundoId===M.id).length:c==='planos'?all('plano').filter(x=>x.mundoId===M.id).length:c==='lengua'?all('lexico').filter(x=>x.mundoId===M.id).length:all('entrada').filter(x=>x.mundoId===M.id&&x.cat===c).length;
-  const D={galeria:'Imágenes que te inspiran',planos:'Dónde está cada cosa',genealogias:'Familias, herencias y parentescos',lengua:'Palabras, expresiones y glosario',lugares:'Casas, caminos, paisajes',mitologia:'Leyendas, creencias y supersticiones',politica:'Quién manda y cómo',flora:'Lo que crece y lo que vive',cronologia:'Lo que pasó y cuándo',fuentes:'Documentos y bibliografía',otros:'Todo lo demás'};
+  const D={galeria:'Imágenes que te inspiran',planos:'Dónde está cada cosa',genealogias:'Familias, parentescos y ramificaciones',lengua:'Palabras, expresiones y glosario',lugares:'Casas, caminos, paisajes',mitologia:'Leyendas, creencias y supersticiones',politica:'Quién manda y cómo',flora:'Lo que crece y lo que vive',cronologia:'Lo que pasó y cuándo',fuentes:'Documentos y bibliografía',otros:'Todo lo demás'};
   if(!s)return sechero('mundo',M.nombre||'Mundo','',M.embMundo)+`<div class="body"><nav class="tlist" aria-label="Secciones del mundo">${CATS.map(([k,n])=>`<button class="tli" data-act="sub" data-v="${k}"><b>${esc(n)}</b><small>${esc(D[k]||'')}</small><span class="tcnt">${esc(cnt(k))}</span></button>`).join('')}</nav></div>`;
   return secbar('mundo',M.nombre||'Mundo',(CATS.find(c=>c[0]===s)||['',''])[1])+`<div class="body">${s==='galeria'?rGaleria(M):s==='genealogias'?rArboles(M):s==='planos'?rPlanos(M):s==='lengua'?rLengua(M):s==='fuentes'?rFuentes(M):rEntradas(M,s)}</div>`}
 function rGaleria(M){const xs=all('imagen').filter(x=>x.mundoId===M.id).sort((a,b)=>(b.creado||0)-(a.creado||0));const tags=[...new Set(xs.map(x=>(x.etiqueta||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));const f=V.gfil||'';const ys=f?xs.filter(x=>(x.etiqueta||'').trim()===f):xs;
@@ -1325,7 +1397,7 @@ function rLengua(M){const fl=V.filtro;const xs=all('lexico').filter(x=>x.mundoId
     d=`<div class="detail"><button class="btn sm only-m" style="margin-bottom:10px" data-act="sel" data-id="">‹ Volver</button>`+(V.edit?`<div class="card stack"><div class="row"><h2 class="sp">${esc(nm(sel))}</h2><button class="btn sm pri" data-act="editar">Listo</button></div>${F.map(([f,l,t])=>`<label>${l}${t?`<textarea rows="3" data-id="${esc(sel.id)}" data-f="${f}">${esc(sel[f])}</textarea>`:`<input data-id="${esc(sel.id)}" data-f="${f}" value="${esc(sel[f])}">`}</label>`).join('')}<label>Tipo<select data-id="${esc(sel.id)}" data-f="subtipo">${Object.entries(LEXN).map(([k,n])=>`<option value="${k}"${k===sel.subtipo?' selected':''}>${n}</option>`).join('')}</select></label><div class="row end"><button class="btn sm ghost danger" data-act="del" data-id="${esc(sel.id)}">Borrar</button></div></div>`
       :`<article class="card ficha"><div class="fhead"><div class="row" style="align-items:flex-start"><div class="sp"><span class="tag t-${esc(sel.subtipo)}">${LEXN[sel.subtipo]||''}</span><h2 style="margin-top:10px">${esc(nm(sel))}</h2>${sel.significado?`<p class="rol">${esc(sel.significado)}</p>`:''}</div><button class="btn sm" data-act="editar">Editar</button></div></div><div class="fbody">${F.slice(2).filter(([f])=>String(sel[f]||'').trim()).map(([f,l])=>`<h4 class="lab">${l}</h4>${rich(sel[f])}`).join('')}<h4 class="lab">Dónde aparece</h4>${u.length?`<div class="row" style="margin-top:8px">${u.map(e=>`<button class="btn sm" data-act="abrirW" data-id="${esc(e.id)}">${esc(e.titulo||'Escena')}</button>`).join('')}</div>`:'<p class="mut small">Todavía en ninguna escena.</p>'}</div></article>`)+`</div>`}
   return tbar(srch('lq',V.lq,'Busca una palabra o expresión')+`<div class="lexchips-in">${chips}</div><button class="btn sm pri" data-act="addLexQ">＋ Añadir</button>`)+`<div class="row lexchips-out" style="margin:-4px 0 14px">${chips}</div><div class="grid2 ${sel?'has-sel':''}"><div class="list" id="lexList">${ll()}</div>${d}</div>`}
-function rEntradas(M,cat){const crono=cat==='cronologia';const xs=all('entrada').filter(x=>x.mundoId===M.id&&x.cat===cat).sort(crono?byO:(a,b)=>nm(a).localeCompare(nm(b),'es'));const sel=xs.find(x=>x.id===V.sel);
+function rEntradas(M,cat){const crono=cat==='cronologia';const xs=all('entrada').filter(x=>x.mundoId===M.id&&x.cat===cat&&(!crono||(x.lineaId||'')===(V.clin||''))).sort(crono?byO:(a,b)=>nm(a).localeCompare(nm(b),'es'));const sel=xs.find(x=>x.id===V.sel);
   const add='';const q=fold(V.eq||'');let ys=q?xs.filter(x=>fold(nm(x)+' '+(x.fecha||'')+' '+(x.texto||'')).includes(q)):xs;if(crono&&V.cniv)ys=ys.filter(x=>niv(x)===V.cniv);
   const el=()=>!ys.length?`<p class="empty">${q?'Nada coincide.':'Aún no hay entradas.'}</p>`:crono?`<div class="tl"${q||V.cniv?'':' data-dlist="crono"'}>${ys.map(x=>`<button class="tlb ${niv(x)}" data-did="${esc(x.id)}" data-act="sel" data-id="${esc(x.id)}" aria-current="${!!(sel&&sel.id===x.id)}"><span class="tld">${esc(x.fecha||'')}</span><b>${esc(nm(x))}</b>${prop(x)}</button>`).join('')}</div>`:ys.map(x=>`<button class="item" data-act="sel" data-id="${esc(x.id)}" aria-current="${!!(sel&&sel.id===x.id)}"><b>${esc(nm(x))}</b>${prop(x)}</button>`).join('');ELIST=el;const list=el();
   const back=`<button class="btn sm only-m" style="margin-bottom:10px" data-act="sel" data-id="">‹ Volver</button>`;
@@ -1452,7 +1524,7 @@ async function restore(file){let data;try{data=JSON.parse(await file.text())}cat
 
 /* ---------- acciones ---------- */
 function move(id,d){const it=get(id);if(!it)return;let sib;
-  if(it.type==='capitulo')sib=capsOf(it.libroId);else if(it.type==='escena')sib=escsOf(it.capituloId);else sib=all('entrada').filter(x=>x.mundoId===it.mundoId&&x.cat===it.cat).sort(byO);
+  if(it.type==='capitulo')sib=capsOf(it.libroId);else if(it.type==='escena')sib=escsOf(it.capituloId);else sib=all('entrada').filter(x=>x.mundoId===it.mundoId&&x.cat===it.cat&&(x.lineaId||'')===(it.lineaId||'')).sort(byO);
   sib.forEach((x,i)=>{if(x.orden!==i+1)patch(x.id,{orden:i+1})});const i=sib.findIndex(x=>x.id===id),j=i+d;if(j<0||j>=sib.length)return;
   const a=sib[i],b=sib[j];patch(a.id,{orden:j+1});patch(b.id,{orden:i+1});if(a.type==='capitulo')queueRenum(a.libroId);render()}
 function addCap(){const L=get(V.libro),caps=capsOf(L.id),LS=libsOf(L.mundoId);dlg(`<h3>Nuevo capítulo</h3>${LS.length>1?`<label>Libro<select name="lb">${LS.map((l,i)=>`<option value="${esc(l.id)}"${l.id===L.id?' selected':''}>${ROM[i]||i+1} · ${esc(l.titulo)}</option>`).join('')}</select></label>`:''}${fIn('t','Título','','Nombre del capítulo (el número se pone solo)')}<label>POV<input name="p" list="povs" value="${esc(caps.length?(caps[caps.length-1].pov||''):'')}" placeholder="Quién narra"></label>${btns('Crear')}`,async o=>{const lb=o.lb||L.id;await create({type:'capitulo',libroId:lb,mundoId:L.mundoId,titulo:o.t.trim()||'Capítulo',pov:o.p.trim(),orden:nextO(capsOf(lb))})})}
@@ -1532,10 +1604,10 @@ const A={
   relD:el=>{relEdit(a=>a.splice(+el.dataset.i,1));render()},
   addLexQ:()=>{dlg(`<h3>Nueva entrada</h3><label>Tipo<select name="st"><option value="yssal">Palabra propia</option><option value="expresion">Expresión del mundo</option><option value="glosario">Término del glosario</option></select></label>${fIn('t','Palabra, expresión o término')}${fIn('s','Significado o traducción')}${btns('Guardar')}`,async o=>{if(!o.t.trim())return;V.sel=await create({type:'lexico',subtipo:o.st,mundoId:mundo().id,termino:o.t.trim(),significado:o.s.trim()});V.edit=false;render()})},
   addLex:el=>{const M=mundo(),st=el.dataset.v;dlg(`<h3>Nueva entrada · ${LEXN[st]}</h3>${fIn('t',LEX[st][0][1])}${fIn('s',LEX[st][1][1])}${btns('Guardar')}`,async o=>{if(!o.t.trim())return;V.sel=await create({type:'lexico',subtipo:st,mundoId:M.id,termino:o.t.trim(),significado:o.s.trim()});render()})},
-  addEnt:async el=>{const M=mundo(),cat=el.dataset.v;if(cat==='cronologia'){const xs=all('entrada').filter(x=>x.mundoId===M.id&&x.cat===cat).sort(byO);
+  addEnt:async el=>{const M=mundo(),cat=el.dataset.v;if(cat==='cronologia'){const lin=V.clin||'';const xs=all('entrada').filter(x=>x.mundoId===M.id&&x.cat===cat&&(x.lineaId||'')===lin).sort(byO);
     dlg(`<h3>Nuevo acontecimiento</h3>${fIn('n','Qué pasa')}${fIn('f','Fecha o época','','La noche del entierro…')}<label>Tipo de acontecimiento<select name="nv"><option value="mayor"${V.cniv==='menor'?'':' selected'}>Mayor: un hito de la historia</option><option value="menor"${V.cniv==='menor'?' selected':''}>Menor: un suceso secundario</option></select></label><label>Dónde va en la línea de tiempo<select name="p"><option value="fin">Al final</option><option value="ini">Al principio</option>${xs.map(x=>`<option value="${esc(x.id)}">Después de: ${esc((x.fecha?x.fecha+' · ':'')+nm(x))}</option>`).join('')}</select></label>${btns('Crear')}`,async o=>{if(!o.n.trim())return;
-      const k=o.p==='ini'?0:o.p==='fin'?xs.length:xs.findIndex(x=>x.id===o.p)+1;const id=await create({type:'entrada',cat,mundoId:M.id,nombre:o.n.trim(),fecha:(o.f||'').trim(),nivel:o.nv==='menor'?'menor':'mayor',texto:'',orden:k+0.5});
-      const ys=all('entrada').filter(x=>x.mundoId===M.id&&x.cat===cat).sort(byO);ys.forEach((x,i)=>{if(x.orden!==i+1)patch(x.id,{orden:i+1})});V.sel=id;V.edit=false;render()});return}
+      const k=o.p==='ini'?0:o.p==='fin'?xs.length:xs.findIndex(x=>x.id===o.p)+1;const id=await create({type:'entrada',cat,mundoId:M.id,nombre:o.n.trim(),fecha:(o.f||'').trim(),nivel:o.nv==='menor'?'menor':'mayor',texto:'',lineaId:lin,orden:k+0.5});
+      const ys=all('entrada').filter(x=>x.mundoId===M.id&&x.cat===cat&&(x.lineaId||'')===lin).sort(byO);ys.forEach((x,i)=>{if(x.orden!==i+1)patch(x.id,{orden:i+1})});V.sel=id;V.edit=false;render()});return}
     dlg(`<h3>Nueva entrada</h3>${fIn('n','Nombre')}${btns('Crear')}`,async o=>{if(!o.n.trim())return;V.sel=await create({type:'entrada',cat,mundoId:M.id,nombre:o.n.trim(),texto:'',orden:nextO(all('entrada').filter(x=>x.mundoId===M.id&&x.cat===cat))});render()})},
   nuevaCita:()=>{V.citaForm=!V.citaForm;render();if(V.citaForm){const t=$('#cT');t&&t.focus()}},
   citaP:el=>{V.sub={...V.sub,citasP:el.dataset.id||''};render()},
@@ -1747,11 +1819,11 @@ document.addEventListener('keydown',e=>{if(e.target.id==='notaN'&&e.key==='Enter
 const FE='︎';
 try{const x=JSON.parse(localStorage.getItem('otto-x')||'{}');if(x.gz)V.gz=x.gz;if(x.cls)V.cls=x.cls}catch(e){}
 const saveX=()=>{saveV();try{localStorage.setItem('otto-x',JSON.stringify({gz:V.gz||{},cls:V.cls||{}}))}catch(e){}};
-const OTTO_VER='1.8 · 6 de diciembre de 2026';
+const OTTO_VER='1.9 · 6 de diciembre de 2026';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- nombres de secciones ---------- */
-const CAT_N={mitologia:'Leyendas, creencias y tradiciones',flora:'Flora, fauna y mineralia'};
+const CAT_N={genealogias:'Genealogía y ramificaciones',mitologia:'Leyendas, creencias y tradiciones',flora:'Flora, fauna y mineralia'};
 CATS.forEach(c=>{if(CAT_N[c[0]])c[1]=CAT_N[c[0]]});
 
 /* ---------- clasificaciones de Mundo ---------- */
@@ -1908,7 +1980,7 @@ function fmScan(){fmQ=false;if(typeof fbar!=='undefined'&&!fbar.hidden&&!fbTa())
   ns.forEach(t=>{const p=t.parentElement;if(!p||p.closest(SKIP))return;const e=esc(t.nodeValue),h=fmtIn(e);if(h===e)return;const tp=document.createElement('template');tp.innerHTML=h;t.replaceWith(tp.content)})}
 new MutationObserver(()=>{if(!fmQ){fmQ=true;requestAnimationFrame(fmScan)}}).observe(document.body,{childList:true,subtree:true});
 
-const FB=[['**','<b>N</b>','Negrita (Ctrl+B)'],['*','<i>K</i>','Cursiva (Ctrl+I)'],['__','<u>S</u>','Subrayado (Ctrl+U)'],['~~','<s>abc</s>','Tachado (Ctrl+Mayús+X)'],['AA','AA','Mayúsculas (Ctrl+Mayús+U)'],['aa','aa','Minúsculas (Ctrl+Mayús+L)']];
+const FB=[['**','<b>N</b>','Negrita (Ctrl+B)'],['*','<i>K</i>','Cursiva (Ctrl+I)'],['__','<u>S</u>','Subrayado (Ctrl+U)'],['~~','<s>abc</s>','Tachado (Ctrl+Mayús+X)'],['AA','AA','Mayúsculas (Ctrl+Mayús+U)'],['aa','aa','Minúsculas (Ctrl+Mayús+L)'],['[[','◈','Concepto clave (Ctrl+Mayús+K)']];
 const fbar=document.createElement('div');fbar.className='fbar';fbar.hidden=true;fbar.setAttribute('role','toolbar');fbar.setAttribute('aria-label','Formato del texto');
 fbar.innerHTML=FB.map(([m,h,t])=>`<button type="button" data-mk="${m}" title="${t}" aria-label="${t.replace(/ \(.*/,'')}">${h}</button>`).join('');
 document.body.appendChild(fbar);let fbT=null;
@@ -1933,10 +2005,11 @@ document.addEventListener('focusin',e=>{if(esTxt(e.target)){clearTimeout(fbT);re
 document.addEventListener('focusout',()=>{clearTimeout(fbT);fbT=setTimeout(()=>{if(!fbTa())fbar.hidden=true},120)});
 addEventListener('scroll',()=>{if(!fbar.hidden)fbPos()},true);addEventListener('resize',fbPos);window.visualViewport&&visualViewport.addEventListener('resize',fbPos);
 document.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'&&!fbar.hidden)requestAnimationFrame(fbPos)});
-const fbDown=e=>{const b=e.target.closest('button[data-mk]');e.preventDefault();if(!b)return;const ta=fbTa();if(!ta)return;const mk=b.dataset.mk;if(mk==='AA'||mk==='aa')caso(ta,mk==='AA');else marcar(ta,mk)};
+const fbDown=e=>{const b=e.target.closest('button[data-mk]');e.preventDefault();if(!b)return;const ta=fbTa();if(!ta)return;const mk=b.dataset.mk;if(mk==='AA'||mk==='aa')caso(ta,mk==='AA');else if(mk==='[[')kcMark(ta);else marcar(ta,mk)};
 fbar.addEventListener('pointerdown',fbDown);fbar.addEventListener('mousedown',e=>e.preventDefault());fbar.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
 document.addEventListener('keydown',e=>{const ta=e.target;if(!esTxt(ta)||!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=e.key.toLowerCase();
   if(e.shiftKey&&(k==='u'||k==='l')){e.preventDefault();caso(ta,k==='u');return}
+  if(e.shiftKey&&k==='k'){e.preventDefault();kcMark(ta);return}
   const mk=!e.shiftKey&&k==='b'?'**':!e.shiftKey&&k==='i'?'*':!e.shiftKey&&k==='u'?'__':e.shiftKey&&k==='x'?'~~':null;if(mk){e.preventDefault();marcar(ta,mk)}});
 
 /* ---------- 3. Genealogías ---------- */
@@ -2057,12 +2130,12 @@ function gSwap(aid,x,y){const a=get(aid);if(!a)return;const L=layoutArbol(a);if(
   const ord=[...L.ms].sort((p,q)=>L.g[p.id]-L.g[q.id]||L.X[p.id]-L.X[q.id]).map(m=>m.id);const ci=Object.fromEntries(ord.map((id,i)=>[id,i]));[ci[x],ci[y]]=[ci[y],ci[x]];
   patch(a.id,{miembros:(a.miembros||[]).map(m=>({...m,col:ci[m.id]}))},true);render()}
 let GD=null,GSUP=false;
-document.addEventListener('pointerdown',e=>{if(e.button>0)return;const n=e.target.closest&&e.target.closest('.gwrap .gnode');if(!n)return;GD={n,w:n.closest('.gwrap'),id:n.dataset.gid,x0:e.clientX,y0:e.clientY,on:false,touch:e.pointerType!=='mouse',pid:e.pointerId,t:null,tg:null};
+document.addEventListener('pointerdown',e=>{if(e.button>0)return;const n=e.target.closest&&e.target.closest('.gwrap .gnode:not(.ctn)');if(!n)return;GD={n,w:n.closest('.gwrap'),id:n.dataset.gid,x0:e.clientX,y0:e.clientY,on:false,touch:e.pointerType!=='mouse',pid:e.pointerId,t:null,tg:null};
   if(GD.touch){const g=GD;g.t=setTimeout(()=>{if(GD===g)gdStart()},380)}});
 function gdStart(){GD.on=true;GD.n.classList.add('gdrag');try{GD.n.setPointerCapture(GD.pid)}catch(_){}navigator.vibrate&&navigator.vibrate(12)}
 document.addEventListener('pointermove',e=>{if(!GD)return;const dx=e.clientX-GD.x0,dy=e.clientY-GD.y0;
   if(!GD.on){if(GD.touch){if(Math.hypot(dx,dy)>10){clearTimeout(GD.t);GD=null}return}if(Math.hypot(dx,dy)>6)gdStart();else return}
-  const gz=+GD.w.dataset.z||1;GD.n.style.transform=`translate(${dx/gz}px,${dy/gz}px)`;GD.n.style.pointerEvents='none';const t=document.elementFromPoint(e.clientX,e.clientY),tn=t&&t.closest('.gwrap .gnode');
+  const gz=+GD.w.dataset.z||1;GD.n.style.transform=`translate(${dx/gz}px,${dy/gz}px)`;GD.n.style.pointerEvents='none';const t=document.elementFromPoint(e.clientX,e.clientY),tn=t&&t.closest('.gwrap .gnode:not(.ctn)');
   GD.w.querySelectorAll('.gtarget').forEach(x=>x!==tn&&x.classList.remove('gtarget'));GD.tg=tn&&tn!==GD.n?tn:null;if(GD.tg)GD.tg.classList.add('gtarget')});
 document.addEventListener('touchmove',e=>{if(GD&&GD.on)e.preventDefault()},{passive:false});
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.gwrap .gnode'))e.preventDefault()});
@@ -2168,6 +2241,310 @@ Object.assign(A,{eCase:el=>{const ed=document.querySelector('#ed'),sl=getSelecti
   ts.forEach(t=>{const v=t.nodeValue,i=t===sc?so:0,j=t===ec?eo:v.length;if(j<=i)return;const m=v.slice(i,j),n=up?m.toLocaleUpperCase('es'):m.toLocaleLowerCase('es');if(n.length!==m.length)return;if(n!==m)t.nodeValue=v.slice(0,i)+n+v.slice(j)});
   try{const nr=document.createRange();nr.setStart(sc,so);nr.setEnd(ec,eo);sl.removeAllRanges();sl.addRange(nr)}catch(_){}
   edDone()}});
+/* ===== Parche 1.9 =====
+   1.4 Arrastrar un documento hasta el botón de adjuntar.
+   2.3 Conceptos clave: se marcan en cualquier texto, se resaltan y, al mantenerlos pulsados
+       2 segundos, muestran en qué entradas aparecen.
+   14  Cronología: varias líneas de tiempo, comparar cronologías y calendarios propios.
+   3.5 Genealogía y ramificaciones: árboles de contenido. */
+
+/* ---------- 1.4 arrastrar documentos ---------- */
+const dropLab=t=>{const l=t&&t.closest&&t.closest('label');return l&&l.querySelector('input[type=file]')?l:null};
+const conArch=e=>!!e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files');
+let dropOn=null;const dropMark=l=>{if(dropOn&&dropOn!==l)dropOn.classList.remove('dropok');dropOn=l||null;if(l)l.classList.add('dropok')};
+document.addEventListener('dragover',e=>{if(!conArch(e))return;e.preventDefault();const l=dropLab(e.target);e.dataTransfer.dropEffect=l?'copy':'none';dropMark(l)});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget||!document.documentElement.contains(e.relatedTarget))dropMark(null)});
+document.addEventListener('drop',e=>{if(!conArch(e))return;e.preventDefault();const l=dropLab(e.target);dropMark(null);const fs=e.dataTransfer.files;if(!fs||!fs.length)return;
+  if(!l){toast(document.getElementById('fUp')?'Suelta el documento encima del botón «Adjuntar documento».':'Para adjuntar un documento, abre la fuente, pulsa Editar y suéltalo encima del botón «Adjuntar documento».');return}
+  const inp=l.querySelector('input[type=file]');try{const dt=new DataTransfer();dt.items.add(fs[0]);inp.files=dt.files}catch(_){try{inp.files=fs}catch(__){toast('Este navegador no deja soltar archivos aquí. Pulsa el botón para elegirlo.');return}}
+  inp.dispatchEvent(new Event('change',{bubbles:true}))});
+
+/* ---------- 2.3 conceptos clave ---------- */
+const KCRX=/\[\[([^\[\]\n]{1,80}?)\]\]/g, KCH=/<mark class="kc">([^<]{1,80})<\/mark>/g;
+const KTY=new Set(['personaje','entrada','lexico','fuente','arbol','ramas','cita','idea','escena','capitulo','libro','imagen','plano','calendario','linea']);
+const kcKey=t=>String(t||'').replace(/\s+/g,' ').trim().toLocaleLowerCase('es');
+const rxEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const kcStrs=(v,fn,d=0)=>{if(d>6||v==null)return;if(typeof v==='string'){if(!v.startsWith('data:'))fn(v);return}if(Array.isArray(v)){v.forEach(x=>kcStrs(x,fn,d+1));return}if(typeof v==='object')for(const k in v){if(k!=='id'&&k!=='type')kcStrs(v[k],fn,d+1)}};
+const kcItems=()=>{const M=mundo();return M?[...S.items.values()].filter(x=>KTY.has(x.type)&&x.mundoId===M.id):[]};
+let KC={t:0,m:null,rx:null};
+function kcTerms(){if(KC.m&&Date.now()-KC.t<1500)return KC;const m=new Map();const add=t=>{const k=kcKey(t);if(k&&!m.has(k))m.set(k,t.trim())};
+  kcItems().forEach(x=>kcStrs(x,v=>{if(v.includes('[[')){KCRX.lastIndex=0;let r;while(r=KCRX.exec(v))add(r[1])}if(x.type==='escena'&&v.includes('class="kc"')){KCH.lastIndex=0;let r;while(r=KCH.exec(v))add(r[1])}}));
+  const ks=[...m.keys()].sort((a,b)=>b.length-a.length);
+  KC={t:Date.now(),m,rx:ks.length?new RegExp('(^|[^\\p{L}\\p{N}])('+ks.map(rxEsc).join('|')+')(?![\\p{L}\\p{N}])','giu'):null};return KC}
+const kcOff=()=>{KC.m=null};
+{const _r=render;render=function(){KC.m=null;return _r.apply(this,arguments)}}
+const kcSpan=(t,k)=>`<span class="kc" data-kc="${esc(k)}" title="Concepto clave. Mantén pulsado para ver dónde aparece.">${esc(t)}</span>`;
+const KSKIP='textarea,input,select,option,script,style,svg,[contenteditable],#ed,.fbar,.kc,.kcpop,.ltexto,.pgw,#modal,.toast,#mpag';
+let kcQ=false;
+function kcScan(){kcQ=false;const root=document.getElementById('main')||document.body;if(!root)return;const T=kcTerms();
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];let n;
+  while(n=w.nextNode()){const v=n.nodeValue;if(!v||v.length<2)continue;if(v.includes('[['))ns.push(n);else if(T.rx){T.rx.lastIndex=0;if(T.rx.test(v))ns.push(n)}}
+  ns.forEach(t=>{const p=t.parentElement;if(!p||p.closest(KSKIP))return;const suelto=!p.closest('button,a,nav,.tbar,.secbar,.ctabs,.gzbar,label,h1,.calg,.cmph');
+    const parts=t.nodeValue.split(/\[\[([^\[\]\n]{1,80}?)\]\]/);let h='',cambia=parts.length>1;
+    parts.forEach((s,i)=>{if(i%2){h+=kcSpan(s,kcKey(s));return}
+      if(!suelto||!T.rx){h+=esc(s);return}let o=0;T.rx.lastIndex=0;s.replace(T.rx,(m,a,b,pos)=>{const st=pos+a.length;h+=esc(s.slice(o,st))+kcSpan(b,kcKey(b));o=st+b.length;cambia=true;return m});h+=esc(s.slice(o))});
+    if(!cambia)return;const tp=document.createElement('template');tp.innerHTML=h;t.replaceWith(tp.content)})}
+new MutationObserver(()=>{if(!kcQ){kcQ=true;requestAnimationFrame(kcScan)}}).observe(document.body,{childList:true,subtree:true,characterData:false});
+
+/* marcar en un cuadro de texto: [[así]] */
+function kcMark(ta){const v=ta.value;let a=ta.selectionStart,b=ta.selectionEnd;
+  if(a===b){while(a>0&&esLetra(v[a-1]))a--;while(b<v.length&&esLetra(v[b]))b++;if(a===b){toast('Selecciona la palabra o las palabras que serán concepto clave.');return}}
+  while(a<b&&/\s/.test(v[a]))a++;while(b>a&&/\s/.test(v[b-1]))b--;const sel=v.slice(a,b);
+  if(v.slice(a-2,a)==='[['&&v.slice(b,b+2)===']]'){ta.setRangeText(sel,a-2,b+2,'select');kcOff();return fin(ta)}
+  if(sel.startsWith('[[')&&sel.endsWith(']]')&&sel.length>4){ta.setRangeText(sel.slice(2,-2),a,b,'select');kcOff();return fin(ta)}
+  if(/\n/.test(sel)||sel.length>80){toast('Un concepto clave es una palabra o unas pocas palabras, en una sola línea.');return}
+  ta.setRangeText('[['+sel+']]',a,b,'end');ta.setSelectionRange(a+2,a+2+sel.length);kcOff();toast('«'+sel+'» es ahora un concepto clave.');return fin(ta)}
+/* marcar en el cuaderno */
+Object.assign(A,{eKc:()=>{const ed=document.querySelector('#ed'),s=getSelection();if(!ed||!s.rangeCount||!ed.contains(s.anchorNode)){toast('Selecciona primero la palabra en el texto.');return}
+  let n=s.anchorNode;while(n&&n!==ed){if(n.nodeType===1&&n.tagName==='MARK'&&n.classList.contains('kc')){n.replaceWith(...n.childNodes);kcOff();edDone();return}n=n.parentNode}
+  if(s.isCollapsed&&s.modify){s.modify('move','backward','word');s.modify('extend','forward','word')}
+  const t=s.toString(),tt=t.replace(/\s+$/,''),cola=t.slice(tt.length);if(!tt.trim()){toast('Selecciona primero la palabra en el texto.');return}
+  if(/\n/.test(tt)||tt.length>80){toast('Un concepto clave es una palabra o unas pocas palabras, en una sola línea.');return}
+  document.execCommand('insertHTML',false,'<mark class="kc">'+esc(tt)+'</mark>'+esc(cola));kcOff();edDone();toast('«'+tt.trim()+'» es ahora un concepto clave.')}});
+
+/* dónde aparece un concepto */
+const catN=k=>(CATS.find(z=>z[0]===k)||['',k])[1];
+const snip=t=>{t=String(t||'').replace(/<[^>]+>/g,' ').replace(/\[\[|\]\]/g,'').replace(/\s+/g,' ').trim();return t.length>48?t.slice(0,46)+'…':t};
+function kcCat(x){switch(x.type){
+  case 'personaje':return x.clase==='faccion'?'Facciones':'Personajes';case 'entrada':return x.cat==='cronologia'?'Cronología · '+linNom(mundo(),x.lineaId||''):catN(x.cat);
+  case 'lexico':return catN('lengua');case 'fuente':return catN('fuentes');case 'arbol':return 'Genealogías';case 'ramas':return 'Árboles de contenido';
+  case 'calendario':return 'Calendarios';case 'linea':return 'Líneas de tiempo';case 'imagen':return catN('galeria');case 'plano':return catN('planos');
+  case 'cita':return 'Citas';case 'idea':return 'Ideas';case 'libro':return 'Sinopsis';case 'capitulo':return 'Escaleta';case 'escena':return 'Cuaderno'}return ''}
+function kcTit(x){if(x.type==='escena')return x.titulo||(get(x.capituloId)||{}).titulo||'Escena';if(x.type==='cita'||x.type==='idea')return snip(x.texto)||'Sin texto';
+  if(x.type==='imagen')return x.pie||x.etiqueta||'Imagen';if(x.type==='linea'&&x.principal)return x.nombre||'Cronología principal';return snip(nm(x))}
+function kcDonde(k){const rx=new RegExp('(^|[^\\p{L}\\p{N}])'+rxEsc(k)+'(?![\\p{L}\\p{N}])','iu');const G=new Map();
+  kcItems().forEach(x=>{let si=false;kcStrs(x,v=>{if(si)return;const t=x.type==='escena'?v.replace(/<[^>]+>/g,' '):v;if(rx.test(t.replace(/\[\[|\]\]/g,'')))si=true});
+    if(!si)return;const c=kcCat(x);if(!c)return;if(!G.has(c))G.set(c,[]);G.get(c).push(x)});
+  return [...G.entries()].sort((a,b)=>a[0].localeCompare(b[0],'es'))}
+function kcIr(x){V.edit=false;V.ver=null;const s=(sec,sub)=>{V.sec=sec;V.sub={...V.sub,[sec]:sub}};
+  switch(x.type){case 'personaje':s('plotear','personajes');V.sel=x.id;break;
+    case 'entrada':s('mundo',x.cat);V.sel=x.id;if(x.cat==='cronologia'){V.clin=x.lineaId||'';V.ctab=''}break;
+    case 'lexico':s('mundo','lengua');V.sel=x.id;break;case 'fuente':s('mundo','fuentes');V.sel=x.id;break;
+    case 'arbol':s('mundo','genealogias');V.sel=x.id;V.gtab='';break;case 'ramas':s('mundo','genealogias');V.sel=x.id;V.gtab='ramas';V.rn=null;break;
+    case 'calendario':s('mundo','cronologia');V.sel=null;V.ctab='cal';V.ccal=x.id;V.caled=false;break;
+    case 'linea':s('mundo','cronologia');V.sel=null;V.ctab='';V.clin=x.principal?'':x.id;break;
+    case 'imagen':s('mundo','galeria');V.sel=null;break;case 'plano':s('mundo','planos');V.sel=x.id;break;
+    case 'cita':s('plotear','citas');V.sel=null;break;case 'idea':s('plotear','ideas');V.sel=null;break;
+    case 'libro':V.libro=x.id;s('plotear','sinopsis');V.sel=null;break;
+    case 'capitulo':V.libro=x.libroId;s('plotear','escaleta');V.sel=null;V.open={...(V.open||{}),[x.id]:true};break;
+    case 'escena':V.libro=x.libroId;V.escena=x.id;V.sec='escribir';break}
+  render();requestAnimationFrame(()=>scrollTo(0,0))}
+let KPOP=null;
+const kcCierra=()=>{if(KPOP){KPOP.remove();KPOP=null}};
+function kcPop(el){kcCierra();const k=el.dataset.kc||kcKey(el.textContent);const T=kcTerms();const nom=T.m.get(k)||el.textContent.trim();const gs=kcDonde(k);const n=gs.reduce((s,g)=>s+g[1].length,0);
+  const p=document.createElement('div');p.className='kcpop';p.setAttribute('role','dialog');p.setAttribute('aria-label','Dónde aparece '+nom);
+  p.innerHTML=`<div class="kch"><b>◈ ${esc(nom)}</b><button type="button" class="kcx" aria-label="Cerrar">✕</button></div><p class="kcn">${n?`Aparece en ${n===1?'una entrada':n+' entradas'}`:'Todavía no aparece en ninguna entrada.'}</p>`+
+    gs.map(([c,xs])=>xs.length===1?`<button type="button" class="kcgo kcsolo" data-kcid="${esc(xs[0].id)}"><b>${esc(c)}</b><small>${esc(kcTit(xs[0]))}</small></button>`
+      :`<div class="kcg"><div class="kcgt">${esc(c)} <span>${xs.length}</span></div>${xs.map(x=>`<button type="button" class="kcgo" data-kcid="${esc(x.id)}">${esc(kcTit(x))}</button>`).join('')}</div>`).join('');
+  document.body.appendChild(p);KPOP=p;const r=el.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
+  let top=r.bottom+8;if(top+h>innerHeight-8)top=Math.max(8,r.top-h-8);p.style.top=top+'px';p.style.left=clamp(r.left+r.width/2-w/2,8,innerWidth-w-8)+'px';
+  p.addEventListener('click',e=>{if(e.target.closest('.kcx')){kcCierra();return}const b=e.target.closest('[data-kcid]');if(!b)return;const x=get(b.dataset.kcid);kcCierra();if(x)kcIr(x)});
+  const f=p.querySelector('.kcgo')||p.querySelector('.kcx');f&&f.focus({preventScroll:true})}
+let KP=null,KSUP=false;
+document.addEventListener('pointerdown',e=>{if(KPOP&&!e.target.closest('.kcpop'))kcCierra();if(e.button>0)return;const k=e.target.closest&&e.target.closest('.kc');if(!k)return;
+  const kp={k,x:e.clientX,y:e.clientY};kp.t=setTimeout(()=>{if(KP!==kp)return;k.classList.remove('kchold');kp.done=true;KSUP=true;navigator.vibrate&&navigator.vibrate(15);kcPop(k)},2000);KP=kp;k.classList.add('kchold')},true);
+const kpFin=()=>{if(!KP)return;clearTimeout(KP.t);KP.k.classList.remove('kchold');if(KP.done)setTimeout(()=>{KSUP=false},450);KP=null};
+document.addEventListener('pointermove',e=>{if(KP&&!KP.done&&Math.hypot(e.clientX-KP.x,e.clientY-KP.y)>10)kpFin()});
+document.addEventListener('pointerup',kpFin);document.addEventListener('pointercancel',kpFin);
+document.addEventListener('click',e=>{if(KSUP&&!e.target.closest('.kcpop')){e.preventDefault();e.stopPropagation();KSUP=false}},true);
+document.addEventListener('contextmenu',e=>{const k=e.target.closest&&e.target.closest('.kc');if(!k)return;e.preventDefault();if(KP){clearTimeout(KP.t);KP.k.classList.remove('kchold');KP=null}kcPop(k)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&KPOP){kcCierra();e.stopPropagation()}},true);
+addEventListener('scroll',()=>{if(KPOP&&!KPOP.matches(':hover'))kcCierra()},{passive:true});
+
+/* ---------- 14 cronologías ---------- */
+const lineas=M=>all('linea').filter(l=>l.mundoId===M.id&&!l.principal).sort(byO);
+const linPrin=M=>all('linea').find(l=>l.mundoId===M.id&&l.principal);
+function linNom(M,id){if(id){const l=get(id);return l?l.nombre||'Línea de tiempo':'Línea de tiempo'}return M&&(linPrin(M)||{}).nombre||'Cronología principal'}
+const evDe=(M,id)=>all('entrada').filter(x=>x.mundoId===M.id&&x.cat==='cronologia'&&(x.lineaId||'')===id).sort(byO);
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const cals=M=>all('calendario').filter(c=>c.mundoId===M.id).sort(byO);
+/* fecha libre → año, mes y día (si los hay), para ordenar y alinear */
+function fechaK(raw,listas){const s=fold(raw);if(!s.trim())return null;let mi=null,mp=-1,mn='';
+  (listas||[MESES]).forEach(L=>L.forEach((m,i)=>{const f=fold(m).trim();if(!f)return;const r=s.search(new RegExp('(^|[^a-z0-9])'+rxEsc(f)+'(?![a-z0-9])'));if(r>=0&&(mp<0||r<mp)){mp=r;mi=i;mn=m}}));
+  const nums=[...s.matchAll(/(^|[^\d])(-?\d+)/g)].map(m=>({v:+m[2],i:m.index+m[1].length,l:m[2].replace('-','').length}));let d=null,y=null;
+  if(mi!=null){const an=nums.filter(n=>n.i<mp),de=nums.filter(n=>n.i>mp);const dd=an[an.length-1];if(dd&&dd.v>=1&&dd.v<=999&&mp-dd.i<9)d=dd.v;y=de.length?de[0].v:((an.find(n=>n!==dd)||{}).v??null)}
+  else if(nums.length)y=nums.reduce((a,b)=>b.l>a.l?b:a).v;
+  if(y==null)return null;if(/(^|[^a-z])(a\.? ?c\.?|antes de cristo)([^a-z]|$)/.test(s)&&y>0)y=-y;
+  return {y,m:mi,d,mn,k:y*1e6+(mi!=null?(mi+1)*1000:0)+(d||0)}}
+const fLbl=f=>!f?'Sin fecha':(f.d?f.d+' de ':'')+(f.m!=null?f.mn.toLocaleLowerCase('es')+' de ':'')+(f.y<0?(-f.y)+' a. C.':f.y);
+const ctabs=()=>`<div class="ctabs" role="tablist" aria-label="Cronología">${[['','Líneas de tiempo'],['cmp','Comparar cronologías'],['cal','Calendarios']].map(([k,n])=>`<button class="ctab" role="tab" data-act="cTab" data-v="${k}" aria-selected="${(V.ctab||'')===k}">${n}</button>`).join('')}</div>`;
+const rE19=rEntradas;
+rEntradas=function(M,cat){if(cat!=='cronologia')return rE19(M,cat);
+  const ls=lineas(M);if(V.clin&&!ls.some(l=>l.id===V.clin))V.clin='';
+  if(V.ctab==='cal')return ctabs()+rCals(M);if(V.ctab==='cmp')return ctabs()+rCmp(M);
+  const todas=[{id:'',nombre:linNom(M,'')},...ls],cur=V.clin||'';
+  const chips=`<div class="itags cniv clin"><span class="ftagl">Línea</span>${todas.map(l=>`<button class="ich" data-act="cLin" data-v="${esc(l.id)}" aria-pressed="${cur===l.id}">${esc(l.nombre)} <span class="mut">${evDe(M,l.id).length}</span></button>`).join('')}<button class="ich" data-act="cLinMenu" aria-label="Opciones de esta línea" title="Cambiar el nombre${cur?' o borrar':''}">⋯</button><button class="ich cadd" data-act="cLinAdd">＋ Línea de tiempo</button></div>`;
+  return ctabs()+chips+rE19(M,cat)};
+function rCmp(M){const ls=[{id:'',nombre:linNom(M,'')},...lineas(M)];let sel=Array.isArray(V.ccmp)?V.ccmp.filter(id=>ls.some(l=>l.id===id)):ls.map(l=>l.id);
+  const chips=`<div class="itags cniv"><span class="ftagl">Comparar</span>${ls.map(l=>`<button class="ich" data-act="cCmpT" data-v="${esc(l.id)}" aria-pressed="${sel.includes(l.id)}">${esc(l.nombre)}</button>`).join('')}</div>`;
+  if(ls.length<2)return chips+`<div class="card mut">Para comparar necesitas al menos dos líneas de tiempo. Créalas en «Líneas de tiempo» con «＋ Línea de tiempo».</div>`;
+  const cols=ls.filter(l=>sel.includes(l.id));if(!cols.length)return chips+`<p class="empty">Elige arriba las líneas de tiempo que quieres ver juntas.</p>`;
+  const listas=[MESES,...cals(M).map(c=>(c.meses||[]).map(m=>m.n||''))];const R=new Map();
+  cols.forEach(l=>{let last=null;evDe(M,l.id).forEach(x=>{const f=fechaK(x.fecha,listas);if(f)last=f;const k=last?last.k:-1e18;if(!R.has(k))R.set(k,{k,f:last,c:{}});const r=R.get(k);(r.c[l.id]=r.c[l.id]||[]).push(x)})});
+  const rows=[...R.values()].sort((a,b)=>a.k-b.k);if(!rows.length)return chips+`<p class="empty">Estas líneas de tiempo todavía no tienen acontecimientos.</p>`;
+  const ev=x=>`<button class="cmpe ${niv(x)}" data-act="cmpIr" data-id="${esc(x.id)}">${x.fecha?`<small>${esc(x.fecha)}</small>`:''}<b>${esc(nm(x))}</b></button>`;
+  return chips+`<p class="mut small cmph0">Cada fila es una fecha: lo que pasa a la vez queda a la misma altura, y las fechas cercanas, juntas. Los acontecimientos sin fecha van con la fecha anterior de su línea.</p><div class="cmpw"><div class="cmpg" style="grid-template-columns:minmax(86px,120px) repeat(${cols.length},minmax(190px,1fr))"><div class="cmph cmpf">Fecha</div>${cols.map(l=>`<div class="cmph">${esc(l.nombre)}</div>`).join('')}${rows.map((r,i)=>`<div class="cmpf${i%2?' imp':''}">${esc(fLbl(r.f))}</div>${cols.map(l=>`<div class="cmpc${i%2?' imp':''}">${(r.c[l.id]||[]).map(ev).join('')}</div>`).join('')}`).join('')}</div></div>`}
+
+/* calendarios */
+const calLen=c=>(c.meses||[]).reduce((s,m)=>s+Math.max(1,+m.d||1),0);
+const calVista=c=>{V.cview=V.cview||{};const v=V.cview[c.id]||{y:1,m:0};const nm_=(c.meses||[]).length;if(v.m>=nm_)v.m=Math.max(0,nm_-1);return V.cview[c.id]=v};
+function rCals(M){const cs=cals(M);const c=V.ccal&&cs.find(x=>x.id===V.ccal);
+  if(!c)return tbar(`<span class="sp"></span><button class="btn sm pri" data-act="calAdd">＋ Calendario</button>`)+`<div class="tiles">${cs.map(x=>`<button class="tile" data-act="calSel" data-id="${esc(x.id)}"><b>${esc(x.nombre)}</b><span class="cnt">${(x.meses||[]).length}</span><small>meses · año de ${calLen(x)} días</small></button>`).join('')||'<p class="empty">Diseña tu primer calendario: sus meses, cuántos días tiene cada uno y cómo se llaman los días de la semana.</p>'}</div>`;
+  const head=tbar(`<button class="btn sm" data-act="calSel" data-id="">‹ Calendarios</button><b class="sp ptit">${esc(c.nombre)}</b><button class="btn sm${V.caled?' pri':''}" data-act="calEd">${V.caled?'Listo':'✎ Diseñar'}</button><button class="btn sm" data-act="calMenu" aria-label="Opciones">⋯</button>`);
+  return head+(V.caled?calDis(c):calMes(M,c))}
+function calDis(c){const ms=c.meses||[],ws=c.semana||[],id=esc(c.id);
+  return `<div class="card stack caled"><p class="mut small" style="margin:0">Diseña el calendario a tu manera. Los cambios se guardan solos.</p>
+    <label>Nombre<input data-calid="${id}" data-calf="nombre" value="${esc(c.nombre)}"></label>
+    <label>Cómo se cuentan los años <small class="mut">(lo que va detrás del número)</small><input data-calid="${id}" data-calf="era" value="${esc(c.era||'')}" placeholder="de la Era del Eclipse" autocomplete="off"></label>
+    <fieldset class="cfs"><legend>Meses</legend><div class="calrows">${ms.map((m,i)=>`<div class="calrow"><span class="caln0">${i+1}</span><input class="sp" data-calid="${id}" data-calm="${i}" data-k="n" value="${esc(m.n)}" aria-label="Nombre del mes ${i+1}" autocomplete="off"><label class="cald0"><input type="number" min="1" max="999" inputmode="numeric" data-calid="${id}" data-calm="${i}" data-k="d" value="${Math.max(1,+m.d||1)}" aria-label="Días del mes ${i+1}"> días</label><button type="button" class="btn sm ghost" data-act="calMv" data-l="meses" data-i="${i}" data-d="-1" aria-label="Subir" ${i?'':'disabled'}>↑</button><button type="button" class="btn sm ghost" data-act="calMv" data-l="meses" data-i="${i}" data-d="1" aria-label="Bajar" ${i<ms.length-1?'':'disabled'}>↓</button><button type="button" class="btn sm ghost danger" data-act="calX" data-l="meses" data-i="${i}" aria-label="Quitar el mes">✕</button></div>`).join('')}</div>
+      <div class="row"><button type="button" class="btn sm" data-act="calMas" data-l="meses">＋ Mes</button><span class="mut small sp">${ms.length} ${ms.length===1?'mes':'meses'} · año de ${calLen(c)} días</span></div></fieldset>
+    <fieldset class="cfs"><legend>Días de la semana</legend><div class="calrows">${ws.map((w,i)=>`<div class="calrow"><span class="caln0">${i+1}</span><input class="sp" data-calid="${id}" data-cals="${i}" value="${esc(w)}" aria-label="Día ${i+1} de la semana" autocomplete="off"><button type="button" class="btn sm ghost" data-act="calMv" data-l="semana" data-i="${i}" data-d="-1" aria-label="Subir" ${i?'':'disabled'}>↑</button><button type="button" class="btn sm ghost" data-act="calMv" data-l="semana" data-i="${i}" data-d="1" aria-label="Bajar" ${i<ws.length-1?'':'disabled'}>↓</button><button type="button" class="btn sm ghost danger" data-act="calX" data-l="semana" data-i="${i}" aria-label="Quitar el día">✕</button></div>`).join('')}</div>
+      <div class="row"><button type="button" class="btn sm" data-act="calMas" data-l="semana">＋ Día de la semana</button><span class="mut small sp">${ws.length?'Semanas de '+ws.length+' días':'Sin semanas: los días se cuentan sin nombre'}</span></div></fieldset>
+    ${ws.length?`<label>El primer día del año 1 es<select data-calid="${id}" data-calf="ini">${ws.map((w,i)=>`<option value="${i}"${(+c.ini||0)===i?' selected':''}>${esc(w||'Día '+(i+1))}</option>`).join('')}</select></label>`:''}
+  </div>`}
+function calMes(M,c){const ms=c.meses||[],ws=c.semana||[];if(!ms.length)return `<div class="card mut">Este calendario aún no tiene meses. Pulsa «✎ Diseñar» para crearlos.</div>`;
+  const v=calVista(c),mes=ms[v.m],nd=Math.max(1,+mes.d||1),W=ws.length,Y=calLen(c);
+  const idx=(v.y-1)*Y+ms.slice(0,v.m).reduce((s,m)=>s+Math.max(1,+m.d||1),0);const off=W?(((+c.ini||0)+idx)%W+W)%W:0;const notas=c.notas||{};
+  const listas=[ms.map(m=>m.n||'')];const evs=all('entrada').filter(x=>x.mundoId===M.id&&x.cat==='cronologia').map(x=>({x,f:fechaK(x.fecha,listas)})).filter(o=>o.f&&o.f.y===v.y&&o.f.m===v.m);
+  const delDia=d=>evs.filter(o=>o.f.d===d).map(o=>o.x),delMes=evs.filter(o=>!o.f.d).map(o=>o.x);
+  let g='';if(W)g+=ws.map(w=>`<div class="calw" title="${esc(w)}">${esc(w)}</div>`).join('');for(let i=0;i<off;i++)g+='<div class="calv"></div>';
+  for(let d=1;d<=nd;d++){const n=notas[(v.m)+'-'+d],e=delDia(d);g+=`<button class="cald${n?' senal':''}${e.length?' conev':''}" data-act="calDia" data-d="${d}" aria-label="${d} de ${esc(mes.n)}${n?': '+esc(n):''}"><span class="caln">${d}</span>${n?`<small class="calnota">${esc(n)}</small>`:''}${e.map(x=>`<small class="calev">${esc(nm(x))}</small>`).join('')}</button>`}
+  const señal=Object.entries(notas).filter(([k])=>k.startsWith(v.m+'-')).sort((a,b)=>+a[0].split('-')[1]-+b[0].split('-')[1]);
+  return `<div class="calnav"><button class="btn sm" data-act="calNav" data-d="-1" aria-label="Mes anterior">‹</button><div class="calt"><b>${esc(mes.n||'Mes '+(v.m+1))}</b><label class="caly">Año <input type="number" data-calyear="${esc(c.id)}" value="${v.y}" inputmode="numeric" aria-label="Año"></label>${c.era?`<span class="mut">${esc(c.era)}</span>`:''}</div><button class="btn sm" data-act="calNav" data-d="1" aria-label="Mes siguiente">›</button></div>
+    <div class="calg" style="grid-template-columns:repeat(${W||7},minmax(0,1fr))">${g}</div>
+    <p class="phint" style="margin-top:10px">Toca un día para marcarlo como día señalado (se repite cada año). Los acontecimientos de las cronologías aparecen en su día si su fecha usa los meses de este calendario, por ejemplo «3 de ${esc(mes.n||'…')} de ${v.y}».</p>
+    ${señal.length||delMes.length?`<div class="card calres">${señal.length?`<h4 class="lab">Días señalados de ${esc(mes.n)}</h4><ul>${señal.map(([k,t])=>`<li><b>${k.split('-')[1]}</b> · ${esc(t)}</li>`).join('')}</ul>`:''}${delMes.length?`<h4 class="lab">En ${esc(mes.n)} de ${v.y}, sin día</h4><ul>${delMes.map(x=>`<li><button class="lnk" data-act="cmpIr" data-id="${esc(x.id)}">${esc(nm(x))}</button></li>`).join('')}</ul>`:''}</div>`:''}`}
+const calGet=()=>get(V.ccal);
+const calPon=(o,now=true)=>{const c=calGet();if(!c)return;patch(c.id,o,now)};
+document.addEventListener('input',e=>{const el=e.target;if(!el||!el.dataset||!el.dataset.calid)return;const c=get(el.dataset.calid);if(!c)return;
+  if(el.dataset.calf&&el.dataset.calf!=='ini')patch(c.id,{[el.dataset.calf]:el.value});
+  else if(el.dataset.calm!=null){const ms=(c.meses||[]).map(m=>({...m})),i=+el.dataset.calm;if(!ms[i])return;if(el.dataset.k==='d'){const n=parseInt(el.value,10);if(!(n>=1))return;ms[i].d=Math.min(999,n)}else ms[i].n=el.value;patch(c.id,{meses:ms});const s=el.closest('fieldset').querySelector('.row .mut');if(s)s.textContent=`${ms.length} ${ms.length===1?'mes':'meses'} · año de ${calLen({meses:ms})} días`}
+  else if(el.dataset.cals!=null){const ws=[...(c.semana||[])],i=+el.dataset.cals;ws[i]=el.value;patch(c.id,{semana:ws})}});
+document.addEventListener('change',e=>{const el=e.target;if(!el||!el.dataset)return;
+  if(el.dataset.calid&&el.dataset.calf==='ini'){patch(el.dataset.calid,{ini:+el.value||0},true);return}
+  if(el.dataset.calyear){const c=get(el.dataset.calyear);const y=parseInt(el.value,10);if(c&&Number.isFinite(y)){calVista(c).y=y;render()}}});
+const GREG=[['Enero',31],['Febrero',28],['Marzo',31],['Abril',30],['Mayo',31],['Junio',30],['Julio',31],['Agosto',31],['Septiembre',30],['Octubre',31],['Noviembre',30],['Diciembre',31]];
+Object.assign(A,{
+  cTab:el=>{V.ctab=el.dataset.v||'';V.sel=null;V.edit=false;render()},
+  cLin:el=>{V.clin=el.dataset.v||'';V.sel=null;V.edit=false;render()},
+  cLinAdd:()=>{const M=mundo();dlg(`<h3>Nueva línea de tiempo</h3><p class="mut small" style="margin:0">Cada línea tiene sus propios acontecimientos. Luego puedes verlas juntas en «Comparar cronologías».</p>${fIn('n','Nombre','','La otra orilla, El linaje de Ilse…')}${btns('Crear')}`,async o=>{const n=(o.n||'').trim();if(!n)return;
+    const id=await create({type:'linea',mundoId:M.id,nombre:n,orden:nextO(lineas(M))});V.clin=id;V.sel=null;render()})},
+  cLinMenu:()=>{const M=mundo(),id=V.clin||'',nE=evDe(M,id).length;dlg(`<h3>${esc(linNom(M,id))}</h3>${fIn('n','Nombre',linNom(M,id))}${id?`<button type="button" class="btn sm ghost danger" data-act="cLinDel">Borrar esta línea de tiempo</button><p class="mut small" style="margin:0">${nE?`Sus ${nE} acontecimientos no se pierden: pasan a «${esc(linNom(M,''))}».`:'No tiene acontecimientos.'}</p>`:''}${btns('Guardar')}`,o=>{const n=(o.n||'').trim();if(!n)return;
+    if(id)patch(id,{nombre:n},true);else{const p=linPrin(M);if(p)patch(p.id,{nombre:n},true);else create({type:'linea',mundoId:M.id,principal:true,nombre:n})}render()})},
+  cLinDel:()=>{$('#modal').innerHTML='';const M=mundo(),id=V.clin;if(!id)return;const l=get(id);confirmDel(`¿Borrar la línea de tiempo «${nm(l)}»?`,()=>{evDe(M,id).forEach(x=>patch(x.id,{lineaId:''},true));V.clin='';remove(id);toast('Línea borrada. Sus acontecimientos están ahora en «'+linNom(M,'')+'».')})},
+  cCmpT:el=>{const M=mundo(),ls=[{id:''},...lineas(M)].map(l=>l.id);let s=Array.isArray(V.ccmp)?V.ccmp.filter(x=>ls.includes(x)):[...ls];const v=el.dataset.v||'';s=s.includes(v)?s.filter(x=>x!==v):[...s,v];V.ccmp=s;render()},
+  cmpIr:el=>{const x=get(el.dataset.id);if(!x)return;V.ctab='';V.clin=x.lineaId||'';V.sel=x.id;V.edit=false;render();requestAnimationFrame(()=>scrollTo(0,0))},
+  calSel:el=>{V.ccal=el.dataset.id||null;V.caled=false;render()},
+  calEd:()=>{V.caled=!V.caled;render()},
+  calAdd:()=>{const M=mundo();dlg(`<h3>Nuevo calendario</h3>${fIn('n','Nombre','','Calendario de Isca')}
+    <div class="semi">Cómo empezar<label class="cchk"><input type="radio" name="b" value="cero" checked> Desde cero</label><label class="cchk"><input type="radio" name="b" value="greg"> Partir del calendario de siempre (12 meses, semana de 7 días) para cambiarlo</label></div>
+    <div class="row"><label class="sp">Meses<input name="m" type="number" min="1" max="60" value="12" inputmode="numeric"></label><label class="sp">Días por mes<input name="d" type="number" min="1" max="999" value="30" inputmode="numeric"></label><label class="sp">Días por semana<input name="w" type="number" min="0" max="30" value="7" inputmode="numeric"></label></div>
+    <p class="mut small" style="margin:0">Desde cero, los meses y los días se llamarán «Mes 1», «Día 1»… Luego les pones nombre y cambias lo que quieras.</p>${btns('Crear')}`,async o=>{const n=(o.n||'').trim()||'Calendario';let meses,semana;
+    if(o.b==='greg'){meses=GREG.map(([a,b])=>({n:a,d:b}));semana=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo']}
+    else{const nm_=clamp(parseInt(o.m,10)||12,1,60),nd=clamp(parseInt(o.d,10)||30,1,999),nw=clamp(parseInt(o.w,10)||0,0,30);meses=Array.from({length:nm_},(_,i)=>({n:'Mes '+(i+1),d:nd}));semana=Array.from({length:nw},(_,i)=>'Día '+(i+1))}
+    const id=await create({type:'calendario',mundoId:M.id,nombre:n,era:'',meses,semana,ini:0,notas:{},orden:nextO(cals(M))});V.ccal=id;V.caled=o.b!=='greg';render()})},
+  calMenu:()=>{const c=calGet();if(!c)return;dlg(`<h3>${esc(c.nombre)}</h3>${fIn('n','Nombre',c.nombre)}<button type="button" class="btn sm" data-act="calDup">Duplicar este calendario</button><button type="button" class="btn sm ghost danger" data-act="calDel">Borrar calendario</button>${btns('Guardar')}`,o=>{const n=(o.n||'').trim();if(n){calPon({nombre:n});render()}})},
+  calDup:async()=>{$('#modal').innerHTML='';const c=calGet(),M=mundo();if(!c)return;const {id,creado,...r}=c;const nid=await create({...JSON.parse(JSON.stringify(r)),nombre:c.nombre+' (copia)',orden:nextO(cals(M))});V.ccal=nid;render();toast('Calendario duplicado.')},
+  calDel:()=>{$('#modal').innerHTML='';const c=calGet();if(!c)return;confirmDel(`¿Borrar el calendario «${nm(c)}»?`,()=>{V.ccal=null;remove(c.id)})},
+  calMas:el=>{const c=calGet();if(!c)return;const l=el.dataset.l;if(l==='meses'){const ms=(c.meses||[]).map(m=>({...m}));const d=ms.length?ms[ms.length-1].d:30;ms.push({n:'Mes '+(ms.length+1),d});calPon({meses:ms})}else{const ws=[...(c.semana||[]),'Día '+((c.semana||[]).length+1)];calPon({semana:ws})}render();
+    requestAnimationFrame(()=>{const ins=document.querySelectorAll(l==='meses'?'[data-calm][data-k=n]':'[data-cals]');const u=ins[ins.length-1];if(u){u.focus();u.select()}})},
+  calX:el=>{const c=calGet();if(!c)return;const l=el.dataset.l,i=+el.dataset.i;const a=(c[l]||[]).slice();a.splice(i,1);const o={[l]:a};if(l==='semana'&&(+c.ini||0)>=a.length)o.ini=0;if(l==='meses'){const nt={};Object.entries(c.notas||{}).forEach(([k,t])=>{const [m,d]=k.split('-').map(Number);if(m<i)nt[k]=t;else if(m>i)nt[(m-1)+'-'+d]=t});o.notas=nt}calPon(o);render()},
+  calMv:el=>{const c=calGet();if(!c)return;const l=el.dataset.l,i=+el.dataset.i,j=i+ +el.dataset.d;const a=(c[l]||[]).slice();if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];const o={[l]:a};
+    if(l==='meses'){const nt={};Object.entries(c.notas||{}).forEach(([k,t])=>{let [m,d]=k.split('-').map(Number);if(m===i)m=j;else if(m===j)m=i;nt[m+'-'+d]=t});o.notas=nt}calPon(o);render()},
+  calNav:el=>{const c=calGet();if(!c)return;const v=calVista(c),n=(c.meses||[]).length;v.m+= +el.dataset.d;if(v.m<0){v.m=n-1;v.y--}if(v.m>=n){v.m=0;v.y++}render()},
+  calDia:el=>{const c=calGet();if(!c)return;const v=calVista(c),d=+el.dataset.d,k=v.m+'-'+d,mes=(c.meses||[])[v.m]||{};const t=(c.notas||{})[k]||'';
+    dlg(`<h3>${d} de ${esc(mes.n||'')}</h3>${fIn('n','Día señalado (se repite cada año)',t,'Fiesta de la cosecha, luna roja…')}${t?'<p class="mut small" style="margin:0">Déjalo en blanco para quitarlo.</p>':''}${btns('Guardar')}`,o=>{const nt={...(c.notas||{})};const s=(o.n||'').trim();if(s)nt[k]=s;else delete nt[k];calPon({notas:nt});render()})}
+});
+
+/* ---------- 3.5 árboles de contenido ---------- */
+const RW=180;
+const RLT=[['continua','Línea continua'],['discontinua','Línea discontinua'],['puntos','Línea de puntos'],['asteriscos','Línea de asteriscos']];
+const RDIR=[[0,'Arriba',1,3],[1,'Arriba, a la derecha',1,4],[2,'A la derecha, arriba',2,5],[3,'A la derecha',3,5],[4,'A la derecha, abajo',4,5],[5,'Abajo, a la derecha',5,4],[6,'Abajo',5,3],[7,'Abajo, a la izquierda',5,2],[8,'A la izquierda, abajo',4,1],[9,'A la izquierda',3,1],[10,'A la izquierda, arriba',2,1],[11,'Arriba, a la izquierda',1,2]];
+const okImg=u=>/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(u||'');
+const rH=n=>Math.max(66,22+(okImg(n.img)?98:0)+(String(n.titulo||'').length>17?38:20)+(n.sub?18:0)+(n.fecha?17:0));
+const rNodos=t=>(t.nodos||[]).filter(n=>n&&n.id);
+const borde=(n,o)=>{const dx=o.x-n.x,dy=o.y-n.y;if(!dx&&!dy)return [n.x,n.y];const hw=RW/2+4,hh=rH(n)/2+4,t=Math.min(dx?hw/Math.abs(dx):1e9,dy?hh/Math.abs(dy):1e9);return [n.x+dx*t,n.y+dy*t]};
+function rLineas(t,ns,OX,OY){const by=Object.fromEntries(ns.map(n=>[n.id,n]));let L='';
+  ns.forEach(n=>{const p=by[n.padre];if(!p)return;const a=borde(p,n),b=borde(n,p);const k=RLT.some(r=>r[0]===n.linea)?n.linea:'continua';const d=`M${(a[0]+OX).toFixed(1)} ${(a[1]+OY).toFixed(1)}L${(b[0]+OX).toFixed(1)} ${(b[1]+OY).toFixed(1)}`;
+    if(k==='asteriscos'){const id='ra'+String(t.id+n.id).replace(/\W/g,''),len=Math.hypot(b[0]-a[0],b[1]-a[1]);L+=`<path id="${id}" class="infp" d="${d}"/><text class="rast"><textPath href="#${id}" startOffset="2">${'*'.repeat(Math.max(1,Math.floor((len-4)/17)))}</textPath></text>`}
+    else L+=`<path class="rl-${k}" d="${d}"/>`});return L}
+const rCaja=(n,OX,OY,on)=>{const c=GCOL.includes(n.color)?n.color:'',h=rH(n),img=okImg(n.img)?n.img:'';
+  return `<button class="gnode ctn${on?' on':''}${c?' gcol':''}${n.raiz?' raiz':''}" style="left:${Math.round(n.x-RW/2+OX)}px;top:${Math.round(n.y-h/2+OY)}px;width:${RW}px;height:${h}px${c?';--gc:'+c:''}" data-act="rSel" data-id="${esc(n.id)}" data-rid="${esc(n.id)}">${img?`<span class="ctimg" style="background-image:url('${img}')"></span>`:''}<b>${esc(n.titulo||'Sin título')}</b>${n.sub?`<small class="ctsub">${esc(n.sub)}</small>`:''}${n.fecha?`<small class="ctfe">${esc(n.fecha)}</small>`:''}</button>`};
+function rRamas(t){const ns=rNodos(t);const z=gzDe(t.id),P=30;
+  const x0=Math.min(...ns.map(n=>n.x-RW/2)),y0=Math.min(...ns.map(n=>n.y-rH(n)/2)),OX=P-x0,OY=P-y0;
+  const W=Math.max(...ns.map(n=>n.x+RW/2))+OX+P,H=Math.max(...ns.map(n=>n.y+rH(n)/2))+OY+P;const n=ns.find(x=>x.id===V.rn);
+  const bar=tbar(`<button class="btn sm" data-act="sel" data-id="">‹ Árboles de contenido</button><b class="sp ptit">${esc(t.nombre)}</b><button class="btn sm pri" data-act="rSuelto">＋ Cuadro suelto</button><button class="btn sm" data-act="rMenu" aria-label="Opciones">⋯</button>`);
+  const view=gzBar(t.id,z)+`<div class="gview" data-gz="${esc(t.id)}"><div class="gsz" style="width:${Math.round(W*z+20)}px;height:${Math.round(H*z)}px"><div class="gwrap ctw" data-ct="${esc(t.id)}" data-w="${W}" data-h="${H}" data-z="${z}" data-ox="${OX}" data-oy="${OY}" style="width:${W}px;height:${H}px;transform:scale(${z})"><svg width="${W}" height="${H}" aria-hidden="true">${rLineas(t,ns,OX,OY)}</svg>${ns.map(x=>rCaja(x,OX,OY,x.id===V.rn)).join('')}</div></div></div>`;
+  let card='';if(n){const img=okImg(n.img)?n.img:'',lt=(RLT.find(r=>r[0]===n.linea)||RLT[0])[1],pa=ns.find(x=>x.id===n.padre);
+    card=`<article class="card ficha gficha ctficha" style="margin-top:14px">${img?`<img class="ctbig" src="${img}" alt="">`:''}<div class="fhead"><div class="row" style="align-items:flex-start"><div class="sp">${n.fecha?`<div class="tld">${esc(n.fecha)}</div>`:''}<h2>${esc(n.titulo||'Sin título')}</h2>${n.sub?`<p class="rol">${esc(n.sub)}</p>`:''}</div><button class="btn sm" data-act="rEdit" data-id="${esc(n.id)}">Editar</button></div></div><div class="fbody">
+      ${String(n.datos||'').trim()?rich(n.datos):'<p class="empty">Sin datos todavía.</p>'}
+      <p class="mut small">${n.raiz?'Cuadro inicial: de él parten las ramas.':pa?`Sale de «${esc(pa.titulo||'Sin título')}» con una ${esc(lt.toLowerCase())}.`:'Cuadro suelto: puedes ramificar desde él igual que desde el inicial.'}</p>
+      <div class="row"><button class="btn sm pri" data-act="rRam" data-id="${esc(n.id)}">＋ Ramificar desde aquí</button>${n.raiz?'':`<button class="btn sm ghost danger" data-act="rDel" data-id="${esc(n.id)}">Quitar cuadro</button>`}</div></div></article>`}
+  return bar+view+card+`<p class="phint" style="margin-top:12px">Toca un cuadro para ver sus datos y ramificar desde él hacia arriba, abajo, los lados o en diagonal. Para moverlo, arrástralo a donde quieras (en el iPhone o el iPad, mantenlo pulsado antes de arrastrar).</p>`}
+const gtabs=()=>`<div class="ctabs" role="tablist" aria-label="Genealogía y ramificaciones">${[['','Genealogías'],['ramas','Árboles de contenido']].map(([k,n])=>`<button class="ctab" role="tab" data-act="gTab" data-v="${k}" aria-selected="${(V.gtab||'')===k}">${n}</button>`).join('')}</div>`;
+const rA19=rArboles;
+rArboles=function(M){const s=V.sel&&get(V.sel);
+  if(s&&s.type==='ramas'&&s.mundoId===M.id){if(V.rn&&!rNodos(s).some(n=>n.id===V.rn))V.rn=null;return rRamas(s)}
+  if(s&&s.type==='arbol')return rA19(M);
+  if(V.gtab==='ramas'){const xs=all('ramas').filter(x=>x.mundoId===M.id).sort(byO);
+    return gtabs()+tbar(`<span class="sp"></span><button class="btn sm pri" data-act="rAdd">＋ Crear árbol de contenido</button>`)+`<div class="tiles">${xs.map(x=>`<button class="tile" data-act="rAbre" data-id="${esc(x.id)}"><b>${esc(x.nombre)}</b><span class="cnt">${rNodos(x).length}</span><small>${rNodos(x).length===1?'cuadro':'cuadros'}</small></button>`).join('')||'<p class="empty">Un árbol de contenido parte de un cuadro inicial y se ramifica en todas direcciones: tramas, ideas, objetos, lugares… Crea el primero.</p>'}</div>`}
+  return gtabs()+rA19(M)};
+function rSitio(ns,p,h,nh){const th=h*Math.PI/6,dx=Math.sin(th)*250,dy=-Math.cos(th)*185;
+  for(let k=1;k<14;k+=.25){const x=p.x+dx*k,y=p.y+dy*k;if(!ns.some(o=>Math.abs(o.x-x)<RW+22&&Math.abs(o.y-y)<(rH(o)+nh)/2+22))return [Math.round(x),Math.round(y)]}return [Math.round(p.x+dx*14),Math.round(p.y+dy*14)]}
+const rT=()=>{const t=get(V.sel);return t&&t.type==='ramas'?t:null};
+const rPon=ns=>{const t=rT();if(t)patch(t.id,{nodos:ns},true)};
+let RIMG;
+document.addEventListener('change',e=>{const el=e.target;if(!el||!el.dataset||!('rimg' in el.dataset)||!el.files||!el.files[0])return;const fl=el.files[0];el.value='';const lab=el.closest('label');if(lab)lab.firstChild.textContent='Preparando…';
+  imgData(fl,720,720,140000).then(u=>{if(!u||!okImg(u)){toast('No he podido usar esa imagen.');if(lab)lab.firstChild.textContent='＋ Adjuntar imagen';return}RIMG=u;const box=el.closest('.ctimgrow');if(box){let im=box.querySelector('.ctprev');if(!im){im=document.createElement('img');im.className='ctprev';im.alt='';box.prepend(im)}im.src=u;const x=box.querySelector('[data-act=rImgX]');if(x)x.hidden=false}if(lab)lab.firstChild.textContent='Cambiar imagen'})
+  .catch(()=>{toast('No he podido abrir esa imagen.');if(lab)lab.firstChild.textContent='＋ Adjuntar imagen'})});
+function rDlg(n,nuevo){const t=rT();if(!t)return;RIMG=undefined;const img=okImg(n.img)?n.img:'';const tieneP=!!n.padre;
+  dlg(`<h3>${nuevo?'Nuevo cuadro':'Editar cuadro'}</h3>
+    <div class="semi">Imagen<div class="row ctimgrow">${img?`<img class="ctprev" src="${img}" alt="">`:''}<label class="btn sm">${img?'Cambiar imagen':'＋ Adjuntar imagen'}<input type="file" accept="image/*" data-rimg hidden></label><button type="button" class="btn sm ghost danger" data-act="rImgX"${img?'':' hidden'}>Quitar imagen</button></div></div>
+    ${tieneP?`<label>Tipo de ramificación<select name="l">${RLT.map(([k,l])=>`<option value="${k}"${(n.linea||'continua')===k?' selected':''}>${l}</option>`).join('')}</select></label>`:''}
+    ${fIn('t','Título',n.titulo||'')}${fIn('s','Subtítulo',n.sub||'')}${fIn('f','Fecha',n.fecha||'')}
+    <label>Datos<textarea name="d" rows="6">${esc(n.datos||'')}</textarea></label>
+    <div class="gmul"><span class="gml">Color del cuadro</span><div class="gcols">${GCOL.map(c=>`<label class="gcolo" title="${c?'':'Sin color'}"><input type="radio" name="col" value="${c}"${(n.color||'')===c?' checked':''}><span${c?` style="background:${c}"`:''}></span></label>`).join('')}</div></div>
+    ${btns('Guardar')}`,o=>{const t2=rT();if(!t2)return;const ns=rNodos(t2).map(x=>({...x}));let i=ns.findIndex(x=>x.id===n.id);const m=i>=0?ns[i]:{...n};
+      Object.assign(m,{titulo:(o.t||'').trim()||'Sin título',sub:(o.s||'').trim(),fecha:(o.f||'').trim(),datos:(o.d||'').trim(),color:GCOL.includes(o.col)?o.col:''});if(tieneP)m.linea=RLT.some(r=>r[0]===o.l)?o.l:'continua';
+      if(RIMG!==undefined){if(RIMG)m.img=RIMG;else delete m.img}if(i<0)ns.push(m);rPon(ns);V.rn=m.id;RIMG=undefined;render()})}
+Object.assign(A,{
+  gTab:el=>{V.gtab=el.dataset.v||'';V.sel=null;V.am=null;render()},
+  rAbre:el=>{V.sel=el.dataset.id;V.rn=null;V.edit=false;render()},
+  rAdd:()=>{const M=mundo();dlg(`<h3>Nuevo árbol de contenido</h3>${fIn('n','Nombre','','La maldición de los Tholser')}<p class="mut small" style="margin:0">Empezará con un cuadro inicial con este nombre. Desde él podrás ramificar en cualquier dirección.</p>${btns('Crear')}`,async o=>{const n=(o.n||'').trim();if(!n)return;
+    const id=await create({type:'ramas',mundoId:M.id,nombre:n,nodos:[{id:'n0',x:0,y:0,titulo:n,raiz:true}],orden:nextO(all('ramas').filter(x=>x.mundoId===M.id))});V.gtab='ramas';V.sel=id;V.rn='n0';render()})},
+  rMenu:()=>{const t=rT();if(!t)return;dlg(`<h3>${esc(t.nombre)}</h3>${fIn('n','Nombre',t.nombre)}<button type="button" class="btn sm ghost danger" data-act="del" data-id="${esc(t.id)}">Borrar árbol de contenido</button>${btns('Guardar')}`,o=>{const n=(o.n||'').trim();if(n){patch(t.id,{nombre:n},true);render()}})},
+  rSel:el=>{V.rn=V.rn===el.dataset.id?null:el.dataset.id;render();if(V.rn)requestAnimationFrame(()=>{const c=document.querySelector('.ctficha');if(c&&c.getBoundingClientRect().top>innerHeight-80)c.scrollIntoView({behavior:'smooth',block:'nearest'})})},
+  rEdit:el=>{const t=rT();const n=t&&rNodos(t).find(x=>x.id===el.dataset.id);if(n)rDlg(n,false)},
+  rImgX:el=>{RIMG='';const box=el.closest('.ctimgrow');if(box){const im=box.querySelector('.ctprev');if(im)im.remove();const lab=box.querySelector('label');if(lab)lab.firstChild.textContent='＋ Adjuntar imagen'}el.hidden=true},
+  rRam:el=>{const t=rT();const p=t&&rNodos(t).find(x=>x.id===el.dataset.id);if(!p)return;const h0=V.rdir??6;
+    dlg(`<h3>Ramificar desde «${esc(p.titulo||'Sin título')}»</h3>${fIn('t','Título del nuevo cuadro','')}
+      <div class="semi">Hacia dónde<div class="rcomp" role="radiogroup" aria-label="Dirección de la rama">${RDIR.map(([h,l,r,c])=>`<label class="rdir" style="grid-area:${r}/${c}" title="${l}"><input type="radio" name="h" value="${h}"${h===h0?' checked':''} aria-label="${l}"><span style="--a:${h*30}deg" aria-hidden="true">↑</span></label>`).join('')}<div class="rdc" style="grid-area:2/2/5/5">${esc(p.titulo||'Sin título')}</div></div></div>
+      <label>Tipo de ramificación<select name="l">${RLT.map(([k,l])=>`<option value="${k}"${(V.rlin||'continua')===k?' selected':''}>${l}</option>`).join('')}</select></label>
+      <p class="mut small" style="margin:0">Luego, en Editar, podrás añadir imagen, subtítulo, fecha y datos.</p>${btns('Crear')}`,o=>{const t2=rT();if(!t2)return;const ns=rNodos(t2).map(x=>({...x})),pp=ns.find(x=>x.id===p.id);if(!pp)return;
+        const h=clamp(parseInt(o.h,10)||0,0,11),l=RLT.some(r=>r[0]===o.l)?o.l:'continua';V.rdir=h;V.rlin=l;const m={id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),titulo:(o.t||'').trim()||'Nuevo cuadro',padre:pp.id,linea:l};
+        const [x,y]=rSitio(ns,pp,h,rH(m));m.x=x;m.y=y;ns.push(m);rPon(ns);V.rn=m.id;render()})},
+  rSuelto:()=>{const t=rT();if(!t)return;const ns=rNodos(t);const m={id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),titulo:'Nuevo cuadro'};
+    const r=ns.reduce((a,b)=>b.x>a.x?b:a,ns[0]||{x:0,y:0});m.x=Math.round(r.x+RW+70);m.y=Math.round(Math.min(...ns.map(n=>n.y),0));rDlg(m,true)},
+  rDel:el=>{const t=rT();const n=t&&rNodos(t).find(x=>x.id===el.dataset.id);if(!n||n.raiz)return;const hijos=rNodos(t).filter(x=>x.padre===n.id).length;
+    confirmDel(`¿Quitar el cuadro «${n.titulo||'Sin título'}»?`+(hijos?` Las ${hijos===1?'rama que sale':hijos+' ramas que salen'} de él quedarán como cuadros sueltos.`:''),()=>{const t2=rT();if(!t2)return;rPon(rNodos(t2).filter(x=>x.id!==n.id).map(x=>x.padre===n.id?{...x,padre:''}:x));V.rn=null;render()})}
+});
+/* mover los cuadros con libertad */
+let RD=null,RSUP=false;
+document.addEventListener('pointerdown',e=>{if(e.button>0)return;const n=e.target.closest&&e.target.closest('.ctw .ctn');if(!n)return;const w=n.closest('.ctw');
+  RD={n,w,id:n.dataset.rid,x0:e.clientX,y0:e.clientY,l0:parseFloat(n.style.left),t0:parseFloat(n.style.top),on:false,touch:e.pointerType!=='mouse',pid:e.pointerId,t:null};
+  if(RD.touch){const r=RD;r.t=setTimeout(()=>{if(RD===r)rdStart()},380)}});
+function rdStart(){RD.on=true;RD.n.classList.add('gdrag');try{RD.n.setPointerCapture(RD.pid)}catch(_){}navigator.vibrate&&navigator.vibrate(12)}
+document.addEventListener('pointermove',e=>{if(!RD)return;const dx=e.clientX-RD.x0,dy=e.clientY-RD.y0;
+  if(!RD.on){if(RD.touch){if(Math.hypot(dx,dy)>10){clearTimeout(RD.t);RD=null}return}if(Math.hypot(dx,dy)>6)rdStart();else return}
+  const z=+RD.w.dataset.z||1;RD.dx=dx/z;RD.dy=dy/z;RD.n.style.left=(RD.l0+RD.dx)+'px';RD.n.style.top=(RD.t0+RD.dy)+'px';
+  const t=get(RD.w.dataset.ct);if(!t)return;const ns=rNodos(t).map(x=>x.id===RD.id?{...x,x:x.x+RD.dx,y:x.y+RD.dy}:x);const sv=RD.w.querySelector('svg');if(sv)sv.innerHTML=rLineas(t,ns,+RD.w.dataset.ox,+RD.w.dataset.oy)});
+document.addEventListener('touchmove',e=>{if(RD&&RD.on)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.ctw .ctn'))e.preventDefault()});
+const rdFin=e=>{if(!RD)return;clearTimeout(RD.t);const r=RD;RD=null;if(!r.on)return;RSUP=true;setTimeout(()=>{RSUP=false},400);r.n.classList.remove('gdrag');
+  const t=get(r.w.dataset.ct);if(!t||e.type!=='pointerup'||(!r.dx&&!r.dy)){render();return}patch(t.id,{nodos:rNodos(t).map(x=>x.id===r.id?{...x,x:Math.round(x.x+r.dx),y:Math.round(x.y+r.dy)}:x)},true);render()};
+document.addEventListener('pointerup',rdFin);document.addEventListener('pointercancel',rdFin);
+document.addEventListener('click',e=>{if(RSUP&&e.target.closest&&e.target.closest('.ctn')){e.stopPropagation();e.preventDefault();RSUP=false}},true);
+
 window.OTTO_X={CLS,fmtIn,marcar};
 })();
 
