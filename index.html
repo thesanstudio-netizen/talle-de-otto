@@ -600,6 +600,16 @@ body .dual .heroband{padding-top:calc(max(100vh,267vw)*.19)}
 .bmk{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 #mpag{position:fixed;right:18px;bottom:64px;z-index:60;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--paper) 82%,transparent);color:var(--gold);box-shadow:0 6px 18px -6px rgba(0,0,0,.45);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #mpag[hidden]{display:none}
+.mpwrap{position:relative}.mpwrap .mpcont{width:100%}
+.mpwrap>.mpx{position:absolute;top:8px;right:8px}
+.mpx{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 85%,transparent);color:var(--mut);display:grid;place-items:center;font-size:12px;cursor:pointer;flex:none}
+.mpx:hover{color:var(--ink);border-color:var(--gold)}
+.mplist{display:flex;flex-direction:column;gap:6px;margin:8px 0 14px}
+.mprow{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 6px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 88%,transparent)}
+.mpgo{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;padding:4px;font:inherit}
+.mpgo .bmk{width:18px;height:18px;fill:var(--gold);flex:none}
+.mpgo span{display:flex;flex-direction:column;min-width:0}.mpgo b{font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mpgo small{color:var(--mut);font-size:12px}
+.mpmas{align-self:flex-start;background:color-mix(in srgb,var(--paper) 88%,transparent)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
 #mpag .bmk{width:22px;height:22px}
 #mpag[aria-pressed=true]{background:var(--gold);color:var(--paper);border-color:var(--gold)}
 #mpag[aria-pressed=true] .bmk,.lmk[aria-pressed=true] .bmk,.mpcont .bmk{fill:currentColor}
@@ -720,6 +730,13 @@ html.gfs .gview[data-gz]{box-shadow:0 0 0 100vmax rgba(6,11,20,.96)}
 /* pareja: doble línea (trazo ancho con el centro del color del fondo) */
 .gwrap path.pa2{stroke-width:7.5}
 .gwrap path.pa2i{stroke:var(--paper);stroke-width:3.5}
+/* genealogía: difuntos */
+.gdif{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gdif input{width:auto}
+.gnode.dif{overflow:hidden;filter:grayscale(.75);opacity:.85}
+.gnode.dif::before{content:"";position:absolute;top:10px;left:-22px;width:70px;height:10px;background:#09090b;transform:rotate(-45deg);box-shadow:0 0 0 1px rgba(255,255,255,.14);pointer-events:none}
+.gnode .gcruz{font-family:Georgia,serif}
+.gnode .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
@@ -807,14 +824,22 @@ function marcaLbl(doc,pag){const sub=V.sub[V.sec]||'';const p=[MSEC[V.sec]||''];
   const x=(V.sec==='mundo'||V.sec==='plotear')&&sub&&V.sel&&get(V.sel);if(x&&!doc)p.push(nm(x));
   if(doc){const d=get(doc);p.push((d&&(nm(d)||d.doc&&d.doc.nombre))||'Documento');if(pag)p.push('pág. '+pag)}
   return p.filter(Boolean).join(' · ')}
-function marcaSet(doc,pag){const d={type:'marca',key:marcaKey(doc),lbl:marcaLbl(doc,pag),sec:V.sec,sub:{...V.sub},libro:V.libro,escena:V.escena,sel:V.sel||null,modo:V.modo||null,etab:V.etab||null,open:{...(V.open||{})},y:Math.round(scrollY),doc:doc?{id:doc,pag:pag||1}:null,fecha:Date.now()};
-  S.items.set('marcapaginas',{id:'marcapaginas',...d});if(col)col.doc('marcapaginas').set(d).then(()=>status('Guardado')).catch(fail);marcaUpd()}
-function marcaQuitar(){if(!get('marcapaginas'))return;S.items.delete('marcapaginas');if(col)col.doc('marcapaginas').delete().catch(fail);marcaUpd()}
-function marcaUpd(){let b=document.getElementById('mpag');if(!b){b=document.createElement('button');b.id='mpag';b.type='button';b.innerHTML=BMK;b.onclick=()=>{const m=get('marcapaginas');if(m&&m.key===marcaKey()){marcaQuitar();toast('Marcapáginas quitado.')}else{marcaSet();toast('Marcapáginas puesto aquí. Lo encontrarás en el Umbral.')}};document.body.appendChild(b)}
-  const m=get('marcapaginas'),on=!!m&&m.key===marcaKey();b.hidden=!S.loaded||!all('libro').length||V.sec==='inicio';b.setAttribute('aria-pressed',on);const t=on?'Quitar el marcapáginas':'Poner el marcapáginas aquí';b.title=t;b.setAttribute('aria-label',t)}
-function marcaHtml(){const m=get('marcapaginas');if(!m)return '';const f=new Date(m.fecha||Date.now()).toLocaleDateString('es-ES',{day:'numeric',month:'long'});
-  return `<button class="continue stars mpcont" data-act="irMarca"><div><b>Volver al marcapáginas</b><span>${esc(m.lbl||'Donde lo dejaste')} · ${esc(f)}</span></div><i aria-hidden="true">${BMK}</i></button>`}
-function irMarca(){const m=get('marcapaginas');if(!m)return;if(m.libro&&get(m.libro))V.libro=m.libro;V.sec=m.sec||'escribir';V.sub={...V.sub,...(m.sub||{})};if(m.escena&&get(m.escena))V.escena=m.escena;V.sel=m.sel&&get(m.sel)?m.sel:null;V.edit=false;if(m.modo)V.modo=m.modo;if(m.etab)V.etab=m.etab;if(m.open)V.open={...(V.open||{}),...m.open};
+/* hasta 20 marcapáginas; el antiguo (id «marcapaginas») cuenta como uno más */
+const MPMAX=20;
+const marcas=()=>all('marca').filter(x=>x.id==='marcapaginas'||String(x.id).startsWith('mp-')).sort((a,b)=>(b.fecha||0)-(a.fecha||0));
+const marcaDe=k=>marcas().find(m=>m.key===k);
+function marcaSet(doc,pag){const key=marcaKey(doc),ya=marcaDe(key);if(!ya&&marcas().length>=MPMAX){toast('Ya tienes '+MPMAX+' marcapáginas. Quita alguno desde el Umbral para poner otro.');return false}
+  const id=ya?ya.id:'mp-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  const d={type:'marca',key,lbl:marcaLbl(doc,pag),sec:V.sec,sub:{...V.sub},libro:V.libro,escena:V.escena,sel:V.sel||null,modo:V.modo||null,etab:V.etab||null,open:{...(V.open||{})},y:Math.round(scrollY),doc:doc?{id:doc,pag:pag||1}:null,fecha:Date.now()};
+  S.items.set(id,{id,...d});if(col)col.doc(id).set(d).then(()=>status('Guardado')).catch(fail);marcaUpd();return true}
+function marcaQuitar(id){if(!id||!get(id))return;S.items.delete(id);if(col)col.doc(id).delete().catch(fail);marcaUpd()}
+function marcaUpd(){let b=document.getElementById('mpag');if(!b){b=document.createElement('button');b.id='mpag';b.type='button';b.innerHTML=BMK;b.onclick=()=>{const m=marcaDe(marcaKey());if(m){marcaQuitar(m.id);toast('Marcapáginas quitado.')}else if(marcaSet()){const n=marcas().length;toast('Marcapáginas puesto aquí ('+n+' de '+MPMAX+'). Lo encontrarás en el Umbral.')}};document.body.appendChild(b)}
+  const on=!!marcaDe(marcaKey());b.hidden=!S.loaded||!all('libro').length||V.sec==='inicio';b.setAttribute('aria-pressed',on);const t=on?'Quitar el marcapáginas':'Poner un marcapáginas aquí';b.title=t;b.setAttribute('aria-label',t)}
+function marcaHtml(){const ms=marcas();if(!ms.length)return '';const fe=m=>new Date(m.fecha||Date.now()).toLocaleDateString('es-ES',{day:'numeric',month:'long'});const m=ms[0];
+  const big=`<div class="mpwrap"><button class="continue stars mpcont" data-act="irMarca" data-id="${esc(m.id)}"><div><b>Volver al marcapáginas</b><span>${esc(m.lbl||'Donde lo dejaste')} · ${esc(fe(m))}</span></div><i aria-hidden="true">${BMK}</i></button><button class="mpx" data-act="quitarMarca" data-id="${esc(m.id)}" title="Quitar este marcapáginas" aria-label="Quitar este marcapáginas">✕</button></div>`;
+  if(ms.length===1)return big;const rest=ms.slice(1),ver=V.mpAll||rest.length<=3,lst=ver?rest:rest.slice(0,3);
+  return big+`<div class="mplist" role="list" aria-label="Otros marcapáginas">${lst.map(x=>`<div class="mprow" role="listitem"><button class="mpgo" data-act="irMarca" data-id="${esc(x.id)}">${BMK}<span><b>${esc(x.lbl||'Marcapáginas')}</b><small>${esc(fe(x))}</small></span></button><button class="mpx" data-act="quitarMarca" data-id="${esc(x.id)}" title="Quitar este marcapáginas" aria-label="Quitar este marcapáginas">✕</button></div>`).join('')}${rest.length>3?`<button class="btn sm ghost mpmas" data-act="mpTodos">${V.mpAll?'Ver menos':'Ver los '+ms.length+' marcapáginas'}</button>`:''}</div>`}
+function irMarca(id){const m=get(id)||marcas()[0];if(!m)return;if(m.libro&&get(m.libro))V.libro=m.libro;V.sec=m.sec||'escribir';V.sub={...V.sub,...(m.sub||{})};if(m.escena&&get(m.escena))V.escena=m.escena;V.sel=m.sel&&get(m.sel)?m.sel:null;V.edit=false;if(m.modo)V.modo=m.modo;if(m.etab)V.etab=m.etab;if(m.open)V.open={...(V.open||{}),...m.open};
   render();const y=m.y||0;requestAnimationFrame(()=>setTimeout(()=>scrollTo(0,y),40));
   if(m.doc&&get(m.doc.id)){(V.fpag||(V.fpag={}))[m.doc.id]=m.doc.pag||1;setTimeout(()=>fLeer(m.doc.id),120)}}
 
@@ -931,7 +956,9 @@ const IDA={
   addIdea:async()=>{const t=($('#ideaT')||{}).value||IDR.t||'';if(!t.trim()){toast('Escribe primero la idea.');return}const L=get(V.libro),pk=document.querySelector('#ideaC .ich[aria-pressed=true]');IDR.t=t;idrSave();const id=await create({type:'idea',mundoId:L.mundoId,libroId:L.id,texto:t.trim(),cat:pk?pk.dataset.v:(IDR.c||'')});if(id&&get(id)){IDR.t='';IDR.c='';idrSave();render();toast('Idea guardada.')}else{render();toast('No se pudo guardar la idea. Sigue en el cuadro: vuelve a pulsar «Guardar idea».')}},
   addIdeaD:()=>dlg(`<h3>Nueva idea</h3><label>Idea<textarea name="t" rows="4"></textarea></label><label>Etiqueta<select name="c"><option value="">Sin etiquetar</option>${ICATS.map(([k,n])=>`<option value="${k}"${V.ifil===k?' selected':''}>${n}</option>`).join('')}</select></label>${btns('Guardar')}`,async o=>{if(!o.t.trim())return;const L=get(V.libro);await create({type:'idea',mundoId:L.mundoId,libroId:L.id,texto:o.t.trim(),cat:o.c||''})}),
   ideaT:el=>{const x=get(el.dataset.id);if(x){patch(x.id,{hecha:!x.hecha},true);render()}},
-  irMarca:()=>irMarca(),
+  irMarca:el=>irMarca(el.dataset.id),
+  quitarMarca:el=>{marcaQuitar(el.dataset.id);toast('Marcapáginas quitado.');render()},
+  mpTodos:()=>{V.mpAll=!V.mpAll;render()},
   irIdeas:()=>{V.sec='plotear';V.sub={...V.sub,plotear:'ideas'};render();scrollTo(0,0)}
 };
 
@@ -1367,10 +1394,10 @@ async function fLeer(id){const x=get(id);if(!x||!x.doc)return;const u=fBytes(id)
   box.innerHTML=`<div class="lbar"><button class="btn sm" data-lx>‹ Cerrar</button><b>${esc(nm(x)||x.doc.nombre)}</b><span class="lpg"></span>${pdf?'<button class="btn sm" data-lz="-1" aria-label="Reducir">−</button><button class="btn sm" data-lz="1" aria-label="Ampliar">＋</button>':''}<button class="btn sm lmk" data-lm aria-pressed="false" title="Poner el marcapáginas en esta página" aria-label="Marcapáginas">${BMK}</button><button class="btn sm ldl" data-ld>Descargar</button></div><div class="lpages"><p class="lmsg">Abriendo…</p></div>`;
   document.body.appendChild(box);document.body.classList.add('con-lector');
   const cont=box.querySelector('.lpages'),lpg=box.querySelector('.lpg');let urlObj=null,io=null,doc=null,cur=1,closed=false;
-  const pags=V.fpag||(V.fpag={});const lmk=()=>{const m=get('marcapaginas'),bt=box.querySelector('.lmk');if(bt)bt.setAttribute('aria-pressed',!!(m&&m.doc&&m.doc.id===id&&m.doc.pag===(doc?cur:1)))};const lmi=setInterval(()=>{if(closed){clearInterval(lmi);return}lmk()},700);
+  const pags=V.fpag||(V.fpag={});const lmk=()=>{const m=marcaDe(marcaKey(id)),bt=box.querySelector('.lmk');if(bt)bt.setAttribute('aria-pressed',!!(m&&m.doc&&m.doc.pag===(doc?cur:1)))};const lmi=setInterval(()=>{if(closed){clearInterval(lmi);return}lmk()},700);
   const close=()=>{if(closed)return;closed=true;if(doc){pags[id]=cur;try{saveV()}catch(e){}}if(io)io.disconnect();if(urlObj)URL.revokeObjectURL(urlObj);if(doc)try{doc.destroy()}catch(e){}box.remove();document.body.classList.remove('con-lector');removeEventListener('keydown',onKey,true)};
   const onKey=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}};addEventListener('keydown',onKey,true);
-  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-lx'))close();else if(b.hasAttribute('data-ld'))fDocOpen(id);else if(b.hasAttribute('data-lm')){const m=get('marcapaginas');if(m&&m.doc&&m.doc.id===id&&m.doc.pag===(doc?cur:1)){marcaQuitar();toast('Marcapáginas quitado.')}else{marcaSet(id,doc?cur:1);toast('Marcapáginas puesto'+(doc?' en la página '+cur:'')+'.')}lmk()}else if(b.dataset.lz)zoom(+b.dataset.lz)});
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-lx'))close();else if(b.hasAttribute('data-ld'))fDocOpen(id);else if(b.hasAttribute('data-lm')){const m=marcaDe(marcaKey(id));if(m&&m.doc&&m.doc.pag===(doc?cur:1)){marcaQuitar(m.id);toast('Marcapáginas quitado.')}else if(marcaSet(id,doc?cur:1))toast('Marcapáginas puesto'+(doc?' en la página '+cur:'')+'.');lmk()}else if(b.dataset.lz)zoom(+b.dataset.lz)});
   const blob=new Blob([u],{type:FMIME[ext]||'application/octet-stream'});
   if(!pdf){if(['txt','md','csv'].includes(ext)){const pre=document.createElement('pre');pre.className='ltxt';pre.textContent=new TextDecoder().decode(u);cont.innerHTML='';cont.appendChild(pre)}
     else{urlObj=URL.createObjectURL(blob);const im=document.createElement('img');im.className='limg';im.alt=x.doc.nombre;im.src=urlObj;cont.innerHTML='';cont.appendChild(im)}return}
@@ -1720,7 +1747,7 @@ document.addEventListener('keydown',e=>{if(e.target.id==='notaN'&&e.key==='Enter
 const FE='︎';
 try{const x=JSON.parse(localStorage.getItem('otto-x')||'{}');if(x.gz)V.gz=x.gz;if(x.cls)V.cls=x.cls}catch(e){}
 const saveX=()=>{saveV();try{localStorage.setItem('otto-x',JSON.stringify({gz:V.gz||{},cls:V.cls||{}}))}catch(e){}};
-const OTTO_VER='1.7 · 5 de diciembre de 2026';
+const OTTO_VER='1.8 · 6 de diciembre de 2026';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- nombres de secciones ---------- */
@@ -1997,7 +2024,7 @@ rArbol=function(a){const {X,g,NW,RH,by,pr,hr,ms,P,inf}=layoutArbol(a);if(!ms.len
     else{x2=X[y]+(izq?24:NW-24);y2=g[y]*RH+T;const bx=izq?Math.max(4,Math.min(x1,x2)-50):Math.max(x1,x2)+50;d=`M${x1} ${y1}C${bx} ${y1} ${x2} ${y2-70} ${x2} ${y2}`}
     const n=Math.ceil((Math.hypot(x2-x1,y2-y1)+160)/18);
     L+=`<path id="${id}" class="infp" d="${d}"/><text class="inf"><textPath href="#${id}" startOffset="4">${'∞'.repeat(n)}</textPath></text>`});
-  const z=gzDe(a.id);return gzBar(a.id,z)+`<div class="gview" data-gz="${esc(a.id)}"><div class="gsz" style="width:${Math.round(W*z+20)}px;height:${Math.round(H*z)}px"><div class="gwrap" data-arbol="${esc(a.id)}" data-w="${W}" data-h="${H}" data-z="${z}" style="width:${W}px;height:${H}px;transform:scale(${z})"><svg width="${W}" height="${H}" aria-hidden="true">${L}</svg>${ms.map(m=>{const p=get(m.personajeId),c=GCOL.includes(m.color)?m.color:'';return `<button class="gnode${V.am===m.id?' on':''}${p?' linked':''}${c?' gcol':''}" style="left:${X[m.id]}px;top:${g[m.id]*RH+T}px;width:${NW}px;height:${NH}px${c?';--gc:'+c:''}" data-act="gSel" data-id="${esc(m.id)}" data-gid="${esc(m.id)}"><b>${esc(m.nombre||nm(p)||'Sin nombre')}</b>${m.anos?`<small>${esc(m.anos)}</small>`:''}</button>`}).join('')}</div></div></div>`};
+  const z=gzDe(a.id);return gzBar(a.id,z)+`<div class="gview" data-gz="${esc(a.id)}"><div class="gsz" style="width:${Math.round(W*z+20)}px;height:${Math.round(H*z)}px"><div class="gwrap" data-arbol="${esc(a.id)}" data-w="${W}" data-h="${H}" data-z="${z}" style="width:${W}px;height:${H}px;transform:scale(${z})"><svg width="${W}" height="${H}" aria-hidden="true">${L}</svg>${ms.map(m=>{const p=get(m.personajeId),c=GCOL.includes(m.color)?m.color:'';return `<button class="gnode${V.am===m.id?' on':''}${p?' linked':''}${c?' gcol':''}${m.difunto?' dif':''}"${m.difunto?' title="Difunto"':''} style="left:${X[m.id]}px;top:${g[m.id]*RH+T}px;width:${NW}px;height:${NH}px${c?';--gc:'+c:''}" data-act="gSel" data-id="${esc(m.id)}" data-gid="${esc(m.id)}"><b>${m.difunto?'<span class="gcruz" aria-hidden="true">† </span>':''}${esc(m.nombre||nm(p)||'Sin nombre')}</b>${m.difunto?'<span class="sr">(difunto)</span>':''}${m.anos?`<small>${esc(m.anos)}</small>`:''}</button>`}).join('')}</div></div></div>`};
 const gLista=ns=>ns.length>1?ns.slice(0,-1).join(', ')+' y '+ns[ns.length-1]:ns[0]||'';
 const gHerTodos=(a,m)=>{const ms=a.miembros||[],ps=(m.padres||[]);return [...new Set([...gHer(m),...ms.filter(x=>x.id!==m.id&&(gHer(x).includes(m.id)||(x.padres||[]).some(p=>ps.includes(p)))).map(x=>x.id)])]};
 const gParTodos=(a,m)=>[...new Set([...gPar(m),...(a.miembros||[]).filter(x=>x.id!==m.id&&gPar(x).includes(m.id)).map(x=>x.id)])];
@@ -2006,7 +2033,7 @@ rArboles=function(M){const xs=all('arbol').filter(a=>a.mundoId===M.id).sort(byO)
   const ms=a.miembros||[],m=ms.find(x=>x.id===V.am),p=m&&get(m.personajeId),by=Object.fromEntries(ms.map(x=>[x.id,x]));const nmOf=id=>by[id]?(by[id].nombre||nm(get(by[id].personajeId))):'';
   const bloque=(t,ids)=>{const ns=ids.filter(x=>by[x]).map(nmOf).filter(Boolean);return ns.length?`<h4 class="lab">${t}</h4><p>${esc(gLista(ns))}</p>`:''};
   return tbar(`<button class="btn sm" data-act="sel" data-id="">‹ Genealogías</button><b class="sp ptit">${esc(a.nombre)}</b><button class="btn sm pri" data-act="gAdd">＋ Miembro</button><button class="btn sm" data-act="gMenu" aria-label="Opciones">⋯</button>`)+rArbol(a)
-   +(m?`<article class="card ficha gficha" style="margin-top:14px"><div class="fhead"><div class="row" style="align-items:flex-start"><div class="sp"><h2>${esc(m.nombre||nm(p))}</h2>${m.anos?`<p class="rol">${esc(m.anos)}</p>`:''}</div><button class="btn sm" data-act="gEdit" data-id="${esc(m.id)}">Editar</button><button class="btn sm ghost" data-act="gSel" data-id="${esc(m.id)}" aria-label="Cerrar">✕</button></div></div><div class="fbody">${bloque('Hijo o hija de',m.padres||[])}${bloque('Hermanos',gHerTodos(a,m))}${bloque(gParTodos(a,m).length>1?'Parejas':'Pareja',gParTodos(a,m))}${bloque('Descendencia',ms.filter(x=>(x.padres||[]).includes(m.id)).map(x=>x.id))}${m.nota?`<h4 class="lab">Nota</h4>${rich(m.nota)}`:''}${p?`<button class="btn sm" style="margin-top:14px" data-act="irFicha" data-id="${esc(p.id)}">Abrir la ficha de ${esc(nm(p))}</button>`:''}</div></article>`:'')
+   +(m?`<article class="card ficha gficha" style="margin-top:14px"><div class="fhead"><div class="row" style="align-items:flex-start"><div class="sp"><h2>${m.difunto?'† ':''}${esc(m.nombre||nm(p))}</h2>${m.anos||m.difunto?`<p class="rol">${esc([m.anos,m.difunto?'Difunto':''].filter(Boolean).join(' · '))}</p>`:''}</div><button class="btn sm" data-act="gEdit" data-id="${esc(m.id)}">Editar</button><button class="btn sm ghost" data-act="gSel" data-id="${esc(m.id)}" aria-label="Cerrar">✕</button></div></div><div class="fbody">${bloque('Hijo o hija de',m.padres||[])}${bloque('Hermanos',gHerTodos(a,m))}${bloque(gParTodos(a,m).length>1?'Parejas':'Pareja',gParTodos(a,m))}${bloque('Descendencia',ms.filter(x=>(x.padres||[]).includes(m.id)).map(x=>x.id))}${m.nota?`<h4 class="lab">Nota</h4>${rich(m.nota)}`:''}${p?`<button class="btn sm" style="margin-top:14px" data-act="irFicha" data-id="${esc(p.id)}">Abrir la ficha de ${esc(nm(p))}</button>`:''}</div></article>`:'')
    +`<p class="phint" style="margin-top:12px">Toca a alguien para ver sus datos. Para cambiar el orden, arrastra un cuadro sobre otro de su misma fila (en el iPhone o el iPad, mantenlo pulsado antes de arrastrar). En la misma fila van las parejas, los hermanos y quienes nacen el mismo año; más abajo, la descendencia y quien nace después. Las líneas dobles unen parejas; las discontinuas, hermanos; la de ∞∞∞, una pareja que además es progenitor o descendiente.</p>`};
 gDlg=function(a,mid){const ms=(a.miembros||[]).map(x=>({...x}));const i=ms.findIndex(x=>x.id===mid);const m=i>=0?ms[i]:{id:'m'+Date.now().toString(36),nombre:'',anos:'',padres:[],parejas:[],hermanos:[],personajeId:'',nota:'',color:''};
   const otros=ms.filter(x=>x.id!==m.id);const M=mundo();const ps=persOf(M.id);
@@ -2016,12 +2043,13 @@ gDlg=function(a,mid){const ms=(a.miembros||[]).map(x=>({...x}));const i=ms.findI
   const par=i>=0?gParTodos(a,m):[];
   dlg(`<h3>${i>=0?'Editar miembro':'Nuevo miembro'}</h3><label>Enlazar con una ficha${sel('f',m.personajeId,ps,'Ninguna')}</label>${fIn('n','Nombre (si no hay ficha, o para cambiarlo)',m.nombre)}${fIn('y','Año de nacimiento o fechas',m.anos,'1497–1553')}<p class="mut small" style="margin:-4px 0 0">El primer año que escribas decide la fila: en la misma, quienes nacen ese año; más abajo, quien nace después.</p>
     ${grp('p','Progenitores','Añadir progenitor',m.padres||[],2)}${grp('h','Hermanos','Añadir hermano o hermana',her,1)}${grp('s','Pareja','Añadir pareja',par,1)}
+    <label class="gdif"><input type="checkbox" name="dif"${m.difunto?' checked':''}> Difunto o difunta <small class="mut">(el cuadro lo muestra con una cinta de luto y †)</small></label>
     <div class="gmul"><span class="gml">Color del cuadro</span><div class="gcols">${GCOL.map(c=>`<label class="gcolo" title="${c?'':'Sin color'}"><input type="radio" name="col" value="${c}"${(m.color||'')===c?' checked':''}><span${c?` style="background:${c}"`:''}></span></label>`).join('')}</div></div>
     <label>Nota<textarea name="t" rows="3">${esc(m.nota||'')}</textarea></label>${i>=0?`<button type="button" class="btn sm ghost danger" data-act="gDel" data-id="${esc(m.id)}">Quitar del árbol</button>`:''}${btns('Guardar')}`,o=>{
     const f=get(o.f);const nm_=o.n.trim()||(f?nm(f):'');if(!nm_){toast('Ponle un nombre o enlázalo con una ficha.');return}
     const col=k=>[...new Set(Object.keys(o).filter(x=>new RegExp('^'+k+'\\d+$').test(x)).sort((x,y)=>+x.slice(1)-+y.slice(1)).map(x=>o[x]).filter(v=>v&&v!==m.id))];
     const padres=col('p'),hs=col('h'),ss=col('s');
-    const nmb={...m,nombre:nm_,anos:o.y.trim(),padres,hermanos:hs,parejas:ss,pareja:ss[0]||'',personajeId:o.f||'',nota:o.t.trim(),color:GCOL.includes(o.col)?o.col:''};
+    const nmb={...m,nombre:nm_,anos:o.y.trim(),padres,hermanos:hs,parejas:ss,pareja:ss[0]||'',personajeId:o.f||'',nota:o.t.trim(),color:GCOL.includes(o.col)?o.col:'',difunto:!!o.dif};
     if(i>=0)ms[i]=nmb;else ms.push(nmb);
     ms.forEach((x,j)=>{if(x.id===nmb.id)return;const fix=(arr,on)=>{const s=new Set(arr);on?s.add(nmb.id):s.delete(nmb.id);return [...s]};const hp=fix(gHer(x),hs.includes(x.id)),pp=fix(gPar(x),ss.includes(x.id));ms[j]={...x,hermanos:hp,parejas:pp,pareja:pp[0]||''}});
     patch(a.id,{miembros:ms},true);V.am=nmb.id;render()})};
