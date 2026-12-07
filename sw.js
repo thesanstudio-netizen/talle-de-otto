@@ -1,7 +1,7 @@
 /* El Taller de Otto · funciona sin conexión.
    Siempre intenta traer la versión más nueva; si no hay internet, usa la guardada. */
-const CACHE = 'taller-otto-v2';
-const BASE = ['./', 'index.html', 'config.js', 'nube.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const CACHE = 'taller-otto-v3';
+const BASE = ['./', 'index.html', 'config.js', 'nube.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'apple-touch-icon-v2.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
