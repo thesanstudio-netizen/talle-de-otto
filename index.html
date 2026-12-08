@@ -814,18 +814,18 @@ label.dropok{outline:2px dashed var(--gold);outline-offset:3px;background:color-
 /* iconos dibujados */
 .ico{height:1.15em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em;overflow:visible;flex:none}
 .ico .f,.ico path.f,.ico circle.f{fill:currentColor;stroke:none}
-.csym .ico{height:17px;width:17px!important;stroke-width:1.7}
-.ich .csym .ico{height:13px;width:13px!important}
+.csym .ico{height:18px;width:18px!important;stroke-width:1.6;vertical-align:0;display:block}
+.ich .csym .ico{height:14px;width:14px!important;stroke-width:1.7}
 .cbadge .ico{height:15px;width:15px!important}
 /* marcapáginas en la barra lateral */
 #nav .mpnav{display:flex;flex-direction:column;gap:2px;margin-top:10px;padding-top:8px;border-top:1px solid rgba(247,234,214,.18);overflow-y:auto;overflow-x:hidden;min-height:0;flex:0 1 auto;scrollbar-width:thin}
 #nav .mph{font:400 10px Forum,serif;letter-spacing:.14em;text-transform:uppercase;color:#e9c58f;text-align:center;opacity:.85;margin:0 0 2px}
 #nav .nv.mpn{min-height:42px;padding:6px 6px;gap:3px;flex:none}
-#nav .mpn .mpi{display:flex;align-items:center;justify-content:center;height:22px;color:#e9c58f}
+#nav .mpn .mpi{display:flex;align-items:center;justify-content:center;height:24px;color:#e9c58f}
 #nav .mpn .mpi .ico{height:22px;stroke-width:1.5}
 #nav .mpn .mpi .bmk{width:18px;height:18px;fill:currentColor}
-#nav .mpn .mpi .csym{width:22px;height:22px;font-size:12px}
-#nav .mpn .mpi .csym .ico{height:14px;width:14px!important}
+#nav .mpn .mpi .csym{width:24px;height:24px;font-size:12px;letter-spacing:0;line-height:1;text-transform:none}
+#nav .mpn .mpi .csym .ico{height:16px;width:16px!important;stroke-width:1.6}
 #nav .mpn .mpt{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;letter-spacing:.04em;text-transform:none;font-family:Figtree,sans-serif;opacity:.92}
 #nav .mpn[aria-current=true] .mpi{color:#fff3df}
 /* Otros: imágenes y archivos */
@@ -857,6 +857,20 @@ label.dropok{outline:2px dashed var(--gold);outline-offset:3px;background:color-
 .tnext{font-size:13px;white-space:nowrap;max-width:110px;overflow:hidden;text-overflow:ellipsis}
 .tlast{white-space:nowrap}
 @media(max-width:600px){.trow{flex-wrap:wrap}.trow input.sp{flex:1 1 40%}}
+/* ===== Parche 1.11 ===== */
+/* sistemas de tiempo: notas de cada unidad */
+.tunit{display:flex;flex-direction:column;gap:4px;padding-bottom:8px;border-bottom:1px dashed color-mix(in srgb,var(--line) 70%,transparent)}
+.tunit:last-child{border-bottom:0;padding-bottom:0}
+.tnota{margin-left:28px;width:calc(100% - 28px);min-height:38px;padding:7px 10px;font:400 14px/1.4 Figtree,sans-serif;resize:vertical}
+.tnotas{margin:4px 0 14px}.tnotas dt{font-weight:600;margin-top:6px}.tnotas dd{margin:2px 0 0 14px;color:var(--mut);font-size:14px;line-height:1.45}
+.tnotas dd p{margin:0 0 4px}
+@media(max-width:600px){.tnota{margin-left:0;width:100%}}
+/* marcapáginas: arrastrar para ordenar */
+#nav .mpn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#nav .mpn.mpdrag{background:rgba(233,197,143,.22);outline:1px dashed #e9c58f;outline-offset:-2px;cursor:grabbing;transform:scale(1.04);box-shadow:0 6px 18px -6px rgba(0,0,0,.6)}
+body.mparr,body.mparr *{cursor:grabbing!important}
+.trow .tcin{width:76px;text-align:right}
+.tnota{overflow:hidden}
 </style>
 </head>
 <body>
@@ -1874,24 +1888,38 @@ const ICOD={
   rito:'<path class="f" d="M12 2c1.3 1.4 1.4 2.8 0 3.9-1.4-1.1-1.3-2.5 0-3.9z"/><path d="M10.3 6.8h3.4v5.2h-3.4z"/><path d="M12 12.8v8.4"/><path d="M12 12.8c-1.3.9-3.4 3-4.3 4.6-.6 1.1-.8 2.4-.8 3.8H12"/><path d="M12 12.8c1.3.9 3.4 3 4.3 4.6.6 1.1.8 2.4.8 3.8H12"/><path d="M8.6 16.2l1.8 1.6M15.4 16.2l-1.8 1.6" stroke-width="1.1"/>',
   leyenda:'<path d="M3.2 21c.4-2.7 1.7-4.5 4.2-5.3 2.6-.9 6.6-.9 9.2 0 2.5.8 3.8 2.6 4.2 5.3z"/><path d="M11.2 16.2V7.6h1.6v8.6"/><path d="M8.6 7.4h6.8"/><path d="M12 7.4V4"/><circle cx="12" cy="3" r="1"/>',
   micro:'<path d="M8.5 5.5c2.3-1.8 5-.6 6 1.2 1 1.6 3.8 1 4.6 3.4.8 2.3-1.5 3.3-1.2 5.3.3 2.2-2 4-4.2 3.2-1.8-.7-2.7.9-4.8.3-2.3-.7-2.4-3-4.1-4.2-1.8-1.3-.9-4 .8-4.6 1.5-.6 1.4-3.3 2.9-4.6z"/><circle cx="12.4" cy="11.8" r="2"/><circle class="f" cx="8.6" cy="9.4" r=".8"/><circle class="f" cx="15.8" cy="15.4" r=".7"/>',
-  animal:'<path d="M2.5 13.5c0-3.2 3-5.6 7.5-5.6 2.8 0 5 .8 6.8 2.2l3.4 1.6c.8.4 1.1 1.2.8 2l-.4 1.1h-2.3l-1.4 1.4V19h-1.8v-2.4H9.5V19H7.7v-2.9c-3.1-.3-5.2-1.2-5.2-2.6z"/><path d="M7 8.4l.8-1.8M9.6 8l.6-1.9M12.2 8.2l.7-1.7"/><path d="M19 15.4c.8.2 1.5-.2 1.8-1.1"/><path d="M15 9.5l.7-1.9 1.1 2"/><circle class="f" cx="16.7" cy="11.3" r=".55"/>',
+  animal:'<path d="M4.2 19.8C3.4 16 3.6 12.4 5 9.6L6.2 3.8l3.2 3.6C13 8 16.4 9.6 19 12l2 .2v3.2l-2.4.4c-2 1.4-4.6 2-7.2 2l-3 2.4z"/><path d="M15.4 17.2c1-.4 1.8-1.6 1.8-3.2"/><circle class="f" cx="11.4" cy="10.8" r=".9"/><circle class="f" cx="20" cy="13.7" r=".55"/><path d="M4.4 9.8l-1.8-1M3.9 12.8l-1.9-.4M3.8 15.8l-1.9-.1"/>',
   mineral:'<path d="M6.5 4h11l4 5.2L12 21 2.5 9.2z"/><path d="M2.5 9.2h19"/><path d="M9.5 4L7.1 9.2 12 21l4.9-11.8L14.5 4"/>',
   condicion:'<path d="M2 12s3.6-6.2 10-6.2S22 12 22 12s-3.6 6.2-10 6.2S2 12 2 12z"/><circle cx="12" cy="12.6" r="3"/><circle class="f" cx="12" cy="12.6" r="1"/><path class="f" d="M2 12s3.6-6.2 10-6.2S22 12 22 12c-3.2-1.5-6.6-2-10-2S5.2 10.5 2 12z" opacity=".6"/><path d="M6 10.6v1.5M9 10.1v1.7M12 9.9v1.6M15 10.1v1.7M18 10.6v1.5" stroke-width="1"/>',
   dolencia:'<path d="M9.6 3.5h4.8v6.1h6.1v4.8h-6.1v6.1H9.6v-6.1H3.5V9.6h6.1z"/><path d="M3.2 20.8L20.8 3.2" stroke-width="2.6"/>',
   torbellino:'<path d="M3 4.6c4 1.4 14 1.4 18 0"/><path d="M5 8.6c3.4 1.1 10.6 1.1 13.2-.1"/><path d="M7.8 12.6c2.6.9 6.8.8 8.4-.4"/><path d="M9.6 16.2c1.6.7 4 .5 4.8-.6"/><path d="M11.2 19.6c.8.4 1.8.2 2.2-.6"/>',
+  construccion:'<path d="M14.3 4L20 9.7l-2.3 2.3L12 6.3z"/><path d="M4 20l10.9-10.9"/><path d="M9.7 4L4 9.7l2.3 2.3L12 6.3z"/><path d="M20 20L9.1 9.1"/>',
+  edificacion:'<path d="M3 11.2L12 3.5l9 7.7"/><path d="M5.5 9.2v11.3h13V9.2"/><path d="M10 20.5v-5.6h4v5.6"/>',
+  antropico:'<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="1.6"/><path d="M12 3.2v17.6M3.2 12h17.6"/>',
+  natural:'<path d="M2 20L9.2 6.6l4 7 2.8-4.4L22 20z"/><path d="M6.8 11l2.4 1.4 2-1.6"/>',
+  mito:'<path d="M4.21 9.85C1.78 7.10 6.37 2.40 10.65 5.37L9.32 6.37L10.56 7.23C10.45 10.09 8.93 10.93 6.53 10.79A5.9 5.9 0 1 0 13.43 7.28L9.79 6.20L14.03 4.85A8.4 8.4 0 1 1 4.21 9.85z" stroke-width="1.4"/><circle class="f" cx="5.45" cy="7.50" r=".95"/>',
+  creencia:'<path d="M12 2.2c1 5.2 3.6 7.8 9.8 9.8-6.2 2-8.8 4.6-9.8 9.8-1-5.2-3.6-7.8-9.8-9.8 6.2-2 8.8-4.6 9.8-9.8z"/>',
+  religion:'<path d="M8.6 2.5h6.8l-2.1 8.2 8.2-2.1v6.8l-8.2-2.1 2.1 8.2H8.6l2.1-8.2-8.2 2.1V8.6l8.2 2.1z"/>',
+  monocracia:'<path d="M4 18L2.6 7.6l5 4.4L12 4.6l4.4 7.4 5-4.4L20 18z"/><path d="M4 21h16"/><circle class="f" cx="2.6" cy="7" r="1.1"/><circle class="f" cx="12" cy="4" r="1.1"/><circle class="f" cx="21.4" cy="7" r="1.1"/>',
+  policracia:'<path d="M12 3v6.4M9.2 4.6l5.6 3.2M14.8 4.6L9.2 7.8M6.4 13.2v6.4M3.6 14.8L9.2 18M9.2 14.8L3.6 18M17.6 13.2v6.4M14.8 14.8l5.6 3.2M20.4 14.8L14.8 18"/>',
+  sinocracia:'<path d="M12 4v16.5M7.5 20.5h9M3.8 6.8h16.4"/><circle class="f" cx="12" cy="3.6" r="1.2"/><path d="M4.4 7l-2.3 6.4M4.4 7l2.3 6.4M19.6 7l-2.3 6.4M19.6 7l2.3 6.4"/><path d="M1.6 13.4a2.8 2.8 0 0 0 5.6 0zM16.8 13.4a2.8 2.8 0 0 0 5.6 0z"/>',
+  planta:'<path d="M11.4 21.5c-.4-6.4.6-11.4 4.4-16"/><path d="M15.8 5.5c-3.2.2-5.8 2.6-5.4 6.4 3.2-.2 5.6-2.8 5.4-6.4z"/><path d="M11.3 15.4c-3.4-.8-6.6.6-7.6 4 3.6.8 6.6-.6 7.6-4z"/><path d="M12.2 14.2c1.6-2.8 4.6-3.8 7.8-2.6-1.4 3-4.6 4-7.8 2.6z"/>',
+  hongo:'<path d="M2.8 12.6C2.8 7.4 7 3.6 12 3.6s9.2 3.8 9.2 9z"/><path d="M9.4 12.6c-.2 3-.4 5.6-.9 8.2h7c-.5-2.6-.7-5.2-.9-8.2"/><circle class="f" cx="8" cy="8.6" r="1.1"/><circle class="f" cx="14.4" cy="6.8" r="1"/><circle class="f" cx="16.6" cy="10.2" r=".9"/>',
+  enfermedad:'<path d="M15.52 5.53A4.3 4.3 0 1 1 8.48 5.53"/><path d="M16.36 19.18A4.3 4.3 0 1 1 19.88 13.08"/><path d="M4.12 13.08A4.3 4.3 0 1 1 7.64 19.18"/><circle cx="12" cy="12.6" r="2.4"/>',
+  artificial:'<path d="M13.2 10.7L14 12.4 12.4 14l-1.7-.8-.2.1-.7 1.8H7.6l-.7-1.8-.2-.1L5 14l-1.6-1.6.8-1.7-.1-.2-1.8-.7V7.6l1.8-.7.1-.2L3.4 5 5 3.4l1.7.8.2-.1.7-1.8h2.2l.7 1.8.2.1 1.7-.8L14 5l-.8 1.7.1.2 1.8.7v2.2l-1.8.7z"/><circle cx="8.7" cy="8.7" r="1.8"/><path d="M18.3 18.4l-.2 1.6-2.1.6-.9-1.3h-.2l-1.5.6-1.5-1.5.6-1.5v-.2l-1.3-.9.6-2.1 1.6-.2.1-.1.2-1.6 2.1-.6.9 1.3h.2l1.5-.6 1.5 1.5-.6 1.5v.2l1.3.9-.6 2.1-1.6.2z"/><circle cx="15.9" cy="15.9" r="1.3"/>',
   /* pestañas de los marcapáginas (punto 1.4) */
   cuaderno:'<path d="M4 7.4c0-1 .8-1.8 1.8-1.8h8.6v14H5.8c-1 0-1.8-.8-1.8-1.8z"/><path d="M6.6 10h5M6.6 13h5M6.6 16h3.4"/><path d="M21.2 2.4c-4.6.6-8 3.8-9.4 9.6l-.9 3.4 2.6-1.8c4-2.6 6.9-6.4 7.7-11.2z"/><path d="M13.8 9.6l3.4-3.4"/><path d="M10.9 15.4l-.9 2.4"/>',
   postit:'<path d="M4 4h16v11l-5 5H4z"/><path d="M15 20v-5h5"/><path d="M7.5 8.5h9M7.5 11.5h7"/>',
   semillas:['0 0 40 24','<ellipse cx="6" cy="15" rx="2.6" ry="3.7" transform="rotate(-25 6 15)"/><path d="M5.1 13.2c.9 1 1.1 2.3.6 3.6" stroke-width="1"/><path d="M19 21v-8"/><path d="M19 14c-.4-3-2.6-4.6-5-4.4.3 2.8 2.2 4.4 5 4.4z"/><path d="M19 12.4c.6-2.6 2.6-4 5-3.6-.6 2.6-2.4 3.8-5 3.6z"/><path d="M15.4 21h7.2"/><path d="M33 10.4c-1.8-2.4-1.6-5.4 0-6.8 1.6 1.4 1.8 4.4 0 6.8z"/><path d="M33 10.4c-2.6-.6-4.8.4-5.6 2.4 2.2.8 4.4.2 5.6-2.4z"/><path d="M33 10.4c2.6-.6 4.8.4 5.6 2.4-2.2.8-4.4.2-5.6-2.4z"/><path d="M33 10.4c-1.5 1.4-1.6 3.6-.4 5 1.8-.6 2.2-2.8.4-5z"/><path d="M33 15.4V21"/>'],
   clima:'<path d="M11.6 9.4a4 4 0 1 1 7.3 2.8"/><path d="M15.6 2v1.6M22 8.2h-1.6M20.2 3.6l-1.1 1.1M11 3.6l1.1 1.1"/><path d="M6.4 20h10.8a3.6 3.6 0 0 0 .4-7.2 5.2 5.2 0 0 0-10 1.3A3 3 0 0 0 6.4 20z"/>',
-  flora:'<path d="M6 11.6c1 4 3 6.6 6 9.4M12 8.6V21M18 11.6c-1 4-3 6.6-6 9.4"/><circle cx="6" cy="9" r="2.6"/><circle cx="12" cy="6" r="2.6"/><circle cx="18" cy="9" r="2.6"/><circle class="f" cx="6" cy="9" r=".8"/><circle class="f" cx="12" cy="6" r=".8"/><circle class="f" cx="18" cy="9" r=".8"/>',
+  flora:'<path d="M12 2.5L8.2 9H10l-3 5h10l-3-5h1.8zM12 14v6.5"/><path d="M5 8.5L2.2 13.4h1.3L1.8 17h6.4L6.5 13.4h1.3zM5 17v3.5"/><path d="M19 8.5l2.8 4.9h-1.3l1.7 3.6h-6.4l1.7-3.6h-1.3zM19 17v3.5"/><path d="M1.5 20.5h21"/>',
   fauna:['0 0 40 24','<path d="M1.5 9.4c2-2.3 4-2.3 5.4 0 1.4-2.3 3.6-2.3 5.6 0"/><path d="M13.6 15.6c2.6-3 6.8-3 9 0-2.2 3-6.4 3-9 0z"/><path d="M22.6 15.6l3-2.3v4.6z"/><circle class="f" cx="16" cy="15.1" r=".55"/><path d="M29.4 21l1.2-6.2c-1-1.6-1.4-3.6-.4-5.6l1.8-3.4.4-2.4 1.4 2c1.8.4 3.4 1.6 4.2 3.4l1.2 2.4c.3.8-.2 1.4-1 1.4h-1.6l-1.8-1-1 2.4.6 7"/><path d="M31 6.8c-1.2 1-1.8 2.4-1.8 4"/><circle class="f" cx="34.2" cy="8.8" r=".55"/>'],
   botica:'<path d="M12 2.5v19"/><path d="M14.6 4.3c-1.6-.9-3.6.1-3.2 1.6.4 1.5 3.4 1.6 3.8 3.4.4 1.9-2.4 2.4-4.6 3.2s-2.4 2.8-.4 3.6 4 .8 3.8 2.4c-.2 1.2-1.6 1.6-2.6 1.4"/><circle class="f" cx="15.3" cy="4.6" r=".55"/>',
   escaleta:'<path d="M3 20.5h5.5V15H14V9.5h5.5V4"/><path d="M2.5 20.5h19"/>',
   personajes:'<circle cx="12" cy="7.5" r="3.6"/><path d="M4.5 20.5c.5-4.2 3.6-6.8 7.5-6.8s7 2.6 7.5 6.8z"/>',
   relaciones:['0 0 32 24','<circle cx="6" cy="8" r="2.8"/><path d="M1.5 19.5c.4-3.4 2.2-5.4 4.5-5.4s4.1 2 4.5 5.4z"/><circle cx="26" cy="8" r="2.8"/><path d="M21.5 19.5c.4-3.4 2.2-5.4 4.5-5.4s4.1 2 4.5 5.4z"/><path class="f" d="M16 15.6c-2.8-2-4.4-3.6-4.4-5.4 0-1.3 1-2.3 2.2-2.3.9 0 1.7.5 2.2 1.3.5-.8 1.3-1.3 2.2-1.3 1.2 0 2.2 1 2.2 2.3 0 1.8-1.6 3.4-4.4 5.4z"/>'],
   citas:'<path d="M3.5 21V8a5.5 5.5 0 0 1 11 0v13z"/><path d="M6.2 10h5.6M6.2 13h5.6M6.2 16h3"/><path d="M12.4 16.4l2.6-1.2 6-6-1.4-1.4-6 6z"/><path d="M20.4 7.6l1.6-1.6"/>',
-  galeria:'<path d="M12 2.8c2.4 0 4 1.9 4 4.4 0 2.8-1.7 5-4 5s-4-2.2-4-5c0-2.5 1.6-4.4 4-4.4z"/><path d="M10.4 12v1.6c-3 .6-5 2.2-5.4 4.4h14c-.4-2.2-2.4-3.8-5.4-4.4V12"/><path d="M7.5 18v1.8h9V18M5.5 21.2h13"/>',
+  galeria:'<path d="M12 21.5c-4 0-6.8-2.7-6.8-6.4 0-3.4 2.4-5.4 3.6-8 .6 1.6 1.4 2.6 2.4 3.2.2-3.5 1.4-6.1 3.8-7.8-.4 3 .6 5 2 7 1.2 1.6 1.8 3.4 1.8 5.4 0 3.8-2.8 6.6-6.8 6.6z"/><path d="M12 21.5c-1.8 0-3-1.2-3-3 0-1.9 1.6-2.9 2.4-4.6 1.6 1.2 3.6 2.6 3.6 4.6 0 1.8-1.2 3-3 3z"/>',
   mapas:'<path d="M3 6.5l6-2.3 6 2.3 6-2.3v13.3l-6 2.3-6-2.3-6 2.3z"/><path d="M9 4.2v13.3M15 6.5v13.3"/>',
   planos:'<path d="M5 4.4h12.6a2.6 2.6 0 0 1 0 5.2H5"/><ellipse cx="5" cy="7" rx="1.6" ry="2.6"/><path d="M8 13.6h11.6a2.6 2.6 0 0 1 0 5.2H8"/><ellipse cx="8" cy="16.2" rx="1.6" ry="2.6"/><path d="M12.5 4.4v5.2M15.5 13.6v5.2" stroke-width="1"/>',
   laminas:'<path d="M7 4.5h11.2a1.8 1.8 0 0 1 0 3.6H17V18a2 2 0 0 1-2 2H5.2a1.8 1.8 0 0 1 0-3.6H7z"/><path d="M7 4.5a1.8 1.8 0 0 0-1.8 1.8"/><path d="M9.6 10h4.8M9.6 13h4.8"/>',
@@ -1900,14 +1928,16 @@ const ICOD={
   lengua:['0 0 52 24','<path class="f" d="M1.2 9.4l4.4 2.6-4.4 2.6z"/><path class="f" d="M4.6 9.8l3.6 2.2-3.6 2.2z"/><path d="M8 12h3.6"/><path d="M20.4 7.6l-6.4 6.2 7 1.6"/><path d="M18.6 5.2L16 20"/><path d="M23.5 19L27 5l3.5 14M24.8 14h4.4"/><path d="M42 5v14"/><path d="M42 5h-3.4a3.3 3.3 0 0 0 0 6.6H42"/><path d="M39.2 11.6L35.4 19"/><path d="M48 5c.5 4.6.5 9.4 0 14"/>'],
   tiempo:'<path d="M6 3h12M6 21h12"/><path d="M7.5 3c0 4.6 4.5 6 4.5 9s-4.5 4.4-4.5 9M16.5 3c0 4.6-4.5 6-4.5 9s4.5 4.4 4.5 9"/><path class="f" d="M9.4 19.6c.6-1.7 1.6-2.5 2.6-2.5s2 .8 2.6 2.5z"/>',
   fuentes:'<path d="M2.5 20.5h19"/><rect x="4" y="6" width="3.6" height="14.5" rx=".5"/><rect x="8.4" y="4" width="3.6" height="16.5" rx=".5"/><path d="M13.3 7.3l3.5-.9 3.6 13.9-3.5.9z"/><path d="M4 9h3.6M8.4 7h3.6"/>',
-  otros:'<path d="M3 10.5h18v9.5H3z"/><path d="M3 10.5l1.6-2h14.8l1.6 2"/><path d="M10 15.2h4"/><path d="M6.6 8.5V5.2h3v3.3M6.6 6.2h3M6.6 7.4h3" stroke-width="1.1"/><path d="M13 8.5l3.4-5.6"/><circle cx="16.8" cy="2.4" r=".6"/><path d="M17 8.5c.4-1.2 1.4-1.8 2.6-1.4" stroke-width="1.1"/>'
+  otros:'<path d="M3 10.5h18v9.5H3z"/><path d="M3 10.5l1.6-2h14.8l1.6 2"/><path d="M10 15.2h4"/><path d="M6.6 8.5V5.2h3v3.3M6.6 6.2h3M6.6 7.4h3" stroke-width="1.1"/><path d="M13 8.5l3.4-5.6"/><circle cx="16.8" cy="2.4" r=".6"/><path d="M17 8.5c.4-1.2 1.4-1.8 2.6-1.4" stroke-width="1.1"/>',
+  calendario:'<rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle class="f" cx="7.5" cy="13" r=".95"/><circle class="f" cx="12" cy="13" r=".95"/><circle class="f" cx="16.5" cy="13" r=".95"/><circle class="f" cx="7.5" cy="17" r=".95"/><circle class="f" cx="12" cy="17" r=".95"/>',
+  reloj:'<circle cx="12" cy="12" r="5.8"/><path d="M8.5 7.4l.9-4.9h5.2l.9 4.9M8.5 16.6l.9 4.9h5.2l.9-4.9"/><path d="M12 9v3l2 1.4"/><path d="M17.8 11v2" stroke-width="2.2"/>'
 };
 const ICO=k=>{const d=ICOD[k];if(!d)return '';const [vb,b]=Array.isArray(d)?d:['0 0 24 24',d];const w=+vb.split(' ')[2]/24;
   return `<svg class="ico" viewBox="${vb}" style="width:${(1.15*w).toFixed(2)}em" aria-hidden="true" focusable="false">${b}</svg>`};
 
 try{const x=JSON.parse(localStorage.getItem('otto-x')||'{}');if(x.gz)V.gz=x.gz;if(x.cls)V.cls=x.cls}catch(e){}
 const saveX=()=>{saveV();try{localStorage.setItem('otto-x',JSON.stringify({gz:V.gz||{},cls:V.cls||{}}))}catch(e){}};
-const OTTO_VER='1.10 · 7 de diciembre de 2026';
+const OTTO_VER='1.11 · 8 de diciembre de 2026';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- nombres de secciones ---------- */
@@ -1916,13 +1946,13 @@ CATS.forEach(c=>{if(CAT_N[c[0]])c[1]=CAT_N[c[0]]});
 
 /* ---------- clasificaciones de Mundo ---------- */
 const CLS={
-  lugares:{t:'Tipo de lugar',tipos:[['construccion','Construcción','⚒','#c08a3e'],['edificacion','Edificación','⌂','#c0566b'],['antropico','Espacio antrópico','⊞','#5a8fc4'],['natural','Espacio natural','▲','#6f9a45'],['inmaterial','Espacio inmaterial','✧','#8a6fc0','inmaterial']],
+  lugares:{t:'Tipo de lugar',tipos:[['construccion','Construcción','⚒','#c08a3e','construccion'],['edificacion','Edificación','⌂','#c0566b','edificacion'],['antropico','Espacio antrópico','⊞','#5a8fc4','antropico'],['natural','Espacio natural','▲','#6f9a45','natural'],['inmaterial','Espacio inmaterial','✧','#8a6fc0','inmaterial']],
     grupos:[['Ubicación',[['continente','Continente'],['imperio','Imperio'],['reino','Reino'],['pais','País'],['provincia','Provincia'],['region','Región'],['localidad','Localidad']]]]},
-  mitologia:{t:'Tipo',tipos:[['mito','Mito','☉','#c08a3e'],['creencia','Creencia','✦','#5a8fc4'],['rito','Rito','☽','#8a6fc0','rito'],['religion','Religión','✠','#b04545'],['leyenda','Leyenda','❧','#2f8a80','leyenda']],
+  mitologia:{t:'Tipo',tipos:[['mito','Mito','☉','#c08a3e','mito'],['creencia','Creencia','✦','#5a8fc4','creencia'],['rito','Rito','☽','#8a6fc0','rito'],['religion','Religión','✠','#b04545','religion'],['leyenda','Leyenda','❧','#2f8a80','leyenda']],
     grupos:[['Pueblo',[['clan','Clan'],['tribu','Tribu'],['poblacion','Población'],['etnia','Etnia'],['raza','Raza'],['culto','Culto']]]]},
-  politica:{t:'Forma de gobierno',tipos:[['monocracia','Monocracia','♛','#c08a3e'],['policracia','Policracia','⁂','#2f8a80'],['sinocracia','Sinocracia','⚖','#c0566b']],
+  politica:{t:'Forma de gobierno',tipos:[['monocracia','Monocracia','♛','#c08a3e','monocracia'],['policracia','Policracia','⁂','#2f8a80','policracia'],['sinocracia','Sinocracia','⚖','#c0566b','sinocracia']],
     grupos:[['Territorio',[['imperio','Imperio'],['reino','Reino'],['pais','País'],['provincia','Provincia'],['region','Región'],['localidad','Localidad']]]]},
-  flora:{t:'Tipo',tipos:[['planta','Planta','❦','#6f9a45'],['hongo','Hongo','☂','#b07a4a'],['animal','Animal','♞','#c0566b','animal'],['micro','Microorganismo','∴','#5a8fc4','micro'],['mineral','Mineral','◆','#8d9aab','mineral']],
+  flora:{t:'Tipo',tipos:[['planta','Planta','❦','#6f9a45','planta'],['hongo','Hongo','☂','#b07a4a','hongo'],['animal','Animal','♞','#c0566b','animal'],['micro','Microorganismo','∴','#5a8fc4','micro'],['mineral','Mineral','◆','#8d9aab','mineral']],
     grupos:[['Hábitat',[['clima','Clima'],['paisaje','Paisaje'],['continente','Continente'],['region','Región']]],['Taxonomía',[['filo','Filo'],['clase','Clase'],['orden','Orden'],['familia','Familia'],['genero','Género'],['especie','Especie']]]]}
 };
 const af=f=>'a_'+f;
@@ -1938,7 +1968,7 @@ const valores=(M,f)=>[...new Set(all('entrada').filter(x=>x.mundoId===M.id).map(
 const FCAT={leve:'Leve',cronica:'Crónica',mortal:'Mortal',congenita:'Congénita',no_congenita:'No congénita',infecciosa:'Infecciosa',no_infecciosa:'No infecciosa'};
 const CAUS=[['causas','Causas','area'],['consecuencias','Consecuencias','area']];
 const UBI=['ubicacion','Ubicación','txt'];
-CLS.fenomenos={t:'Tipo',tipos:[['natural','Fenómeno natural','☈','#2f8a80','torbellino'],['artificial','Fenómeno artificial','⚙','#8d9aab'],['enfermedad','Enfermedad','☣','#b04545'],['dolencia','Dolencia','✚','#d07a2c','dolencia'],['condicion','Condición','◐','#8a6fc0','condicion']],grupos:[],
+CLS.fenomenos={t:'Tipo',tipos:[['natural','Fenómeno natural','☈','#2f8a80','torbellino'],['artificial','Fenómeno artificial','⚙','#8d9aab','artificial'],['enfermedad','Enfermedad','☣','#b04545','enfermedad'],['dolencia','Dolencia','✚','#d07a2c','dolencia'],['condicion','Condición','◐','#8a6fc0','condicion']],grupos:[],
   ver:[['subtipo','Tipo de fenómeno natural'],['ubicacion','Ubicación'],['categoria','Categoría']],
   porTipo:{natural:[['subtipo','Tipo de fenómeno','sel',['Geológico','Hidrometeorológico','Astronómico','Biológico']],...CAUS],
     artificial:[UBI,...CAUS],
@@ -2457,7 +2487,7 @@ function fechaK(raw,listas){const s=fold(raw);if(!s.trim())return null;let mi=nu
   if(y==null)return null;if(/(^|[^a-z])(a\.? ?c\.?|antes de cristo)([^a-z]|$)/.test(s)&&y>0)y=-y;
   return {y,m:mi,d,mn,k:y*1e6+(mi!=null?(mi+1)*1000:0)+(d||0)}}
 const fLbl=f=>!f?'Sin fecha':(f.d?f.d+' de ':'')+(f.m!=null?f.mn.toLocaleLowerCase('es')+' de ':'')+(f.y<0?(-f.y)+' a. C.':f.y);
-const ctabs=()=>`<div class="ctabs" role="tablist" aria-label="Cronología">${[['','Líneas de tiempo'],['cmp','Comparar cronologías'],['cal','Calendarios'],['tiempo','Sistema de tiempo']].map(([k,n])=>`<button class="ctab" role="tab" data-act="cTab" data-v="${k}" aria-selected="${(V.ctab||'')===k}">${n}</button>`).join('')}</div>`;
+const ctabs=()=>`<div class="ctabs" role="tablist" aria-label="Cronología">${[['','Líneas de tiempo'],['cmp','Comparar cronologías'],['cal','Calendarios'],['tiempo','Sistemas de tiempo']].map(([k,n])=>`<button class="ctab" role="tab" data-act="cTab" data-v="${k}" aria-selected="${(V.ctab||'')===k}">${n}</button>`).join('')}</div>`;
 const rE19=rEntradas;
 rEntradas=function(M,cat){if(cat!=='cronologia')return rE19(M,cat);
   const ls=lineas(M);if(V.clin&&!ls.some(l=>l.id===V.clin))V.clin='';
@@ -2655,15 +2685,18 @@ function mIco(m){const sub=(m.sub||{})[m.sec]||'',it=m.sel&&get(m.sel),x=m.x||{}
     if(sub==='galeria')return ICO('galeria');
     if(sub==='planos'){const t=it&&it.tipo;return ICO(t==='interior'?'planos':t==='otros'?'laminas':'mapas')}
     if(sub==='genealogias')return ICO((it&&it.type==='ramas')||(!it&&x.gtab==='ramas')?'arboles':'genealogia');
-    const k={lengua:'lengua',cronologia:'tiempo',fuentes:'fuentes',otros:'otros'}[sub];if(k)return ICO(k);
+    const k={lengua:'lengua',cronologia:x.ctab==='cal'?'calendario':x.ctab==='tiempo'?'reloj':'tiempo',fuentes:'fuentes',otros:'otros'}[sub];if(k)return ICO(k);
     if(CLS[sub]&&it){const t=tipoDe(sub,it);if(t)return `<span class="csym" style="--c:${t[3]}">${tGlifo(t)}</span>`}}
   return BMK}
-const mCorto=m=>{if(m.sec==='clima'&&!m.doc&&{flora:1,fauna:1,botica:1}[m.etab])return {flora:'Flora',fauna:'Fauna',botica:'Botica'}[m.etab];const p=String(m.lbl||'Marcapáginas').split(' · ');return m.doc&&p.length>2?p.slice(-2).join(' · '):p[p.length-1]};
+const mCorto=m=>{const cx=m.x||{};if(m.sec==='mundo'&&!m.doc&&!m.sel&&(m.sub||{}).mundo==='cronologia'&&cx.ctab){const w={cal:'Calendarios',tiempo:'Sistemas de tiempo',cmp:'Comparar cronologías'}[cx.ctab];if(w)return w}if(m.sec==='clima'&&!m.doc&&{flora:1,fauna:1,botica:1}[m.etab])return {flora:'Flora',fauna:'Fauna',botica:'Botica'}[m.etab];const p=String(m.lbl||'Marcapáginas').split(' · ');return m.doc&&p.length>2?p.slice(-2).join(' · '):p[p.length-1]};
+const mOrd=ms=>ms.slice().sort((a,b)=>(a.orden==null?-1e15:+a.orden)-(b.orden==null?-1e15:+b.orden));
 function mpNav(){const nav=document.getElementById('nav');if(!nav)return;const old=nav.querySelector('.mpnav');const sp=nav.querySelector(':scope > .sp');
-  const ms=S.loaded?marcas():[];if(!ms.length||!sp){if(old)old.remove();return}const cur=marcaKey();
-  const h=`<div class="mpnav" role="group" aria-label="Marcapáginas"><div class="mph">Marcapáginas</div>${ms.map(m=>`<button class="nv mpn" data-act="irMarca" data-id="${esc(m.id)}" aria-current="${m.key===cur}" title="${esc(m.lbl||'Marcapáginas')}"><span class="mpi" aria-hidden="true">${mIco(m)}</span><span class="mpt">${esc(mCorto(m))}</span></button>`).join('')}</div>`;
+  const ms=S.loaded?mOrd(marcas()):[];if(!ms.length||!sp){if(old)old.remove();return}const cur=marcaKey();
+  const h=`<div class="mpnav" role="group" aria-label="Marcapáginas"><div class="mph">Marcapáginas</div>${ms.map(m=>`<button class="nv mpn" data-act="irMarca" data-id="${esc(m.id)}" aria-current="${m.key===cur}" title="${esc(m.lbl||'Marcapáginas')} · Arrastra para cambiar el orden"><span class="mpi" aria-hidden="true">${mIco(m)}</span><span class="mpt">${esc(mCorto(m))}</span></button>`).join('')}</div>`;
   if(old){if(old.dataset.h===h)return;old.remove()}sp.insertAdjacentHTML('beforebegin',h);nav.querySelector('.mpnav').dataset.h=h}
-{const _r=render;render=function(){const o=_r.apply(this,arguments);mpNav();return o}}
+const tnAj=t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
+{const _r=render;render=function(){const o=_r.apply(this,arguments);mpNav();document.querySelectorAll('textarea.tnota').forEach(tnAj);return o}}
+document.addEventListener('input',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('tnota'))tnAj(e.target)});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mpag'))setTimeout(mpNav,30)});
 
 /* ---------- 15 Otros: imágenes y archivos ---------- */
@@ -2701,11 +2734,12 @@ Object.assign(A,{archX:el=>{const a=get(el.dataset.id);if(!a)return;confirmDel(`
 
 /* ---------- 14.2 sistemas de tiempo ---------- */
 const tSis=M=>all('tiempo').filter(x=>x.mundoId===M.id).sort(byO);
-const tU=t=>(t.unidades||[]).map(u=>({n:String(u.n||''),p:String(u.p||''),c:Math.max(1,Math.round(+u.c||1))}));
+const tU=t=>(t.unidades||[]).map(u=>({n:String(u.n||''),p:String(u.p||''),c:Math.max(0.001,+u.c||1),nota:String(u.nota||'')}));
+const cfmt=c=>String(Math.round(c*10000)/10000).replace('.',',');
 const tPl=(u,v)=>Math.abs(v)===1?(u.n||'unidad'):(u.p||u.n||'unidades');
 const tF=us=>{const f=[];for(let i=us.length-1;i>=0;i--)f[i]=i===us.length-1?1:f[i+1]*us[i].c;return f};
 const nfmt=v=>(Math.round(v*1000)/1000).toLocaleString('es-ES');
-function tDial(t,us){if(us.length<2)return '';const c0=us[0].c,R=92,C=110,ps=(t.partes||[]).filter(p=>p&&String(p.n||'').trim()).map(p=>({n:p.n,d:clamp(+p.d||0,0,c0)})).sort((a,b)=>a.d-b.d);
+function tDial(t,us){if(us.length<2)return '';const c0=Math.max(1,Math.round(us[0].c)),R=92,C=110,ps=(t.partes||[]).filter(p=>p&&String(p.n||'').trim()).map(p=>({n:p.n,d:clamp(+p.d||0,0,c0)})).sort((a,b)=>a.d-b.d);
   const pt=(a,r)=>[C+r*Math.sin(a),C-r*Math.cos(a)].map(v=>v.toFixed(1)).join(' ');const ang=v=>v/c0*2*Math.PI;let s='';
   const cols=GCOL.filter(Boolean);ps.forEach((p,i)=>{const a0=ang(p.d),a1=ang(i<ps.length-1?ps[i+1].d:ps[0].d+c0);const big=a1-a0>Math.PI?1:0;
     s+=`<path class="tdarc" style="stroke:${cols[i%cols.length]}" d="M${pt(a0,R-8)}A${R-8} ${R-8} 0 ${big} 1 ${pt(a1-0.0001,R-8)}"><title>${esc(p.n)}</title></path>`;
@@ -2722,23 +2756,23 @@ function tVer(t){const us=tU(t);if(!us.length)return `<div class="card mut">Este
   const cv=V.tconv&&V.tconv.id===t.id?V.tconv:{id:t.id,v:1,u:0};const ui=clamp(+cv.u||0,0,L),val=+cv.v||0;let tot=val*f[ui];const neg=tot<0;tot=Math.abs(tot);
   const mix=[];us.forEach((u,i)=>{const q=i===L?Math.round(tot*1000)/1000:Math.floor(tot/f[i]+1e-9);tot-=q*f[i];if(q)mix.push(`${nfmt(q)} ${esc(tPl(u,q))}`)});
   const ps=(t.partes||[]).filter(p=>p&&String(p.n||'').trim()).sort((a,b)=>(+a.d||0)-(+b.d||0));
-  return `<div class="tgrid"><div class="card tcard"><h4 class="lab">Equivalencias</h4>${L?`<ul class="teq">${eq}</ul>`:`<p class="mut small">Solo hay una unidad: <b>${esc(us[0].n)}</b>. Añade otra más pequeña en «✎ Diseñar».</p>`}
+  return `<div class="tgrid"><div class="card tcard"><h4 class="lab">Equivalencias</h4>${L?`<ul class="teq">${eq}</ul>`:`<p class="mut small">Solo hay una unidad: <b>${esc(us[0].n)}</b>. Añade otra más pequeña en «✎ Diseñar».</p>`}${us.some(u=>u.nota.trim())?`<h4 class="lab">Notas</h4><dl class="tnotas">${us.filter(u=>u.nota.trim()).map(u=>`<dt>${esc(u.n||'Unidad')}</dt><dd>${rich(u.nota)}</dd>`).join('')}</dl>`:''}
       <h4 class="lab">Conversor</h4><div class="row tconv"><input type="text" inputmode="decimal" autocomplete="off" data-tcv="${esc(t.id)}" data-k="v" value="${String(val).replace('.',',')}" aria-label="Cantidad"><select data-tcv="${esc(t.id)}" data-k="u" aria-label="Unidad">${us.map((u,i)=>`<option value="${i}"${i===ui?' selected':''}>${esc(u.p||u.n)}</option>`).join('')}</select></div>
       <p class="tmix">${val?`${neg?'− ':''}${mix.join(', ')||'0'}`:'—'}</p>${L&&val?`<ul class="tall">${us.map((u,i)=>i===ui?'':`<li>${nfmt(Math.abs(val)*f[ui]/f[i])} ${esc(tPl(u,Math.abs(val)*f[ui]/f[i]))}</li>`).join('')}</ul>`:''}</div>
     ${L?`<div class="card tcard">${tDial(t,us)}${ps.length?`<h4 class="lab">Momentos con nombre</h4><ul class="teq">${ps.map(p=>`<li><b>${esc(p.n)}</b> · a partir de ${nfmt(+p.d||0)} ${esc((+p.d===1?us[1].n:us[1].p||us[1].n)||'')}</li>`).join('')}</ul>`:'<p class="mut small">En «✎ Diseñar» puedes poner nombre a momentos del ciclo (el alba, la vigilia…) y aparecerán en la esfera.</p>'}</div>`:''}</div>`}
 function tDis(t){const us=tU(t),id=esc(t.id),ps=t.partes||[];
-  const fila=(u,i)=>`<div class="calrow trow"><span class="caln0">${i+1}</span><input class="sp" data-tid="${id}" data-tu="${i}" data-k="n" value="${esc(u.n)}" placeholder="Nombre (hora)" aria-label="Nombre de la unidad ${i+1}" autocomplete="off"><input class="sp" data-tid="${id}" data-tu="${i}" data-k="p" value="${esc(u.p)}" placeholder="Plural (horas)" aria-label="Plural de la unidad ${i+1}" autocomplete="off">${i<us.length-1?`<label class="cald0">=<input type="number" min="1" max="100000" inputmode="numeric" data-tid="${id}" data-tu="${i}" data-k="c" value="${u.c}" aria-label="Cuántas unidades ${i+2} caben en una unidad ${i+1}"><span class="tnext">${esc(us[i+1].p||us[i+1].n||'…')}</span></label>`:'<span class="mut small tlast">la más pequeña</span>'}<button type="button" class="btn sm ghost" data-act="tMv" data-l="unidades" data-i="${i}" data-d="-1" aria-label="Subir" ${i?'':'disabled'}>↑</button><button type="button" class="btn sm ghost" data-act="tMv" data-l="unidades" data-i="${i}" data-d="1" aria-label="Bajar" ${i<us.length-1?'':'disabled'}>↓</button><button type="button" class="btn sm ghost danger" data-act="tX" data-l="unidades" data-i="${i}" aria-label="Quitar la unidad">✕</button></div>`;
+  const fila=(u,i)=>`<div class="calrow trow"><span class="caln0">${i+1}</span><input class="sp" data-tid="${id}" data-tu="${i}" data-k="n" value="${esc(u.n)}" placeholder="Nombre (hora)" aria-label="Nombre de la unidad ${i+1}" autocomplete="off"><input class="sp" data-tid="${id}" data-tu="${i}" data-k="p" value="${esc(u.p)}" placeholder="Plural (horas)" aria-label="Plural de la unidad ${i+1}" autocomplete="off">${i<us.length-1?`<label class="cald0">=<input type="text" inputmode="decimal" autocomplete="off" class="tcin" data-tid="${id}" data-tu="${i}" data-k="c" value="${cfmt(u.c)}" aria-label="Cuántas unidades ${i+2} caben en una unidad ${i+1}"><span class="tnext">${esc(us[i+1].p||us[i+1].n||'…')}</span></label>`:'<span class="mut small tlast">la más pequeña</span>'}<button type="button" class="btn sm ghost" data-act="tMv" data-l="unidades" data-i="${i}" data-d="-1" aria-label="Subir" ${i?'':'disabled'}>↑</button><button type="button" class="btn sm ghost" data-act="tMv" data-l="unidades" data-i="${i}" data-d="1" aria-label="Bajar" ${i<us.length-1?'':'disabled'}>↓</button><button type="button" class="btn sm ghost danger" data-act="tX" data-l="unidades" data-i="${i}" aria-label="Quitar la unidad">✕</button></div><textarea class="tnota" rows="1" data-tid="${id}" data-tu="${i}" data-k="nota" placeholder="Notas sobre ${esc(u.n||'esta unidad')}: aclaraciones, de dónde viene el nombre…" aria-label="Notas de la unidad ${i+1}">${esc(u.nota)}</textarea>`;
   return `<div class="card stack caled"><p class="mut small" style="margin:0">Las unidades van de la más grande a la más pequeña. En cada una dices cuántas de la siguiente caben. Los cambios se guardan solos.</p>
     <label>Nombre<input data-tid="${id}" data-tf="nombre" value="${esc(t.nombre)}"></label>
-    <fieldset class="cfs"><legend>Unidades</legend><div class="calrows">${us.map(fila).join('')}</div><div class="row"><button type="button" class="btn sm" data-act="tMas" data-l="unidades">＋ Unidad más pequeña</button></div></fieldset>
+    <fieldset class="cfs"><legend>Unidades</legend><div class="calrows">${us.map((u,i)=>`<div class="tunit">${fila(u,i)}</div>`).join('')}</div><div class="row"><button type="button" class="btn sm" data-act="tMas" data-l="unidades">＋ Unidad más pequeña</button></div></fieldset>
     ${us.length>1?`<fieldset class="cfs"><legend>Momentos con nombre de cada ${esc(us[0].n||'ciclo')}</legend><div class="calrows">${ps.map((p,i)=>`<div class="calrow"><input class="sp" data-tid="${id}" data-tp="${i}" data-k="n" value="${esc(p.n||'')}" placeholder="El alba, la vigilia…" aria-label="Nombre del momento ${i+1}" autocomplete="off"><label class="cald0">a partir de<input type="number" min="0" max="${us[0].c}" step="any" inputmode="decimal" data-tid="${id}" data-tp="${i}" data-k="d" value="${+p.d||0}" aria-label="Empieza en"> ${esc(us[1].p||us[1].n||'')}</label><button type="button" class="btn sm ghost danger" data-act="tX" data-l="partes" data-i="${i}" aria-label="Quitar">✕</button></div>`).join('')}</div><div class="row"><button type="button" class="btn sm" data-act="tMas" data-l="partes">＋ Momento con nombre</button></div></fieldset>`:''}
   </div>`}
 const tGet=()=>get(V.ctsel);
 const tPon=o=>{const t=tGet();if(t)patch(t.id,o,true)};
 document.addEventListener('input',e=>{const el=e.target;if(!el||!el.dataset||!el.dataset.tid)return;const t=get(el.dataset.tid);if(!t)return;
   if(el.dataset.tf)patch(t.id,{[el.dataset.tf]:el.value});
-  else if(el.dataset.tu!=null){const us=(t.unidades||[]).map(u=>({...u})),i=+el.dataset.tu;if(!us[i])return;const k=el.dataset.k;if(k==='c'){const n=parseInt(el.value,10);if(!(n>=1))return;us[i].c=Math.min(100000,n)}else us[i][k]=el.value;patch(t.id,{unidades:us});
-    if(k!=='c'){const nx=document.querySelector(`[data-tid="${t.id}"][data-tu="${i-1}"][data-k=c]`);const sp=nx&&nx.parentElement.querySelector('.tnext');if(sp)sp.textContent=us[i].p||us[i].n||'…'}}
+  else if(el.dataset.tu!=null){const us=(t.unidades||[]).map(u=>({...u})),i=+el.dataset.tu;if(!us[i])return;const k=el.dataset.k;if(k==='c'){const n=parseFloat(String(el.value).replace(',','.'));if(!(n>0))return;us[i].c=Math.min(100000,n)}else us[i][k]=el.value;patch(t.id,{unidades:us});
+    if(k==='n'||k==='p'){const nx=document.querySelector(`[data-tid="${t.id}"][data-tu="${i-1}"][data-k=c]`);const sp=nx&&nx.parentElement.querySelector('.tnext');if(sp)sp.textContent=us[i].p||us[i].n||'…'}}
   else if(el.dataset.tp!=null){const ps=(t.partes||[]).map(p=>({...p})),i=+el.dataset.tp;if(!ps[i])return;if(el.dataset.k==='d'){const n=parseFloat(el.value);if(!Number.isFinite(n))return;ps[i].d=n}else ps[i].n=el.value;patch(t.id,{partes:ps})}});
 let tcvBusy=0;
 document.addEventListener('input',e=>{const el=e.target;if(!el||!el.dataset||!el.dataset.tcv||el.dataset.k!=='v')return;const cv=V.tconv&&V.tconv.id===el.dataset.tcv?{...V.tconv}:{id:el.dataset.tcv,v:1,u:0};
@@ -2749,20 +2783,46 @@ Object.assign(A,{
   tSel:el=>{V.ctsel=el.dataset.id||null;V.ctedit=false;render()},
   tEd:()=>{V.ctedit=!V.ctedit;render()},
   tAdd:()=>{const M=mundo();dlg(`<h3>Nuevo sistema de tiempo</h3>${fIn('n','Nombre','','Las horas de Isca')}
-    <div class="semi">Cómo empezar<label class="cchk"><input type="radio" name="b" value="cero" checked> Desde cero: tú decides las unidades y cuántas caben en cada una</label><label class="cchk"><input type="radio" name="b" value="sexa"> Partir del de siempre (día, horas, minutos y segundos) para cambiarlo</label></div>
+    <div class="semi">Cómo empezar<label class="cchk"><input type="radio" name="b" value="cero" checked> Desde cero: tú decides las unidades y cuántas caben en cada una</label><label class="cchk"><input type="radio" name="b" value="sexa"> Partir del de siempre (año, mes, semana, día, hora, minuto y segundo) para cambiarlo</label></div>
     <div class="row"><label class="sp">Unidades<input name="u" type="number" min="1" max="12" value="3" inputmode="numeric"></label><label class="sp">Cuántas caben en cada una<input name="c" type="number" min="1" max="100000" value="10" inputmode="numeric"></label></div>
     <p class="mut small" style="margin:0">Desde cero, las unidades se llamarán «Unidad 1», «Unidad 2»… Luego les pones nombre y cambias lo que quieras.</p>${btns('Crear')}`,async o=>{const n=(o.n||'').trim()||'Sistema de tiempo';let us;
-    if(o.b==='sexa')us=[{n:'Día',p:'Días',c:24},{n:'Hora',p:'Horas',c:60},{n:'Minuto',p:'Minutos',c:60},{n:'Segundo',p:'Segundos',c:1}];
+    if(o.b==='sexa')us=[{n:'Año',p:'Años',c:12,nota:'365 días (366 en los bisiestos).'},{n:'Mes',p:'Meses',c:365/84,nota:'Un mes tiene entre 28 y 31 días. Aquí se cuenta el mes medio, de unas 4,35 semanas, para que el año salga de 365 días.'},{n:'Semana',p:'Semanas',c:7,nota:''},{n:'Día',p:'Días',c:24,nota:''},{n:'Hora',p:'Horas',c:60,nota:''},{n:'Minuto',p:'Minutos',c:60,nota:''},{n:'Segundo',p:'Segundos',c:1,nota:''}];
     else{const k=clamp(parseInt(o.u,10)||3,1,12),c=clamp(parseInt(o.c,10)||10,1,100000);us=Array.from({length:k},(_,i)=>({n:'Unidad '+(i+1),p:'Unidades '+(i+1),c}))}
     const id=await create({type:'tiempo',mundoId:M.id,nombre:n,unidades:us,partes:[],orden:nextO(tSis(M))});V.ctsel=id;V.ctedit=o.b!=='sexa';render()})},
   tMenu:()=>{const t=tGet();if(!t)return;dlg(`<h3>${esc(t.nombre)}</h3>${fIn('n','Nombre',t.nombre)}<button type="button" class="btn sm" data-act="tDup">Duplicar este sistema</button><button type="button" class="btn sm ghost danger" data-act="tDel">Borrar sistema de tiempo</button>${btns('Guardar')}`,o=>{const n=(o.n||'').trim();if(n){tPon({nombre:n});render()}})},
   tDup:async()=>{$('#modal').innerHTML='';const t=tGet(),M=mundo();if(!t)return;const {id,creado,...r}=t;V.ctsel=await create({...JSON.parse(JSON.stringify(r)),nombre:t.nombre+' (copia)',orden:nextO(tSis(M))});render();toast('Sistema duplicado.')},
   tDel:()=>{$('#modal').innerHTML='';const t=tGet();if(!t)return;confirmDel(`¿Borrar el sistema de tiempo «${nm(t)}»?`,()=>{V.ctsel=null;remove(t.id)})},
-  tMas:el=>{const t=tGet();if(!t)return;const l=el.dataset.l;if(l==='unidades'){const us=(t.unidades||[]).map(u=>({...u}));us.push({n:'Unidad '+(us.length+1),p:'Unidades '+(us.length+1),c:10});tPon({unidades:us})}else tPon({partes:[...(t.partes||[]),{n:'',d:0}]});render();
+  tMas:el=>{const t=tGet();if(!t)return;const l=el.dataset.l;if(l==='unidades'){const us=(t.unidades||[]).map(u=>({...u}));us.push({n:'Unidad '+(us.length+1),p:'Unidades '+(us.length+1),c:10,nota:''});tPon({unidades:us})}else tPon({partes:[...(t.partes||[]),{n:'',d:0}]});render();
     requestAnimationFrame(()=>{const ins=document.querySelectorAll(l==='unidades'?'[data-tu][data-k=n]':'[data-tp][data-k=n]');const u=ins[ins.length-1];if(u){u.focus();u.select()}})},
   tX:el=>{const t=tGet();if(!t)return;const l=el.dataset.l,a=(t[l]||[]).slice();a.splice(+el.dataset.i,1);tPon({[l]:a});render()},
   tMv:el=>{const t=tGet();if(!t)return;const l=el.dataset.l,i=+el.dataset.i,j=i+ +el.dataset.d,a=(t[l]||[]).slice();if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];tPon({[l]:a});render()}
 });
+
+/* ===== Parche 1.11 ===== */
+/* 1.5 · los marcapáginas de la barra lateral se reordenan arrastrando
+   (ratón: arrastrar; táctil: mantener pulsado y arrastrar; teclado: Alt+↑/↓). El orden va en `orden` de cada marca. */
+let mpD=null,mpNoClick=0;
+function mpIni(){if(!mpD)return;mpD.on=true;mpD.b.classList.add('mpdrag');document.body.classList.add('mparr');try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}}
+function mpGuarda(ids){ids.forEach((id,i)=>{const m=get(id);if(m&&m.orden!==i)patch(id,{orden:i})})}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#nav .mpn');if(!b||e.button>0||mpD)return;
+  mpD={b,id:e.pointerId,x0:e.clientX,y0:e.clientY,on:false,touch:e.pointerType!=='mouse'};
+  if(mpD.touch)mpD.t=setTimeout(mpIni,380)});
+document.addEventListener('pointermove',e=>{if(!mpD||e.pointerId!==mpD.id)return;const dx=e.clientX-mpD.x0,dy=e.clientY-mpD.y0;
+  if(!mpD.on){if(mpD.touch){if(Math.hypot(dx,dy)>8){clearTimeout(mpD.t);mpD=null}return}if(Math.abs(dy)<6)return;mpIni()}
+  e.preventDefault();const b=mpD.b,box=b.parentElement;if(!box)return;
+  let ref=null;for(const h of box.querySelectorAll('.mpn')){if(h===b)continue;const r=h.getBoundingClientRect();if(e.clientY<r.top+r.height/2){ref=h;break}}
+  if(ref){if(b.nextElementSibling!==ref)box.insertBefore(b,ref)}else if(box.lastElementChild!==b)box.appendChild(b);
+  const nr=box.getBoundingClientRect();if(e.clientY<nr.top+24)box.scrollTop-=10;else if(e.clientY>nr.bottom-24)box.scrollTop+=10},{passive:false});
+function mpFin(){if(!mpD)return;clearTimeout(mpD.t);const d=mpD;mpD=null;if(!d.on)return;
+  d.b.classList.remove('mpdrag');document.body.classList.remove('mparr');mpNoClick=Date.now();
+  const box=d.b.parentElement;if(box)mpGuarda([...box.querySelectorAll('.mpn')].map(x=>x.dataset.id));render()}
+document.addEventListener('pointerup',mpFin);document.addEventListener('pointercancel',mpFin);
+document.addEventListener('touchmove',e=>{if(mpD&&mpD.on)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(mpD&&e.target.closest&&e.target.closest('#nav .mpn'))e.preventDefault()});
+document.addEventListener('click',e=>{if(Date.now()-mpNoClick<450&&e.target.closest&&e.target.closest('#nav .mpn')){e.preventDefault();e.stopImmediatePropagation()}},true);
+document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('#nav .mpn');if(!b||!e.altKey||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;e.preventDefault();
+  const ids=[...b.parentElement.querySelectorAll('.mpn')].map(x=>x.dataset.id),i=ids.indexOf(b.dataset.id),j=i+(e.key==='ArrowUp'?-1:1);if(j<0||j>=ids.length)return;
+  [ids[i],ids[j]]=[ids[j],ids[i]];mpGuarda(ids);render();const nb=document.querySelector(`#nav .mpn[data-id="${b.dataset.id}"]`);nb&&nb.focus()});
 
 window.OTTO_X={CLS,fmtIn,marcar};
 })();
