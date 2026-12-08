@@ -871,6 +871,7 @@ label.dropok{outline:2px dashed var(--gold);outline-offset:3px;background:color-
 body.mparr,body.mparr *{cursor:grabbing!important}
 .trow .tcin{width:76px;text-align:right}
 .tnota{overflow:hidden}
+.cfs legend .tci{width:auto;display:inline-block;margin-left:4px;padding:2px 26px 2px 8px;font-size:inherit}
 </style>
 </head>
 <body>
@@ -1937,7 +1938,7 @@ const ICO=k=>{const d=ICOD[k];if(!d)return '';const [vb,b]=Array.isArray(d)?d:['
 
 try{const x=JSON.parse(localStorage.getItem('otto-x')||'{}');if(x.gz)V.gz=x.gz;if(x.cls)V.cls=x.cls}catch(e){}
 const saveX=()=>{saveV();try{localStorage.setItem('otto-x',JSON.stringify({gz:V.gz||{},cls:V.cls||{}}))}catch(e){}};
-const OTTO_VER='1.12 · 8 de diciembre de 2026';
+const OTTO_VER='1.12.1 · 8 de diciembre de 2026';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- nombres de secciones ---------- */
@@ -2736,17 +2737,19 @@ Object.assign(A,{archX:el=>{const a=get(el.dataset.id);if(!a)return;confirmDel(`
 const tSis=M=>all('tiempo').filter(x=>x.mundoId===M.id).sort(byO);
 const tU=t=>(t.unidades||[]).map(u=>({n:String(u.n||''),p:String(u.p||''),c:Math.max(0.001,+u.c||1),nota:String(u.nota||'')}));
 const cfmt=c=>String(Math.round(c*10000)/10000).replace('.',',');
+/* unidad cuyos «momentos con nombre» y esfera se muestran: la elegida, o la que se llame Día, o la primera */
+const tCi=(t,us)=>{const L=us.length-1;if(L<1)return 0;let i=Number.isInteger(t.ciclo)?t.ciclo:us.findIndex(u=>/^d[ií]as?$/i.test(String(u.n).trim()));if(i<0)i=0;return Math.min(i,L-1)};
 const tPl=(u,v)=>Math.abs(v)===1?(u.n||'unidad'):(u.p||u.n||'unidades');
 const tF=us=>{const f=[];for(let i=us.length-1;i>=0;i--)f[i]=i===us.length-1?1:f[i+1]*us[i].c;return f};
 const nfmt=v=>(Math.round(v*1000)/1000).toLocaleString('es-ES');
-function tDial(t,us){if(us.length<2)return '';const c0=Math.max(1,Math.round(us[0].c)),R=92,C=110,ps=(t.partes||[]).filter(p=>p&&String(p.n||'').trim()).map(p=>({n:p.n,d:clamp(+p.d||0,0,c0)})).sort((a,b)=>a.d-b.d);
+function tDial(t,us){if(us.length<2)return '';const k=tCi(t,us),c0=Math.max(1,Math.round(us[k].c)),R=92,C=110,ps=(t.partes||[]).filter(p=>p&&String(p.n||'').trim()).map(p=>({n:p.n,d:clamp(+p.d||0,0,c0)})).sort((a,b)=>a.d-b.d);
   const pt=(a,r)=>[C+r*Math.sin(a),C-r*Math.cos(a)].map(v=>v.toFixed(1)).join(' ');const ang=v=>v/c0*2*Math.PI;let s='';
   const cols=GCOL.filter(Boolean);ps.forEach((p,i)=>{const a0=ang(p.d),a1=ang(i<ps.length-1?ps[i+1].d:ps[0].d+c0);const big=a1-a0>Math.PI?1:0;
     s+=`<path class="tdarc" style="stroke:${cols[i%cols.length]}" d="M${pt(a0,R-8)}A${R-8} ${R-8} 0 ${big} 1 ${pt(a1-0.0001,R-8)}"><title>${esc(p.n)}</title></path>`;
     const am=(a0+a1)/2;s+=`<text class="tdpn" x="${pt(am,R-30).split(' ')[0]}" y="${pt(am,R-30).split(' ')[1]}">${esc(p.n.length>10?p.n.slice(0,9)+'…':p.n)}</text>`});
   const paso=c0<=24?1:c0<=48?2:c0<=120?Math.ceil(c0/24):Math.ceil(c0/12);
   for(let i=0;i<c0;i++){const a=ang(i),lg=i%paso===0;s+=`<path class="tdtk" d="M${pt(a,R)}L${pt(a,lg?R-6:R-3)}"/>`;if(lg)s+=`<text class="tdn" x="${pt(a,R+11).split(' ')[0]}" y="${pt(a,R+11).split(' ')[1]}">${i}</text>`}
-  return `<figure class="tdial"><svg viewBox="0 0 220 220" role="img" aria-label="Esfera: ${esc(tPl(us[0],2))} divididos en ${c0} ${esc(tPl(us[1],c0))}"><circle class="tdc" cx="${C}" cy="${C}" r="${R}"/>${s}<circle class="tdo" cx="${C}" cy="${C}" r="3"/></svg><figcaption>Un ${esc(us[0].n||'ciclo')} de ${c0} ${esc(tPl(us[1],c0))}</figcaption></figure>`}
+  return `<figure class="tdial"><svg viewBox="0 0 220 220" role="img" aria-label="Esfera: ${esc(tPl(us[k],2))} divididos en ${c0} ${esc(tPl(us[k+1],c0))}"><circle class="tdc" cx="${C}" cy="${C}" r="${R}"/>${s}<circle class="tdo" cx="${C}" cy="${C}" r="3"/></svg><figcaption>Un ${esc(us[k].n||'ciclo')} de ${c0} ${esc(tPl(us[k+1],c0))}</figcaption></figure>`}
 function rTiempo(M){const ts=tSis(M),t=V.ctsel&&ts.find(x=>x.id===V.ctsel);
   if(!t)return tbar(`<span class="sp"></span><button class="btn sm pri" data-act="tAdd">＋ Sistema de tiempo</button>`)+`<div class="tiles">${ts.map(x=>{const us=tU(x);return `<button class="tile" data-act="tSel" data-id="${esc(x.id)}"><b>${esc(x.nombre)}</b><span class="cnt">${us.length}</span><small>${esc(us.map(u=>u.n).filter(Boolean).slice(0,4).join(' · ')||'unidades')}</small></button>`}).join('')||'<p class="empty">Inventa cómo se mide el tiempo en tu mundo: cómo se llaman las unidades y cuántas caben en cada una. Puede ser el de siempre con otros nombres o uno totalmente distinto.</p>'}</div>`;
   const head=tbar(`<button class="btn sm" data-act="tSel" data-id="">‹ Sistemas de tiempo</button><b class="sp ptit">${esc(t.nombre)}</b><button class="btn sm${V.ctedit?' pri':''}" data-act="tEd">${V.ctedit?'Listo':'✎ Diseñar'}</button><button class="btn sm" data-act="tMenu" aria-label="Opciones">⋯</button>`);
@@ -2759,13 +2762,13 @@ function tVer(t){const us=tU(t);if(!us.length)return `<div class="card mut">Este
   return `<div class="tgrid"><div class="card tcard"><h4 class="lab">Equivalencias</h4>${L?`<ul class="teq">${eq}</ul>`:`<p class="mut small">Solo hay una unidad: <b>${esc(us[0].n)}</b>. Añade otra más pequeña en «✎ Diseñar».</p>`}${us.some(u=>u.nota.trim())?`<h4 class="lab">Notas</h4><dl class="tnotas">${us.filter(u=>u.nota.trim()).map(u=>`<dt>${esc(u.n||'Unidad')}</dt><dd>${rich(u.nota)}</dd>`).join('')}</dl>`:''}
       <h4 class="lab">Conversor</h4><div class="row tconv"><input type="text" inputmode="decimal" autocomplete="off" data-tcv="${esc(t.id)}" data-k="v" value="${String(val).replace('.',',')}" aria-label="Cantidad"><select data-tcv="${esc(t.id)}" data-k="u" aria-label="Unidad">${us.map((u,i)=>`<option value="${i}"${i===ui?' selected':''}>${esc(u.p||u.n)}</option>`).join('')}</select></div>
       <p class="tmix">${val?`${neg?'− ':''}${mix.join(', ')||'0'}`:'—'}</p>${L&&val?`<ul class="tall">${us.map((u,i)=>i===ui?'':`<li>${nfmt(Math.abs(val)*f[ui]/f[i])} ${esc(tPl(u,Math.abs(val)*f[ui]/f[i]))}</li>`).join('')}</ul>`:''}</div>
-    ${L?`<div class="card tcard">${tDial(t,us)}${ps.length?`<h4 class="lab">Momentos con nombre</h4><ul class="teq">${ps.map(p=>`<li><b>${esc(p.n)}</b> · a partir de ${nfmt(+p.d||0)} ${esc((+p.d===1?us[1].n:us[1].p||us[1].n)||'')}</li>`).join('')}</ul>`:'<p class="mut small">En «✎ Diseñar» puedes poner nombre a momentos del ciclo (el alba, la vigilia…) y aparecerán en la esfera.</p>'}</div>`:''}</div>`}
+    ${L?`<div class="card tcard">${tDial(t,us)}${ps.length?`<h4 class="lab">Momentos con nombre</h4><ul class="teq">${ps.map(p=>`<li><b>${esc(p.n)}</b> · a partir de ${nfmt(+p.d||0)} ${esc((+p.d===1?us[tCi(t,us)+1].n:us[tCi(t,us)+1].p||us[tCi(t,us)+1].n)||'')}</li>`).join('')}</ul>`:'<p class="mut small">En «✎ Diseñar» puedes poner nombre a momentos del ciclo (el alba, la vigilia…) y aparecerán en la esfera.</p>'}</div>`:''}</div>`}
 function tDis(t){const us=tU(t),id=esc(t.id),ps=t.partes||[];
   const fila=(u,i)=>`<div class="calrow trow"><span class="caln0">${i+1}</span><input class="sp" data-tid="${id}" data-tu="${i}" data-k="n" value="${esc(u.n)}" placeholder="Nombre (hora)" aria-label="Nombre de la unidad ${i+1}" autocomplete="off"><input class="sp" data-tid="${id}" data-tu="${i}" data-k="p" value="${esc(u.p)}" placeholder="Plural (horas)" aria-label="Plural de la unidad ${i+1}" autocomplete="off">${i<us.length-1?`<label class="cald0">=<input type="text" inputmode="decimal" autocomplete="off" class="tcin" data-tid="${id}" data-tu="${i}" data-k="c" value="${cfmt(u.c)}" aria-label="Cuántas unidades ${i+2} caben en una unidad ${i+1}"><span class="tnext">${esc(us[i+1].p||us[i+1].n||'…')}</span></label>`:'<span class="mut small tlast">la más pequeña</span>'}<button type="button" class="btn sm ghost" data-act="tMv" data-l="unidades" data-i="${i}" data-d="-1" aria-label="Subir" ${i?'':'disabled'}>↑</button><button type="button" class="btn sm ghost" data-act="tMv" data-l="unidades" data-i="${i}" data-d="1" aria-label="Bajar" ${i<us.length-1?'':'disabled'}>↓</button><button type="button" class="btn sm ghost danger" data-act="tX" data-l="unidades" data-i="${i}" aria-label="Quitar la unidad">✕</button></div><textarea class="tnota" rows="1" data-tid="${id}" data-tu="${i}" data-k="nota" placeholder="Notas sobre ${esc(u.n||'esta unidad')}: aclaraciones, de dónde viene el nombre…" aria-label="Notas de la unidad ${i+1}">${esc(u.nota)}</textarea>`;
   return `<div class="card stack caled"><p class="mut small" style="margin:0">Las unidades van de la más grande a la más pequeña. En cada una dices cuántas de la siguiente caben. Los cambios se guardan solos.</p>
     <label>Nombre<input data-tid="${id}" data-tf="nombre" value="${esc(t.nombre)}"></label>
     <fieldset class="cfs"><legend>Unidades</legend><div class="calrows">${us.map((u,i)=>`<div class="tunit">${fila(u,i)}</div>`).join('')}</div><div class="row"><button type="button" class="btn sm" data-act="tMas" data-l="unidades">＋ Unidad más pequeña</button></div></fieldset>
-    ${us.length>1?`<fieldset class="cfs"><legend>Momentos con nombre de cada ${esc(us[0].n||'ciclo')}</legend><div class="calrows">${ps.map((p,i)=>`<div class="calrow"><input class="sp" data-tid="${id}" data-tp="${i}" data-k="n" value="${esc(p.n||'')}" placeholder="El alba, la vigilia…" aria-label="Nombre del momento ${i+1}" autocomplete="off"><label class="cald0">a partir de<input type="number" min="0" max="${us[0].c}" step="any" inputmode="decimal" data-tid="${id}" data-tp="${i}" data-k="d" value="${+p.d||0}" aria-label="Empieza en"> ${esc(us[1].p||us[1].n||'')}</label><button type="button" class="btn sm ghost danger" data-act="tX" data-l="partes" data-i="${i}" aria-label="Quitar">✕</button></div>`).join('')}</div><div class="row"><button type="button" class="btn sm" data-act="tMas" data-l="partes">＋ Momento con nombre</button></div></fieldset>`:''}
+    ${us.length>1?`<fieldset class="cfs"><legend>Momentos con nombre de cada <select class="tci" data-tci="${id}" aria-label="Unidad de los momentos con nombre">${us.slice(0,-1).map((u,i)=>`<option value="${i}"${i===tCi(t,us)?' selected':''}>${esc(u.n||'Unidad '+(i+1))}</option>`).join('')}</select></legend><div class="calrows">${ps.map((p,i)=>`<div class="calrow"><input class="sp" data-tid="${id}" data-tp="${i}" data-k="n" value="${esc(p.n||'')}" placeholder="El alba, la vigilia…" aria-label="Nombre del momento ${i+1}" autocomplete="off"><label class="cald0">a partir de<input type="number" min="0" max="${us[tCi(t,us)].c}" step="any" inputmode="decimal" data-tid="${id}" data-tp="${i}" data-k="d" value="${+p.d||0}" aria-label="Empieza en"> ${esc(us[tCi(t,us)+1].p||us[tCi(t,us)+1].n||'')}</label><button type="button" class="btn sm ghost danger" data-act="tX" data-l="partes" data-i="${i}" aria-label="Quitar">✕</button></div>`).join('')}</div><div class="row"><button type="button" class="btn sm" data-act="tMas" data-l="partes">＋ Momento con nombre</button></div></fieldset>`:''}
   </div>`}
 const tGet=()=>get(V.ctsel);
 const tPon=o=>{const t=tGet();if(t)patch(t.id,o,true)};
@@ -2774,6 +2777,7 @@ document.addEventListener('input',e=>{const el=e.target;if(!el||!el.dataset||!el
   else if(el.dataset.tu!=null){const us=(t.unidades||[]).map(u=>({...u})),i=+el.dataset.tu;if(!us[i])return;const k=el.dataset.k;if(k==='c'){const n=parseFloat(String(el.value).replace(',','.'));if(!(n>0))return;us[i].c=Math.min(100000,n)}else us[i][k]=el.value;patch(t.id,{unidades:us});
     if(k==='n'||k==='p'){const nx=document.querySelector(`[data-tid="${t.id}"][data-tu="${i-1}"][data-k=c]`);const sp=nx&&nx.parentElement.querySelector('.tnext');if(sp)sp.textContent=us[i].p||us[i].n||'…'}}
   else if(el.dataset.tp!=null){const ps=(t.partes||[]).map(p=>({...p})),i=+el.dataset.tp;if(!ps[i])return;if(el.dataset.k==='d'){const n=parseFloat(el.value);if(!Number.isFinite(n))return;ps[i].d=n}else ps[i].n=el.value;patch(t.id,{partes:ps})}});
+document.addEventListener('change',e=>{const el=e.target;if(!el||!el.dataset||!el.dataset.tci)return;const t=get(el.dataset.tci);if(!t)return;patch(t.id,{ciclo:+el.value||0},true);render()});
 let tcvBusy=0;
 document.addEventListener('input',e=>{const el=e.target;if(!el||!el.dataset||!el.dataset.tcv||el.dataset.k!=='v')return;const cv=V.tconv&&V.tconv.id===el.dataset.tcv?{...V.tconv}:{id:el.dataset.tcv,v:1,u:0};
   const n=parseFloat(String(el.value).replace(',','.'));if(!Number.isFinite(n))return;cv.v=n;V.tconv=cv;clearTimeout(el._tcv);el._tcv=setTimeout(()=>{if(document.activeElement!==el)return;tcvBusy=1;try{render()}finally{tcvBusy=0}const nu=document.querySelector(`[data-tcv="${cv.id}"][data-k=v]`);if(nu&&nu!==el){const a=el.selectionStart,b=el.selectionEnd;nu.replaceWith(el);el.focus();try{el.setSelectionRange(a,b)}catch(_){}}},250)});
@@ -2788,14 +2792,14 @@ Object.assign(A,{
     <p class="mut small" style="margin:0">Desde cero, las unidades se llamarán «Unidad 1», «Unidad 2»… Luego les pones nombre y cambias lo que quieras.</p>${btns('Crear')}`,async o=>{const n=(o.n||'').trim()||'Sistema de tiempo';let us;
     if(o.b==='sexa')us=[{n:'Año',p:'Años',c:12,nota:'365 días (366 en los bisiestos).'},{n:'Mes',p:'Meses',c:365/84,nota:'Un mes tiene entre 28 y 31 días. Aquí se cuenta el mes medio, de unas 4,35 semanas, para que el año salga de 365 días.'},{n:'Semana',p:'Semanas',c:7,nota:''},{n:'Día',p:'Días',c:24,nota:''},{n:'Hora',p:'Horas',c:60,nota:''},{n:'Minuto',p:'Minutos',c:60,nota:''},{n:'Segundo',p:'Segundos',c:1,nota:''}];
     else{const k=clamp(parseInt(o.u,10)||3,1,12),c=clamp(parseInt(o.c,10)||10,1,100000);us=Array.from({length:k},(_,i)=>({n:'Unidad '+(i+1),p:'Unidades '+(i+1),c}))}
-    const id=await create({type:'tiempo',mundoId:M.id,nombre:n,unidades:us,partes:[],orden:nextO(tSis(M))});V.ctsel=id;V.ctedit=o.b!=='sexa';render()})},
+    const id=await create({type:'tiempo',mundoId:M.id,nombre:n,unidades:us,partes:[],ciclo:o.b==='sexa'?3:0,orden:nextO(tSis(M))});V.ctsel=id;V.ctedit=o.b!=='sexa';render()})},
   tMenu:()=>{const t=tGet();if(!t)return;dlg(`<h3>${esc(t.nombre)}</h3>${fIn('n','Nombre',t.nombre)}<button type="button" class="btn sm" data-act="tDup">Duplicar este sistema</button><button type="button" class="btn sm ghost danger" data-act="tDel">Borrar sistema de tiempo</button>${btns('Guardar')}`,o=>{const n=(o.n||'').trim();if(n){tPon({nombre:n});render()}})},
   tDup:async()=>{$('#modal').innerHTML='';const t=tGet(),M=mundo();if(!t)return;const {id,creado,...r}=t;V.ctsel=await create({...JSON.parse(JSON.stringify(r)),nombre:t.nombre+' (copia)',orden:nextO(tSis(M))});render();toast('Sistema duplicado.')},
   tDel:()=>{$('#modal').innerHTML='';const t=tGet();if(!t)return;confirmDel(`¿Borrar el sistema de tiempo «${nm(t)}»?`,()=>{V.ctsel=null;remove(t.id)})},
   tMas:el=>{const t=tGet();if(!t)return;const l=el.dataset.l;if(l==='unidades'){const us=(t.unidades||[]).map(u=>({...u}));us.push({n:'Unidad '+(us.length+1),p:'Unidades '+(us.length+1),c:10,nota:''});tPon({unidades:us})}else tPon({partes:[...(t.partes||[]),{n:'',d:0}]});render();
     requestAnimationFrame(()=>{const ins=document.querySelectorAll(l==='unidades'?'[data-tu][data-k=n]':'[data-tp][data-k=n]');const u=ins[ins.length-1];if(u){u.focus();u.select()}})},
-  tX:el=>{const t=tGet();if(!t)return;const l=el.dataset.l,a=(t[l]||[]).slice();a.splice(+el.dataset.i,1);tPon({[l]:a});render()},
-  tMv:el=>{const t=tGet();if(!t)return;const l=el.dataset.l,i=+el.dataset.i,j=i+ +el.dataset.d,a=(t[l]||[]).slice();if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];tPon({[l]:a});render()}
+  tX:el=>{const t=tGet();if(!t)return;const l=el.dataset.l,i=+el.dataset.i,a=(t[l]||[]).slice();a.splice(i,1);const o={[l]:a};if(l==='unidades'&&Number.isInteger(t.ciclo)&&i<=t.ciclo)o.ciclo=i===t.ciclo?null:t.ciclo-1;tPon(o);render()},
+  tMv:el=>{const t=tGet();if(!t)return;const l=el.dataset.l,i=+el.dataset.i,j=i+ +el.dataset.d,a=(t[l]||[]).slice();if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];const o={[l]:a};if(l==='unidades'&&Number.isInteger(t.ciclo))o.ciclo=t.ciclo===i?j:t.ciclo===j?i:t.ciclo;tPon(o);render()}
 });
 
 /* ===== Parche 1.11 ===== */
