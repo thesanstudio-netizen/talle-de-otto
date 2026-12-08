@@ -822,7 +822,7 @@ label.dropok{outline:2px dashed var(--gold);outline-offset:3px;background:color-
 #nav .mph{font:400 10px Forum,serif;letter-spacing:.14em;text-transform:uppercase;color:#e9c58f;text-align:center;opacity:.85;margin:0 0 2px}
 #nav .nv.mpn{min-height:42px;padding:6px 6px;gap:3px;flex:none}
 #nav .mpn .mpi{display:flex;align-items:center;justify-content:center;height:24px;color:#e9c58f}
-#nav .mpn .mpi .ico{height:22px;stroke-width:1.5}
+#nav .mpn .mpi>.ico{height:24px;width:calc(var(--w,1)*24px)!important;stroke-width:1.5}
 #nav .mpn .mpi .bmk{width:18px;height:18px;fill:currentColor}
 #nav .mpn .mpi .csym{width:24px;height:24px;font-size:12px;letter-spacing:0;line-height:1;text-transform:none}
 #nav .mpn .mpi .csym .ico{height:16px;width:16px!important;stroke-width:1.6}
@@ -1888,7 +1888,7 @@ const ICOD={
   rito:'<path class="f" d="M12 2c1.3 1.4 1.4 2.8 0 3.9-1.4-1.1-1.3-2.5 0-3.9z"/><path d="M10.3 6.8h3.4v5.2h-3.4z"/><path d="M12 12.8v8.4"/><path d="M12 12.8c-1.3.9-3.4 3-4.3 4.6-.6 1.1-.8 2.4-.8 3.8H12"/><path d="M12 12.8c1.3.9 3.4 3 4.3 4.6.6 1.1.8 2.4.8 3.8H12"/><path d="M8.6 16.2l1.8 1.6M15.4 16.2l-1.8 1.6" stroke-width="1.1"/>',
   leyenda:'<path d="M3.2 21c.4-2.7 1.7-4.5 4.2-5.3 2.6-.9 6.6-.9 9.2 0 2.5.8 3.8 2.6 4.2 5.3z"/><path d="M11.2 16.2V7.6h1.6v8.6"/><path d="M8.6 7.4h6.8"/><path d="M12 7.4V4"/><circle cx="12" cy="3" r="1"/>',
   micro:'<path d="M8.5 5.5c2.3-1.8 5-.6 6 1.2 1 1.6 3.8 1 4.6 3.4.8 2.3-1.5 3.3-1.2 5.3.3 2.2-2 4-4.2 3.2-1.8-.7-2.7.9-4.8.3-2.3-.7-2.4-3-4.1-4.2-1.8-1.3-.9-4 .8-4.6 1.5-.6 1.4-3.3 2.9-4.6z"/><circle cx="12.4" cy="11.8" r="2"/><circle class="f" cx="8.6" cy="9.4" r=".8"/><circle class="f" cx="15.8" cy="15.4" r=".7"/>',
-  animal:'<path d="M4.2 19.8C3.4 16 3.6 12.4 5 9.6L6.2 3.8l3.2 3.6C13 8 16.4 9.6 19 12l2 .2v3.2l-2.4.4c-2 1.4-4.6 2-7.2 2l-3 2.4z"/><path d="M15.4 17.2c1-.4 1.8-1.6 1.8-3.2"/><circle class="f" cx="11.4" cy="10.8" r=".9"/><circle class="f" cx="20" cy="13.7" r=".55"/><path d="M4.4 9.8l-1.8-1M3.9 12.8l-1.9-.4M3.8 15.8l-1.9-.1"/>',
+  animal:'<ellipse class="f" cx="12" cy="4.6" rx="2.2" ry="2.8"/><path d="M12 7v7.6" stroke-width="3.6"/><path d="M12 14.4c0 2.4-.9 4-2.6 5" stroke-width="2.4"/><path d="M9.4 19.4c-1.4.9-3.2 1.2-4.6.5-.9-.5-1-1.5-.2-2" stroke-width="1.3"/><path d="M11 8.6L8 7.6 7 5.3M13 8.6l3 -1 1 -2.3M11 13.4l-3 1.6-.8 2.4M13 13.4l3 1.6.8 2.4" stroke-width="1.5"/>',
   mineral:'<path d="M6.5 4h11l4 5.2L12 21 2.5 9.2z"/><path d="M2.5 9.2h19"/><path d="M9.5 4L7.1 9.2 12 21l4.9-11.8L14.5 4"/>',
   condicion:'<path d="M2 12s3.6-6.2 10-6.2S22 12 22 12s-3.6 6.2-10 6.2S2 12 2 12z"/><circle cx="12" cy="12.6" r="3"/><circle class="f" cx="12" cy="12.6" r="1"/><path class="f" d="M2 12s3.6-6.2 10-6.2S22 12 22 12c-3.2-1.5-6.6-2-10-2S5.2 10.5 2 12z" opacity=".6"/><path d="M6 10.6v1.5M9 10.1v1.7M12 9.9v1.6M15 10.1v1.7M18 10.6v1.5" stroke-width="1"/>',
   dolencia:'<path d="M9.6 3.5h4.8v6.1h6.1v4.8h-6.1v6.1H9.6v-6.1H3.5V9.6h6.1z"/><path d="M3.2 20.8L20.8 3.2" stroke-width="2.6"/>',
@@ -1933,11 +1933,11 @@ const ICOD={
   reloj:'<circle cx="12" cy="12" r="5.8"/><path d="M8.5 7.4l.9-4.9h5.2l.9 4.9M8.5 16.6l.9 4.9h5.2l.9-4.9"/><path d="M12 9v3l2 1.4"/><path d="M17.8 11v2" stroke-width="2.2"/>'
 };
 const ICO=k=>{const d=ICOD[k];if(!d)return '';const [vb,b]=Array.isArray(d)?d:['0 0 24 24',d];const w=+vb.split(' ')[2]/24;
-  return `<svg class="ico" viewBox="${vb}" style="width:${(1.15*w).toFixed(2)}em" aria-hidden="true" focusable="false">${b}</svg>`};
+  return `<svg class="ico" viewBox="${vb}" style="--w:${w.toFixed(3)};width:${(1.15*w).toFixed(2)}em" aria-hidden="true" focusable="false">${b}</svg>`};
 
 try{const x=JSON.parse(localStorage.getItem('otto-x')||'{}');if(x.gz)V.gz=x.gz;if(x.cls)V.cls=x.cls}catch(e){}
 const saveX=()=>{saveV();try{localStorage.setItem('otto-x',JSON.stringify({gz:V.gz||{},cls:V.cls||{}}))}catch(e){}};
-const OTTO_VER='1.11 · 8 de diciembre de 2026';
+const OTTO_VER='1.12 · 8 de diciembre de 2026';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- nombres de secciones ---------- */
