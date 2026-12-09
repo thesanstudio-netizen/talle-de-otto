@@ -872,6 +872,26 @@ body.mparr,body.mparr *{cursor:grabbing!important}
 .trow .tcin{width:76px;text-align:right}
 .tnota{overflow:hidden}
 .cfs legend .tci{width:auto;display:inline-block;margin-left:4px;padding:2px 26px 2px 8px;font-size:inherit}
+/* ===== Parche 1.13 ===== */
+/* 17 · Clima: el fondo claro de las tarjetas cambia con la estación (--estc lo pone estPinta) */
+.estpage .esp,.estpage .estcard{background:var(--estc,#f6ead2)!important;transition:background-color .3s ease}
+.estpage .espph,.estpage .esp img{background:color-mix(in srgb,var(--estc,#f6ead2) 86%,#8a6a40)!important}
+.estpage .esttabs .tab[aria-pressed=true],.estpage .estz .ich[aria-pressed=true]{background:var(--estc,#f3e3c2)!important;border-color:var(--estc,#f3e3c2)!important}
+/* 18 · Show mode */
+#shwBtn{position:fixed;right:18px;bottom:118px;z-index:60;height:40px;padding:0 12px 0 10px;border-radius:999px;display:flex;align-items:center;gap:6px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--paper) 82%,transparent);color:var(--gold);font:600 12px Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 6px 18px -6px rgba(0,0,0,.45);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#shwBtn[hidden]{display:none}
+#shwBtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}
+#shwBtn[aria-pressed=true]{background:var(--gold);color:var(--paper);border-color:var(--gold)}
+#shwBtn[aria-pressed=true] svg circle{fill:currentColor}
+body.showm #shwBtn,body.showm #eclBtn,body.showm #eclBox{display:none!important}
+#nav .showpill{margin:8px auto 0;padding:5px 12px;border-radius:999px;border:1px solid #e9c58f;background:rgba(233,197,143,.16);color:#f3dcb4;font:600 11px Figtree,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;min-height:0}
+.showsec h3{margin-top:0}.showsec .row{flex-wrap:wrap;gap:8px}
+.showl{max-height:min(56vh,520px);overflow:auto;display:flex;flex-direction:column;gap:6px;padding-right:4px}
+.showg{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card)}
+.showg summary{cursor:pointer}
+.showall{margin:6px 0 4px;gap:6px}
+.showit{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px;margin:0!important;padding:4px 2px;font-size:15px;line-height:1.3;cursor:pointer}
+.showit input{margin-top:2px;width:18px;height:18px;flex:none;accent-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -905,8 +925,27 @@ try{Object.assign(V,JSON.parse(localStorage.getItem('otto-v')||'{}'))}catch(e){}
 V.panel=V.arbol=V.foco=V.edit=false;V.vers=null;
 const saveV=()=>{try{localStorage.setItem('otto-v',JSON.stringify({libro:V.libro,sec:V.sec,sub:V.sub,escena:V.escena,modo:V.modo,ptab:V.ptab,leerCap:V.leerCap,fs:V.fs,efs:V.efs,pg:V.pg,folio:V.folio,dhintOk:V.dhintOk,sinPanel:V.sinPanel,fpag:V.fpag,fzoom:V.fzoom}))}catch(e){}};
 
-const all=t=>[...S.items.values()].filter(x=>x.type===t);
-const get=id=>id?S.items.get(id):null;
+/* ===== Parche 1.13 · filtro del Show mode (va junto a all() y get()) ===== */
+var SHOWM=(()=>{try{return localStorage.getItem('otto-show')==='1'}catch(_){return false}})();
+var SHOW_SIEMPRE=new Set(['mundo','libro','stats','ajustes','fondo','importado','nota','marca']);
+var SHOW_META=new Set(['stats','ajustes','marca','fondo','importado']);
+var showCapT=0,showCaps=null;
+function showCapsConEsc(){const n=Date.now();if(showCaps&&n-showCapT<300)return showCaps;const c=new Set();
+  for(const x of S.items.values())if(x.type==='escena'&&x.show===true&&x.capituloId)c.add(x.capituloId);showCaps=c;showCapT=n;return c}
+function visRaw(id){return vis(id?S.items.get(id):null)}
+function vis(x){if(!SHOWM)return true;if(!x)return false;const t=x.type;
+  if(t==='marca'){if(x.sel&&!visRaw(x.sel))return false;if(x.doc&&x.doc.id&&!visRaw(x.doc.id))return false;
+    if(x.sec==='escribir'&&x.escena&&!visRaw(x.escena))return false;const e=x.x||{};
+    for(const k of ['ctsel','ccal','clin'])if(e[k]&&!visRaw(e[k]))return false;return true}
+  if(SHOW_SIEMPRE.has(t))return true;
+  if(t==='adjunto')return visRaw(x.fuenteId);
+  if(t==='archivo')return visRaw(x.entradaId);
+  if(x.show===true)return true;
+  if(t==='escena'){const c=x.capituloId&&S.items.get(x.capituloId);return !!(c&&c.show===true)}
+  if(t==='capitulo')return showCapsConEsc().has(x.id);
+  return false}
+const all=t=>[...S.items.values()].filter(x=>x.type===t&&vis(x));
+const get=id=>{const x=id?S.items.get(id):null;return x&&vis(x)?x:null};
 const byO=(a,b)=>(a.orden??0)-(b.orden??0)||(a.creado||0)-(b.creado||0);
 const byC=(a,b)=>(a.creado||0)-(b.creado||0);
 const nm=x=>x?(x.nombre||x.termino||x.titulo||'(sin nombre)'):'';
@@ -1288,7 +1327,7 @@ function rSide(e){
   return h;
 }
 function rRes(){const m=mundo();if(!m)return '';const q=V.q.trim().toLowerCase();if(!q)return '';
-  const pool=[...S.items.values()].filter(x=>x.mundoId===m.id&&['personaje','lexico','entrada','plano'].includes(x.type));
+  const pool=[...S.items.values()].filter(x=>vis(x)&&x.mundoId===m.id&&['personaje','lexico','entrada','plano'].includes(x.type));
   const r=(q?pool.filter(x=>[nm(x),x.significado,x.rol,x.texto].some(v=>String(v||'').toLowerCase().includes(q))):pool.filter(x=>x.type==='personaje')).slice(0,30);
   return `<div class="list" style="margin-top:6px">${r.map(x=>`<button class="item" data-act="ver" data-id="${esc(x.id)}"><b>${esc(nm(x))}</b> <span class="mut small">${esc(x.type==='lexico'?LEXN[x.subtipo]||'':x.type==='personaje'?(x.rol||'Personaje'):(CATS.find(c=>c[0]===x.cat)||['',''])[1])}</span>${x.significado?`<div class="small">${esc(x.significado)}</div>`:''}</button>`).join('')||`<p class="empty">${q?'Nada con ese nombre.':'Aquí aparecerán tus personajes.'}</p>`}</div>`}
 function rDet(it){if(it.type==='plano')return `<img src="${esc(planoSrc(it))}" alt="" style="width:100%;border-radius:10px;margin-top:8px"><p class="small mut">${esc((it.marcas||[]).map(m=>m.nombre).join(' · '))}</p><button class="btn sm" data-act="irPlano" data-id="${esc(it.id)}" data-i="-1">Abrir el plano</button>`;return `<dl class="det">${Object.keys(LBL).filter(k=>it[k]).map(k=>`<dt>${LBL[k]}</dt><dd>${esc(it[k])}</dd>`).join('')}</dl>`}
@@ -1564,7 +1603,7 @@ function rCitas(L,M,bare){const ps=persOf(M.id),tl=timeline(M.id),fp=V.sub.citas
   const inner=`${tbar(`<div class="row sp" style="gap:6px">${chip(null)}${quien.map(chip).join('')}</div><button class="btn sm pri" data-act="nuevaCita">＋ Cita</button>`)}${V.citaForm?`<div class="card stack" style="max-width:760px;margin-bottom:18px"><textarea id="cT" rows="3" placeholder="La cita…" aria-label="Cita" class="quote"></textarea><div class="row">${sel('cP',ps,'Personaje (opcional)')}${sel('cC',tl,'Capítulo (opcional)')}<input id="cE" placeholder="Etiqueta (opcional)"></div><div class="row end"><button class="btn ghost" data-act="nuevaCita">Cancelar</button><button class="btn pri" data-act="addCita">Guardar cita</button></div></div>`:''}<div class="citas">${xs.map(c=>{const p=get(c.personajeId),r=retSrc(p);return `<figure class="cita card"><blockquote class="quote">«${esc(c.texto)}»</blockquote><figcaption class="row">${r?`<span class="av" style="background-image:url('${esc(r)}')"></span>`:''}<span class="sp small"><b>${esc(nm(p)||'')}</b>${p?'<br>':''}<span class="mut">${esc([(tl.find(x=>x.id===c.capituloId)||{}).label,c.etiqueta].filter(Boolean).join(' · '))}</span></span>${prop(c)}<button class="btn sm ghost" data-act="citaEd" data-id="${esc(c.id)}" aria-label="Editar cita">✎</button><button class="btn sm ghost danger" data-act="del" data-id="${esc(c.id)}" aria-label="Borrar cita">✕</button></figcaption></figure>`}).join('')||'<p class="empty">Aún no hay citas.</p>'}</div>`;return bare?inner:head('Citas','Las frases que no quieres perder')+`<div class="body">${inner}</div>`}
 
 /* ---------- propuestas ---------- */
-function rProps(){const xs=[...S.items.values()].filter(x=>x.propuesta||x.type==='cambio').sort(byC);
+function rProps(){const xs=[...S.items.values()].filter(x=>vis(x)&&(x.propuesta||x.type==='cambio')).sort(byC);
   const T={personaje:'Ficha',lexico:'Léxico',entrada:'Mundo',escena:'Escena',capitulo:'Capítulo',cita:'Cita'};
   return head('Propuestas','')+`<div class="body"><div class="list" style="max-width:820px">${xs.map(x=>{const tg=x.type==='cambio'?get(x.target):null;
     const body=x.type==='cambio'?`<b>Cambio en ${esc(nm(tg)||'un elemento ya borrado')}</b>${x.nota?`<p>${esc(x.nota)}</p>`:''}<dl class="det">${Object.entries(x.cambios||{}).map(([k,v])=>`<dt>${esc(LBL[k]||k)}</dt><dd>${esc(typeof v==='string'?v:JSON.stringify(v))}</dd>`).join('')}</dl>`:`<b>Nuevo · ${esc(T[x.type]||x.type)}: ${esc(nm(x))}</b>${x.nota?`<p>${esc(x.nota)}</p>`:''}${rDet(x)}`;
@@ -1938,7 +1977,7 @@ const ICO=k=>{const d=ICOD[k];if(!d)return '';const [vb,b]=Array.isArray(d)?d:['
 
 try{const x=JSON.parse(localStorage.getItem('otto-x')||'{}');if(x.gz)V.gz=x.gz;if(x.cls)V.cls=x.cls}catch(e){}
 const saveX=()=>{saveV();try{localStorage.setItem('otto-x',JSON.stringify({gz:V.gz||{},cls:V.cls||{}}))}catch(e){}};
-const OTTO_VER='1.12.1 · 8 de diciembre de 2026';
+const OTTO_VER='1.13 · 9 de diciembre de 2026';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- nombres de secciones ---------- */
@@ -2385,7 +2424,7 @@ const KTY=new Set(['personaje','entrada','lexico','fuente','arbol','ramas','cita
 const kcKey=t=>String(t||'').replace(/\s+/g,' ').trim().toLocaleLowerCase('es');
 const rxEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const kcStrs=(v,fn,d=0)=>{if(d>6||v==null)return;if(typeof v==='string'){if(!v.startsWith('data:'))fn(v);return}if(Array.isArray(v)){v.forEach(x=>kcStrs(x,fn,d+1));return}if(typeof v==='object')for(const k in v){if(k!=='id'&&k!=='type')kcStrs(v[k],fn,d+1)}};
-const kcItems=()=>{const M=mundo();return M?[...S.items.values()].filter(x=>KTY.has(x.type)&&x.mundoId===M.id):[]};
+const kcItems=()=>{const M=mundo();return M?[...S.items.values()].filter(x=>vis(x)&&KTY.has(x.type)&&x.mundoId===M.id):[]};
 let KC={t:0,m:null,rx:null};
 function kcTerms(){if(KC.m&&Date.now()-KC.t<1500)return KC;const m=new Map();const add=t=>{const k=kcKey(t);if(k&&!m.has(k))m.set(k,t.trim())};
   kcItems().forEach(x=>kcStrs(x,v=>{if(v.includes('[[')){KCRX.lastIndex=0;let r;while(r=KCRX.exec(v))add(r[1])}if(x.type==='escena'&&v.includes('class="kc"')){KCH.lastIndex=0;let r;while(r=KCH.exec(v))add(r[1])}}));
@@ -2827,6 +2866,83 @@ document.addEventListener('click',e=>{if(Date.now()-mpNoClick<450&&e.target.clos
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('#nav .mpn');if(!b||!e.altKey||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;e.preventDefault();
   const ids=[...b.parentElement.querySelectorAll('.mpn')].map(x=>x.dataset.id),i=ids.indexOf(b.dataset.id),j=i+(e.key==='ArrowUp'?-1:1);if(j<0||j>=ids.length)return;
   [ids[i],ids[j]]=[ids[j],ids[i]];mpGuarda(ids);render();const nb=document.querySelector(`#nav .mpn[data-id="${b.dataset.id}"]`);nb&&nb.focus()});
+
+/* ===== Parche 1.13 ===== */
+
+/* ---------- 17 · Clima: el fondo claro de las tarjetas cambia con la estación ----------
+   Colores claros y neutros (como el crema de antes), uno por estación; entre dos estaciones se mezclan
+   mientras se arrastra el control. ESTA: ct primavera, cl verano, ft otoño, fl invierno. */
+const ESTCOL=[[230,239,212],[250,232,194],[245,221,201],[226,233,241]];
+function estColor(p){p=Math.max(0,Math.min(3,+p||0));const i=Math.min(2,Math.floor(p)),f=p-i,a=ESTCOL[i],b=ESTCOL[i+1];
+  return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(',')+')'}
+function estPinta(){const pg=document.querySelector('.estpage');if(!pg)return;pg.style.setProperty('--estc',estColor(V.estP));
+  pg.dataset.est=(ESTA[Math.round(Math.max(0,Math.min(3,+V.estP||0)))]||[''])[0]}
+['pointermove','pointerup','click','keyup'].forEach(t=>document.addEventListener(t,e=>{if(V.sec==='clima'&&e.target&&e.target.closest&&e.target.closest('.estpage'))requestAnimationFrame(estPinta)},true));
+
+/* ---------- 18 · Show mode ----------
+   Se activa en «Ajustes y copias» y vale solo para este dispositivo (localStorage). Mientras está activo:
+   - all() y get() solo devuelven lo marcado como «Show mode friendly» (campo `show:true`), más lo estructural
+     (mundos, libros, ajustes, fondos…). La copia de seguridad y la sincronización leen S.items entero, así que no se pierde nada.
+   - La app es de solo lectura: create, patch y remove de contenido no hacen nada (así nada se renumera ni se pisa por error). */
+/* SHOWM, vis() y compañía están en otto-113-vis.js, que patch_otto.py mete justo antes de all() */
+/* solo lectura */
+let showAvisoT=0;const showAviso=()=>{const n=Date.now();if(n-showAvisoT>4000){showAvisoT=n;toast('Show mode está activo: no se puede editar. Desactívalo en «Ajustes y copias».')}};
+const showDeja=(tipo)=>!SHOWM||SHOW_META.has(tipo);
+{const _c=create;create=async function(d){if(!showDeja(d&&d.type)){showAviso();return null}return _c.apply(this,arguments)}}
+{const _p=patch;patch=function(id,obj){const x=id&&S.items.get(id);if(!showDeja(x&&x.type)){showAviso();return}return _p.apply(this,arguments)}}
+{const _rm=remove;remove=function(id){const x=id&&S.items.get(id);if(!showDeja(x&&x.type)){showAviso();return}return _rm.apply(this,arguments)}}
+
+/* qué se puede marcar y cómo se llama cada tipo */
+const SHOW_T=[['capitulo','Cuaderno · capítulos'],['personaje','Personajes'],['entrada','Mundo'],['lexico','Palabras, expresiones y glosario'],['fuente','Fuentes'],
+  ['genealogia','Genealogías'],['arbol','Árboles'],['ramas','Árboles de contenido'],['plano','Mapas, planos y láminas'],['imagen','Galería de inspiración'],
+  ['cita','Citas'],['idea','Notas e ideas'],['especie','Clima · flora, fauna y botica'],['linea','Líneas de tiempo'],['calendario','Calendarios'],['tiempo','Sistemas de tiempo']];
+const showN=x=>{const n=strip(x.nombre||x.termino||x.titulo||x.texto||x.frase||x.desc||'').replace(/\s+/g,' ').trim();return n.length>70?n.slice(0,68)+'…':n||'(sin nombre)'};
+/* la entrada que se está viendo ahora (para el botón flotante) */
+function showActual(){if(SHOWM||!S.loaded)return null;const raw=id=>id?S.items.get(id):null;
+  if(V.sec==='escribir'){const e=raw(V.escena);return e&&raw(e.capituloId)||null}
+  if(V.sel){const x=raw(V.sel);if(x&&SHOW_T.some(t=>t[0]===x.type))return x}
+  if(V.sec==='mundo'&&(V.sub||{}).mundo==='cronologia'){const id=V.ctab==='tiempo'?V.ctsel:V.ctab==='cal'?V.ccal:!V.ctab?V.clin:null;const x=raw(id);if(x)return x}
+  return null}
+function showBtn(){let b=document.getElementById('shwBtn');const x=showActual();
+  if(!b){b=document.createElement('button');b.id='shwBtn';b.type='button';b.dataset.act='showTog';document.body.appendChild(b)}
+  b.hidden=!x;if(!x)return;const on=x.show===true;const que=x.type==='capitulo'?'Este capítulo':'Esta entrada';
+  b.setAttribute('aria-pressed',on);b.title=(on?que+' se verá en Show mode (pulsa para quitarlo)':'Marcar como «Show mode friendly»: '+que.toLowerCase()+' se verá en Show mode');
+  b.setAttribute('aria-label',b.title);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg><span>Show</span>'}
+{const _r=render;render=function(){const o=_r.apply(this,arguments);document.body.classList.toggle('showm',SHOWM);showBtn();showMarca();
+  if(SHOWM)document.querySelectorAll('#main [contenteditable="true"]').forEach(e=>e.setAttribute('contenteditable','false'));estPinta();return o}}
+function showMarca(){const nav=document.getElementById('nav');if(!nav)return;let m=nav.querySelector('.showpill');
+  if(!SHOWM){if(m)m.remove();return}if(!m){m=document.createElement('button');m.type='button';m.className='showpill';m.dataset.act='menu';m.textContent='Show mode';m.title='Show mode activo · se desactiva en «Ajustes y copias»';const sp=nav.querySelector(':scope > .sp');sp?sp.insertAdjacentElement('afterend',m):nav.appendChild(m)}}
+function showActiva(on){SHOWM=!!on;try{on?localStorage.setItem('otto-show','1'):localStorage.removeItem('otto-show')}catch(_){}
+  $('#modal').innerHTML='';Object.assign(V,{sec:'inicio',sel:null,escena:null,doc:null,ctsel:null,ccal:null,clin:'',ctab:'',edit:false,ctedit:false,caled:false});
+  window.scrollTo(0,0);render();toast(on?'Show mode activado: solo se ve lo marcado como «Show mode friendly».':'Show mode desactivado.')}
+/* sección en «Ajustes y copias» */
+function showMenuSec(){const f=document.getElementById('dlgf');if(!f||f.querySelector('.showsec'))return;
+  const n=[...S.items.values()].filter(x=>x.show===true).length;
+  const h=`<section class="showsec"><h3>Show mode</h3>${SHOWM?`<p class="mut small">Está activo en este dispositivo: solo se ve lo marcado como «Show mode friendly» y no se puede editar nada.</p><button type="button" class="btn pri" data-act="showOff">Desactivar Show mode</button>`
+    :`<p class="mut small">Para enseñar la app sin que se vea lo privado: se ocultan todas las entradas salvo las marcadas como «Show mode friendly». Solo afecta a este dispositivo.</p><div class="row"><button type="button" class="btn pri" data-act="showOn">Activar Show mode</button><button type="button" class="btn" data-act="showLista">Elegir qué se ve (${n})</button></div>`}</section><hr style="border:0;border-top:1px solid var(--line);width:100%">`;
+  const h3=f.querySelector('h3');h3?h3.insertAdjacentHTML('afterend',h):f.insertAdjacentHTML('afterbegin',h)}
+{const _am=A.menu;A.menu=function(){const o=_am.apply(this,arguments);showMenuSec();return o}}
+function showListaHtml(q){q=String(q||'').trim().toLowerCase();const xs=[...S.items.values()];const libs=new Map(xs.filter(x=>x.type==='libro').map(l=>[l.id,l]));
+  return SHOW_T.map(([t,n])=>{let ys=xs.filter(x=>x.type===t);if(t==='entrada')ys=ys.filter(x=>x.cat);
+    if(q)ys=ys.filter(x=>showN(x).toLowerCase().includes(q));if(!ys.length)return '';
+    const grp=x=>t==='entrada'?catN(x.cat):t==='capitulo'?(nm(libs.get(x.libroId))||''):'';
+    ys.sort((a,b)=>grp(a).localeCompare(grp(b),'es')||(a.orden??0)-(b.orden??0)||showN(a).localeCompare(showN(b),'es'));
+    const on=ys.filter(x=>x.show===true).length;
+    return `<details class="showg"${q||on?' open':''}><summary><b>${esc(n)}</b> <span class="mut small">${on} de ${ys.length}</span></summary>
+      <div class="row showall"><button type="button" class="btn sm ghost" data-act="showTodos" data-t="${t}" data-v="1">Marcar todas</button><button type="button" class="btn sm ghost" data-act="showTodos" data-t="${t}" data-v="0">Ninguna</button></div>
+      ${ys.map(x=>`<label class="showit"><input type="checkbox" data-shw="${esc(x.id)}"${x.show===true?' checked':''}><span>${esc(showN(x))}${grp(x)?` <small class="mut">· ${esc(grp(x))}</small>`:''}</span></label>`).join('')}</details>`}).join('')||'<p class="empty">No hay nada que coincida.</p>'}
+document.addEventListener('change',e=>{const el=e.target;if(!el||!el.dataset||!el.dataset.shw||SHOWM)return;const x=S.items.get(el.dataset.shw);if(!x)return;patch(x.id,{show:el.checked},true);
+  const g=el.closest('details');if(g){const cs=g.querySelectorAll('input[data-shw]');const s=g.querySelector('summary .mut');if(s)s.textContent=[...cs].filter(c=>c.checked).length+' de '+cs.length}});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='showQ'){const b=document.getElementById('showL');if(b)b.innerHTML=showListaHtml(e.target.value)}});
+Object.assign(A,{
+  showOn:()=>showActiva(true),
+  showOff:()=>showActiva(false),
+  showLista:()=>{if(SHOWM)return;dlg(`<h3>Qué se ve en Show mode</h3><p class="mut small" style="margin:0">Marca lo que se puede enseñar. Lo demás queda oculto mientras Show mode esté activo. Los cambios se guardan solos.</p>
+    <input type="search" id="showQ" placeholder="Busca por nombre" autocomplete="off" aria-label="Buscar"><div id="showL" class="showl">${showListaHtml('')}</div>${btns('Listo')}`,()=>render())},
+  showTodos:el=>{if(SHOWM)return;const g=el.closest('details');if(!g)return;const v=el.dataset.v==='1';g.querySelectorAll('input[data-shw]').forEach(c=>{if(c.checked!==v){c.checked=v;c.dispatchEvent(new Event('change',{bubbles:true}))}})},
+  showTog:()=>{const x=showActual();if(!x)return;const on=x.show!==true;patch(x.id,{show:on},true);render();
+    toast(on?(x.type==='capitulo'?'Este capítulo':'Esta entrada')+' se verá en Show mode.':'Ya no se verá en Show mode.')}
+});
 
 window.OTTO_X={CLS,fmtIn,marcar};
 })();
