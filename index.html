@@ -905,6 +905,10 @@ html[data-ef=bask] #ed{font-family:Baskervville,'Libre Baskerville',Georgia,seri
 body:has(#modal:not(:empty)) :is(#mpag,#shwBtn){display:none!important}
 @media(max-width:760px){#shwBtn{right:12px;bottom:calc(176px + env(safe-area-inset-bottom))}}
 #ed.folio:not(:empty)::before{content:'';float:left;width:100%;height:var(--folh,0);shape-outside:var(--folf,none);margin:0;pointer-events:none}
+
+/* Parche 1.15: con más botones, la barra de formato pasa a dos filas en ordenador en vez de esconder los últimos */
+@media(min-width:761px){.etb{flex-wrap:wrap;row-gap:2px}}
+.etb [data-v="“”"],.etb [data-v="‘’"]{font-family:Georgia,serif;font-size:19px}
 </style>
 </head>
 <body>
@@ -1104,7 +1108,7 @@ function rLeer(L){const caps=capsOf(L.id).filter(c=>escsOf(c.id).some(e=>strip(e
   return `<div class="lector" style="--fs:${fs}px"><div class="lbar"><button class="btn sm" data-act="irCuaderno" aria-label="Volver al cuaderno">‹</button><button class="btn sm" data-act="lIndice" aria-expanded="${!!V.lIndice}">Índice</button><span class="sp mut small" style="text-align:center">${esc(L.titulo)} · ${i+1} de ${caps.length}</span><button class="btn sm" data-act="lPag" title="Vista de páginas, como el PDF">Páginas</button><button class="btn sm" data-act="lfs" data-d="-1" aria-label="Letra más pequeña">A−</button><button class="btn sm" data-act="lfs" data-d="1" aria-label="Letra más grande">A+</button></div>${V.lIndice?`<nav class="lidx list">${caps.map(x=>`<button class="item" data-act="lcap" data-id="${esc(x.id)}" aria-current="${x.id===c.id}">${esc(x.titulo||'Capítulo')}</button>`).join('')}</nav>`:''}<article class="libro">${ORN}<h2>${esc(c.titulo||'Capítulo')}</h2>${escsOf(c.id).filter(e=>strip(e.texto).trim()).map((e,k)=>(k?'<p class="lsep" aria-hidden="true">⁂</p>':'')+`<div class="ltexto">${clean(e.texto)}</div>`).join('')}<div class="lnav">${i?`<button class="btn" data-act="lcap" data-id="${esc(caps[i-1].id)}">‹ Anterior</button>`:'<span></span>'}${i<caps.length-1?`<button class="btn pri" data-act="lcap" data-id="${esc(caps[i+1].id)}">${esc(caps[i+1].titulo||'Siguiente')} ›</button>`:'<span class="mut small">Fin de lo escrito</span>'}</div></article></div>`}
 
 /* ---------- herramientas del editor ---------- */
-const ETB=`<div class="etb" role="toolbar" aria-label="Formato">${[['eCmd','bold','<b>N</b>','Negrita'],['eCmd','italic','<i style="font-family:Georgia,serif">K</i>','Cursiva'],['eCmd','underline','<u>S</u>','Subrayado'],['eCmd','strikeThrough','<s>abc</s>','Tachado'],['eCase','up','AA','Mayúsculas'],['eCase','lo','aa','Minúsculas'],['eKc','','◈','Concepto clave'],['eMark','','<span class="hl">R</span>','Resaltar'],['|'],['eBlock','h2','Título','Título'],['eBlock','blockquote','Cita','Cita aparte'],['eBlock','p','Párrafo','Texto normal'],['eCenter','','≡','Centrar'],['|'],['eIns','raya','—','Raya de diálogo'],['eIns','comillas','« »','Comillas'],['eIns','sep','⁂','Separador de escena'],['|'],['eCmd','undo','↶','Deshacer'],['eCmd','redo','↷','Rehacer'],['|'],['eFs','-1','A−','Letra más pequeña'],['eFs','1','A+','Letra más grande'],['eFf','','Aa','Cambiar la tipografía']].map(b=>b[0]==='|'?'<span class="etsep"></span>':`<button class="btn sm ghost" data-act="${b[0]}" data-v="${b[1]}" title="${b[3]}" aria-label="${b[3]}">${b[2]}</button>`).join('')}</div>`;
+const ETB=`<div class="etb" role="toolbar" aria-label="Formato">${[['eCmd','bold','<b>N</b>','Negrita'],['eCmd','italic','<i style="font-family:Georgia,serif">K</i>','Cursiva'],['eCmd','underline','<u>S</u>','Subrayado'],['eCmd','strikeThrough','<s>abc</s>','Tachado'],['eCase','up','AA','Mayúsculas'],['eCase','lo','aa','Minúsculas'],['eKc','','◈','Concepto clave'],['eMark','','<span class="hl">R</span>','Resaltar'],['|'],['eBlock','h2','Título','Título'],['eBlock','blockquote','Cita','Cita aparte'],['eBlock','p','Párrafo','Texto normal'],['eCenter','','≡','Centrar'],['|'],['eIns','raya','—','Raya de diálogo'],['ePar','«»','« »','Comillas españolas'],['ePar','“”','“ ”','Comillas dobles'],['ePar','‘’','‘ ’','Comillas simples'],['ePar','()','( )','Paréntesis'],['ePar','[]','[ ]','Corchetes'],['ePar','{}','{ }','Llaves'],['eIns','sep','⁂','Separador de escena'],['|'],['eCmd','undo','↶','Deshacer'],['eCmd','redo','↷','Rehacer'],['|'],['eFs','-1','A−','Letra más pequeña'],['eFs','1','A+','Letra más grande'],['eFf','','Aa','Cambiar la tipografía']].map(b=>b[0]==='|'?'<span class="etsep"></span>':`<button class="btn sm ghost" data-act="${b[0]}" data-v="${b[1]}" title="${b[3]}" aria-label="${b[3]}">${b[2]}</button>`).join('')}</div>`;
 document.addEventListener('mousedown',e=>{if(e.target.closest('.etb'))e.preventDefault()});
 function edSel(){const ed=$('#ed'),s=getSelection();if(!ed)return null;if(!s.rangeCount||!ed.contains(s.anchorNode)){ed.focus();return null}return s}
 function edBlock(){const s=getSelection(),ed=$('#ed');if(!s.rangeCount)return null;let n=s.anchorNode;while(n&&n!==ed){if(n.nodeType===1&&/^(P|DIV|H2|H3|BLOCKQUOTE)$/.test(n.tagName))return n;n=n.parentNode}return null}
@@ -1991,7 +1995,7 @@ const ICO=k=>{const d=ICOD[k];if(!d)return '';const [vb,b]=Array.isArray(d)?d:['
 
 try{const x=JSON.parse(localStorage.getItem('otto-x')||'{}');if(x.gz)V.gz=x.gz;if(x.cls)V.cls=x.cls}catch(e){}
 const saveX=()=>{saveV();try{localStorage.setItem('otto-x',JSON.stringify({gz:V.gz||{},cls:V.cls||{}}))}catch(e){}};
-const OTTO_VER='1.14 · 19 de diciembre de 2026';
+const OTTO_VER='1.15 · 19 de diciembre de 2026';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- nombres de secciones ---------- */
@@ -3046,6 +3050,19 @@ A.eFf=()=>{const k=document.documentElement.dataset.ef||'',i=EFONTS.findIndex(f=
   try{localStorage.setItem('otto-ef',n[0])}catch(e){}efAplica();toast('Tipografía: '+n[1])};
 {const _r=render;render=function(){_r.apply(this,arguments);efAplica()}}
 efAplica();
+
+/* Parche 1.15: botones de comillas, paréntesis, corchetes y llaves. Con texto seleccionado lo rodean (sin perder cursivas ni párrafos);
+   sin selección, ponen la pareja y dejan el cursor en medio. */
+A.ePar=el=>{const ed=document.getElementById('ed');if(!ed||ed.getAttribute('contenteditable')!=='true')return;const [a,b]=[...el.dataset.v];edSel();const s=getSelection();if(!s.rangeCount)return;
+  const r=s.getRangeAt(0).cloneRange(),ir=(n,o)=>{const q=document.createRange();q.setStart(n,o);q.collapse(true);s.removeAllRanges();s.addRange(q)};
+  if(r.collapsed||!s.toString().trim()){insText(a+b);s.modify('move','backward','character');edDone();return}
+  /* al hacer doble clic en Windows se selecciona también el espacio de detrás: se deja fuera */
+  while(r.endContainer.nodeType===3&&r.endOffset>0&&(r.endContainer!==r.startContainer||r.endOffset>r.startOffset+1)&&/\s/.test(r.endContainer.data[r.endOffset-1]))r.setEnd(r.endContainer,r.endOffset-1);
+  while(r.startContainer.nodeType===3&&r.startOffset<r.startContainer.length&&(r.endContainer!==r.startContainer||r.startOffset<r.endOffset-1)&&/\s/.test(r.startContainer.data[r.startOffset]))r.setStart(r.startContainer,r.startOffset+1);
+  /* si la selección acaba al principio del párrafo siguiente (triple clic), el cierre va al final del último texto seleccionado */
+  if(r.endContainer.nodeType===1||r.endOffset===0){const w=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT);let n,u=null;while(n=w.nextNode()){if(r.comparePoint(n,0)>0||(n===r.endContainer&&r.endOffset===0))break;if(n.length&&r.comparePoint(n,n.length)===0)u=n}if(u)r.setEnd(u,u.length)}
+  const sn=r.startContainer,so=r.startOffset;ir(r.endContainer,r.endOffset);insText(b);const fin=getSelection().getRangeAt(0).cloneRange();
+  ir(sn,so);insText(a);s.removeAllRanges();s.addRange(fin);edDone()};
 
 window.OTTO_X={CLS,fmtIn,marcar};
 })();
