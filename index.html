@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="Taller de Otto">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@300;400;500;600&family=Forum&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;1,7..72,300;1,7..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@300;400;500;600&family=Forum&family=Baskervville:ital,wght@0,400..700;1,400..700&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;1,7..72,300;1,7..72,400&display=swap" rel="stylesheet">
 <style>
 /* El Taller de Otto: taller de escritura local, sin conexión con ninguna IA.
    COLOUR and TYPE: noche azulada + oro viejo + verde profundo; Cormorant para títulos, Literata para el texto, Figtree para la interfaz
@@ -892,6 +892,19 @@ body.showm #shwBtn,body.showm #eclBtn,body.showm #eclBox{display:none!important}
 .showall{margin:6px 0 4px;gap:6px}
 .showit{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px;margin:0!important;padding:4px 2px;font-size:15px;line-height:1.3;cursor:pointer}
 .showit input{margin-top:2px;width:18px;height:18px;flex:none;accent-color:var(--gold)}
+
+/* Parche 1.14 */
+@media(min-width:761px){body.sin-nav[data-sec=escribir] #app{grid-template-columns:minmax(0,1fr)!important}body.sin-nav[data-sec=escribir] #nav{display:none!important}}
+.folfmt{font-size:12.5px;min-height:0;padding:4px 10px;margin-top:-4px}
+.folpre{position:absolute;z-index:0;display:flex;flex-direction:column;justify-content:flex-end;font:400 var(--pfs)/var(--plh) var(--pff);color:#1d1b18;pointer-events:none;overflow:hidden}
+.folpre .pcap{margin:0!important;padding:0 0 2.2em!important;opacity:.8}
+.folant{text-align:center;font:italic 12px Figtree,sans-serif;color:#9a8c76;padding-bottom:.6em;border-bottom:1px dashed #d8ccb6;margin-bottom:.4em}
+@media(min-width:1101px){.write{grid-template-columns:252px minmax(0,1fr) 252px}.side .ptabs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px}}
+html[data-ef=bask] #ed{font-family:Baskervville,'Libre Baskerville',Georgia,serif!important;font-weight:400!important;letter-spacing:.005em}
+[data-act=eFf][data-ef=bask]{font-family:Baskervville,Georgia,serif}
+body:has(#modal:not(:empty)) :is(#mpag,#shwBtn){display:none!important}
+@media(max-width:760px){#shwBtn{right:12px;bottom:calc(176px + env(safe-area-inset-bottom))}}
+#ed.folio:not(:empty)::before{content:'';float:left;width:100%;height:var(--folh,0);shape-outside:var(--folf,none);margin:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1091,7 +1104,7 @@ function rLeer(L){const caps=capsOf(L.id).filter(c=>escsOf(c.id).some(e=>strip(e
   return `<div class="lector" style="--fs:${fs}px"><div class="lbar"><button class="btn sm" data-act="irCuaderno" aria-label="Volver al cuaderno">‹</button><button class="btn sm" data-act="lIndice" aria-expanded="${!!V.lIndice}">Índice</button><span class="sp mut small" style="text-align:center">${esc(L.titulo)} · ${i+1} de ${caps.length}</span><button class="btn sm" data-act="lPag" title="Vista de páginas, como el PDF">Páginas</button><button class="btn sm" data-act="lfs" data-d="-1" aria-label="Letra más pequeña">A−</button><button class="btn sm" data-act="lfs" data-d="1" aria-label="Letra más grande">A+</button></div>${V.lIndice?`<nav class="lidx list">${caps.map(x=>`<button class="item" data-act="lcap" data-id="${esc(x.id)}" aria-current="${x.id===c.id}">${esc(x.titulo||'Capítulo')}</button>`).join('')}</nav>`:''}<article class="libro">${ORN}<h2>${esc(c.titulo||'Capítulo')}</h2>${escsOf(c.id).filter(e=>strip(e.texto).trim()).map((e,k)=>(k?'<p class="lsep" aria-hidden="true">⁂</p>':'')+`<div class="ltexto">${clean(e.texto)}</div>`).join('')}<div class="lnav">${i?`<button class="btn" data-act="lcap" data-id="${esc(caps[i-1].id)}">‹ Anterior</button>`:'<span></span>'}${i<caps.length-1?`<button class="btn pri" data-act="lcap" data-id="${esc(caps[i+1].id)}">${esc(caps[i+1].titulo||'Siguiente')} ›</button>`:'<span class="mut small">Fin de lo escrito</span>'}</div></article></div>`}
 
 /* ---------- herramientas del editor ---------- */
-const ETB=`<div class="etb" role="toolbar" aria-label="Formato">${[['eCmd','bold','<b>N</b>','Negrita'],['eCmd','italic','<i style="font-family:Georgia,serif">K</i>','Cursiva'],['eCmd','underline','<u>S</u>','Subrayado'],['eCmd','strikeThrough','<s>abc</s>','Tachado'],['eCase','up','AA','Mayúsculas'],['eCase','lo','aa','Minúsculas'],['eKc','','◈','Concepto clave'],['eMark','','<span class="hl">R</span>','Resaltar'],['|'],['eBlock','h2','Título','Título'],['eBlock','blockquote','Cita','Cita aparte'],['eBlock','p','Párrafo','Texto normal'],['eCenter','','≡','Centrar'],['|'],['eIns','raya','—','Raya de diálogo'],['eIns','comillas','« »','Comillas'],['eIns','sep','⁂','Separador de escena'],['|'],['eCmd','undo','↶','Deshacer'],['eCmd','redo','↷','Rehacer'],['|'],['eFs','-1','A−','Letra más pequeña'],['eFs','1','A+','Letra más grande']].map(b=>b[0]==='|'?'<span class="etsep"></span>':`<button class="btn sm ghost" data-act="${b[0]}" data-v="${b[1]}" title="${b[3]}" aria-label="${b[3]}">${b[2]}</button>`).join('')}</div>`;
+const ETB=`<div class="etb" role="toolbar" aria-label="Formato">${[['eCmd','bold','<b>N</b>','Negrita'],['eCmd','italic','<i style="font-family:Georgia,serif">K</i>','Cursiva'],['eCmd','underline','<u>S</u>','Subrayado'],['eCmd','strikeThrough','<s>abc</s>','Tachado'],['eCase','up','AA','Mayúsculas'],['eCase','lo','aa','Minúsculas'],['eKc','','◈','Concepto clave'],['eMark','','<span class="hl">R</span>','Resaltar'],['|'],['eBlock','h2','Título','Título'],['eBlock','blockquote','Cita','Cita aparte'],['eBlock','p','Párrafo','Texto normal'],['eCenter','','≡','Centrar'],['|'],['eIns','raya','—','Raya de diálogo'],['eIns','comillas','« »','Comillas'],['eIns','sep','⁂','Separador de escena'],['|'],['eCmd','undo','↶','Deshacer'],['eCmd','redo','↷','Rehacer'],['|'],['eFs','-1','A−','Letra más pequeña'],['eFs','1','A+','Letra más grande'],['eFf','','Aa','Cambiar la tipografía']].map(b=>b[0]==='|'?'<span class="etsep"></span>':`<button class="btn sm ghost" data-act="${b[0]}" data-v="${b[1]}" title="${b[3]}" aria-label="${b[3]}">${b[2]}</button>`).join('')}</div>`;
 document.addEventListener('mousedown',e=>{if(e.target.closest('.etb'))e.preventDefault()});
 function edSel(){const ed=$('#ed'),s=getSelection();if(!ed)return null;if(!s.rangeCount||!ed.contains(s.anchorNode)){ed.focus();return null}return s}
 function edBlock(){const s=getSelection(),ed=$('#ed');if(!s.rangeCount)return null;let n=s.anchorNode;while(n&&n!==ed){if(n.nodeType===1&&/^(P|DIV|H2|H3|BLOCKQUOTE)$/.test(n.tagName))return n;n=n.parentNode}return null}
@@ -1305,7 +1318,7 @@ function rEscribir(L){
     const es=escsOf(c.id),solo=es.length===1;
     tree+=`<div class="cap${solo?' solo':''}">${solo?`<button class="esc capbtn" data-act="abrir" data-id="${esc(es[0].id)}" aria-current="${es[0].id===V.escena}">${capT(c.titulo)}</button>`:`<span class="sp">${capT(c.titulo)}</span>`}<button class="btn sm ghost capadd" data-act="addEsc" data-cap="${esc(c.id)}" aria-label="Nueva escena en ${esc(c.titulo||'este capítulo')}" title="Nueva escena">＋</button></div>`+(solo?'':es.map(s=>`<button class="esc" data-act="abrir" data-id="${esc(s.id)}" aria-current="${s.id===V.escena}">${esc(s.titulo||'Escena sin título')}</button>`).join(''))});
   const t=`<nav class="tree" aria-label="Capítulos"><div class="row" style="margin:0 6px 8px"><span class="sp"></span><button class="btn sm only-m" data-act="arbol">Cerrar</button></div>${tree||'<p class="empty">Aún no hay capítulos.</p>'}<button class="btn sm" style="margin:12px 6px" data-act="addCap">＋ Capítulo</button></nav>`;
-  const paper=e?`<section class="paper"><div class="bar hide-foco"><button class="btn sm only-m" data-act="arbol">Capítulos</button><button class="btn sm ghost" data-act="escNav" data-d="-1" aria-label="Escena anterior">‹</button><span class="sp mut small">${esc((get(e.capituloId)||{}).titulo||'')}</span><button class="btn sm ghost" data-act="escNav" data-d="1" aria-label="Escena siguiente">›</button><button class="btn sm hide-m" data-act="buscarEd" aria-pressed="${!!V.bus}">Buscar</button><button class="btn sm only-t hide-m" data-act="panel">Consultar</button><button class="btn sm only-d" data-act="sinPanel" aria-pressed="${!V.sinPanel}" title="${V.sinPanel?'Mostrar':'Ocultar'} el panel de consulta" aria-label="${V.sinPanel?'Mostrar':'Ocultar'} el panel de consulta" style="min-width:36px;justify-content:center;font-size:18px;line-height:1">${V.sinPanel?'‹':'›'}</button><button class="btn sm hide-m" data-act="folioT" aria-pressed="${!!V.folio}" title="Ver la escena como páginas del libro">Folio</button><button class="btn sm hide-m" data-act="foco">Concentración</button><button class="btn sm hide-m" data-act="irLeer">Leer</button><button class="btn sm" data-act="edMas" data-id="${esc(e.id)}" aria-label="Más opciones" title="Más opciones">···</button></div>${V.foco?`<div class="bar"><span class="sp"></span><button class="btn sm" data-act="foco">Salir de concentración</button></div><div class="foco-emb">${embImg((mundo()||{}).embConc)}</div>`:''}${V.foco?'':ETB}${V.bus&&!V.foco?`<div class="busq"><input id="bq" placeholder="Buscar" value="${esc(V.bq||'')}" aria-label="Buscar en la escena"><input id="brq" placeholder="Reemplazar por" aria-label="Reemplazar por"><button class="btn sm" data-act="bSig">Siguiente</button><button class="btn sm" data-act="bTodo">Reemplazar todo</button></div>`:''}<input class="ttl" data-id="${esc(e.id)}" data-f="titulo" value="${esc(e.titulo)}" placeholder="Título de la escena" aria-label="Título de la escena">${V.folio?'<div class="folwrap"><div class="folcnt mut small" id="folcnt"></div><div class="folbox"><div id="folsheet" class="folsheet"><div id="folbr" class="folbr" aria-hidden="true"></div>':''}<div id="ed" class="${V.folio?'folio':''}" style="--efs:${V.efs||18}px" data-id="${esc(e.id)}" contenteditable="true" spellcheck="true" lang="es" data-ph="Empieza a escribir…" aria-label="Texto de la escena"></div>${V.folio?'</div></div></div>':''}<div class="wc" id="wc"></div></section>`
+  const paper=e?`<section class="paper"><div class="bar hide-foco"><button class="btn sm hide-m navT" data-act="navT" style="min-width:36px;justify-content:center;font-size:18px;line-height:1">‹</button><button class="btn sm only-m" data-act="arbol">Capítulos</button><button class="btn sm ghost" data-act="escNav" data-d="-1" aria-label="Escena anterior">‹</button><span class="sp mut small">${esc((get(e.capituloId)||{}).titulo||'')}</span><button class="btn sm ghost" data-act="escNav" data-d="1" aria-label="Escena siguiente">›</button><button class="btn sm hide-m" data-act="buscarEd" aria-pressed="${!!V.bus}">Buscar</button><button class="btn sm only-t hide-m" data-act="panel">Consultar</button><button class="btn sm only-d" data-act="sinPanel" aria-pressed="${!V.sinPanel}" title="${V.sinPanel?'Mostrar':'Ocultar'} el panel de consulta" aria-label="${V.sinPanel?'Mostrar':'Ocultar'} el panel de consulta" style="min-width:36px;justify-content:center;font-size:18px;line-height:1">${V.sinPanel?'‹':'›'}</button><button class="btn sm hide-m" data-act="folioT" aria-pressed="${!!V.folio}" title="Ver la escena como páginas del libro">Folio</button><button class="btn sm hide-m" data-act="foco">Concentración</button><button class="btn sm hide-m" data-act="irLeer">Leer</button><button class="btn sm" data-act="edMas" data-id="${esc(e.id)}" aria-label="Más opciones" title="Más opciones">···</button></div>${V.foco?`<div class="bar"><span class="sp"></span><button class="btn sm" data-act="foco">Salir de concentración</button></div><div class="foco-emb">${embImg((mundo()||{}).embConc)}</div>`:''}${V.foco?'':ETB}${V.bus&&!V.foco?`<div class="busq"><input id="bq" placeholder="Buscar" value="${esc(V.bq||'')}" aria-label="Buscar en la escena"><input id="brq" placeholder="Reemplazar por" aria-label="Reemplazar por"><button class="btn sm" data-act="bSig">Siguiente</button><button class="btn sm" data-act="bTodo">Reemplazar todo</button></div>`:''}<input class="ttl" data-id="${esc(e.id)}" data-f="titulo" value="${esc(e.titulo)}" placeholder="Título de la escena" aria-label="Título de la escena">${V.folio?'<div class="folwrap"><div class="folcnt mut small" id="folcnt"></div><div class="folbox"><div id="folsheet" class="folsheet"><div id="folbr" class="folbr" aria-hidden="true"></div>':''}<div id="ed" class="${V.folio?'folio':''}" style="--efs:${V.efs||18}px" data-id="${esc(e.id)}" contenteditable="true" spellcheck="true" lang="es" data-ph="Empieza a escribir…" aria-label="Texto de la escena"></div>${V.folio?'</div></div></div>':''}<div class="wc" id="wc"></div></section>`
     :`<section class="paper"><div class="bar"><button class="btn sm only-m" data-act="arbol">Capítulos</button></div><div class="welcome">${embImg((mundo()||{}).embVacio||(mundo()||{}).embMundo,'emb big')||ORN}<h2>Página en blanco</h2><p class="mut">Crea un capítulo y una escena para empezar a escribir.</p><button class="btn pri" data-act="${caps.length?'addEsc':'addCap'}" data-cap="${caps.length?esc(caps[caps.length-1].id):''}">${caps.length?'＋ Escena':'＋ Capítulo'}</button></div></section>`;
   return `<div class="write ${V.arbol?'show-tree':''} ${V.panel?'show-panel':''}">${t}${paper}<aside class="side" aria-label="Panel de consulta">${rSide(e)}</aside></div>`;
 }
@@ -1753,7 +1766,8 @@ function pgSplit(el,k){const a=el.cloneNode(true),b=el.cloneNode(true);
   cut(a,true);cut(b,false);b.classList.add('pcont');return [a,b]}
 const pgWords=el=>(el.textContent.match(/\S+/g)||[]).length;
 function pgDims(){const g=pgCfg(),P=PGS.find(p=>p[0]===g.size)||PGS[4];const W=Math.round(P[2]*MM),H=Math.round(P[3]*MM),m=Math.round((g.mar==='estrecho'?14:g.mar==='amplio'?26:20)*(P[2]>180?1.25:1)*MM);
-  return {g,P,W,H,m,Hb:H-Math.round(m*2.15),ff:g.font==='serif'?"Literata,Georgia,serif":"Figtree,system-ui,sans-serif",fs:g.pt*4/3}}
+  return {g,P,W,H,m,Hb:H-Math.round(m*2.15),ff:g.font==='bask'?"Baskervville,Georgia,serif":g.font==='serif'?"Literata,Georgia,serif":"Figtree,system-ui,sans-serif",fs:g.pt*4/3}}
+const capTit=c=>{const t=String(c.titulo||'').trim(),n=(t.match(/^(\d+)\s*[.)]/)||[])[1],b=t.replace(/^\d+\s*[.)]\s*/,'');return /^cap[ií]tulo$/i.test(b)&&n?'Capítulo '+n:/^cap[ií]tulo\b/i.test(b)?b:(t||'Capítulo')};
 async function pgBuild(L,job){const D=pgDims(),{g,W,H,m}=D;
   const caps=capsOf(L.id).filter(c=>escsOf(c.id).some(e=>strip(e.texto).trim()));
   const box=document.createElement('div');box.className='pgmeasure';box.style.cssText=`position:absolute;left:-99999px;top:0;width:${W}px`;document.body.appendChild(box);
@@ -1763,7 +1777,7 @@ async function pgBuild(L,job){const D=pgDims(),{g,W,H,m}=D;
   const over=()=>body.scrollHeight>body.clientHeight+1;
   newPage('',true);body.innerHTML=`<div class="ptitle"><div class="ptt">${esc(L.titulo)}</div></div>`;
   for(const c of caps){if(job&&job!==PGJOB){box.remove();return null}
-    newPage(c.id,true);const t=document.createElement('div');t.className='pcap';t.innerHTML=`<div class="pct">${esc(c.titulo||'Capítulo')}</div>${c.pov?`<div class="pcp">${esc(c.pov)}</div>`:''}`;body.appendChild(t);
+    newPage(c.id,true);const t=document.createElement('div');t.className='pcap';t.innerHTML=`<div class="pct">${esc(capTit(c))}</div>${c.pov?`<div class="pcp">${esc(c.pov)}</div>`:''}`;body.appendChild(t);
     const es=escsOf(c.id).filter(e=>strip(e.texto).trim());
     es.forEach((e,k)=>{const tmp=document.createElement('div');tmp.innerHTML=(k?'<p class="psep">⁂</p>':'')+clean(e.texto);
       let blocks=[...tmp.childNodes].map(n=>{if(n.nodeType===3){if(!n.nodeValue.trim())return null;const p=document.createElement('p');p.textContent=n.nodeValue;return p}return n.nodeType===1?n:null}).filter(Boolean);
@@ -1822,7 +1836,7 @@ const PGA=({
   dhintX:()=>{V.dhintOk=1;saveV();render()},
   folioT:()=>{V.folio=!V.folio;saveV();render()},
   lPag:()=>{V.lpag=!V.lpag;render();scrollTo(0,0)},
-  pgOpts:()=>{const g=pgCfg();dlg(`<h3>Letra y márgenes</h3><label>Letra<select name="font"><option value="serif"${g.font==='serif'?' selected':''}>Con remates (Literata), como un libro impreso</option><option value="sans"${g.font==='sans'?' selected':''}>Palo seco (Figtree), como en la app</option></select></label><label>Tamaño de letra<select name="pt">${[9.5,10,10.5,11,11.5,12,13].map(v=>`<option value="${v}"${+g.pt===v?' selected':''}>${String(v).replace('.',',')} pt</option>`).join('')}</select></label><label>Interlineado<select name="il">${[[1.3,'Compacto'],[1.45,'Normal'],[1.6,'Amplio']].map(([v,n])=>`<option value="${v}"${+g.il===v?' selected':''}>${n}</option>`).join('')}</select></label><label>Márgenes<select name="mar">${[['estrecho','Estrechos'],['normal','Normales'],['amplio','Amplios']].map(([v,n])=>`<option value="${v}"${g.mar===v?' selected':''}>${n}</option>`).join('')}</select></label>${btns('Aplicar')}`,o=>{V.pg={...g,font:o.font,pt:+o.pt,il:+o.il,mar:o.mar};saveV();render()})},
+  pgOpts:()=>{const g=pgCfg();dlg(`<h3>Letra y márgenes</h3><label>Letra<select name="font"><option value="serif"${g.font==='serif'?' selected':''}>Con remates (Literata), como un libro impreso</option><option value="bask"${g.font==='bask'?' selected':''}>Baskervville, clásica de novela</option><option value="sans"${g.font==='sans'?' selected':''}>Palo seco (Figtree), como en la app</option></select></label><label>Tamaño de letra<select name="pt">${[9,9.5,10,10.5,11,11.5,12,13].map(v=>`<option value="${v}"${+g.pt===v?' selected':''}>${String(v).replace('.',',')} pt</option>`).join('')}</select></label><label>Interlineado<select name="il">${[[1.25,'De libro impreso'],[1.3,'Compacto'],[1.45,'Normal'],[1.6,'Amplio']].map(([v,n])=>`<option value="${v}"${+g.il===v?' selected':''}>${n}</option>`).join('')}</select></label><label>Márgenes<select name="mar">${[['estrecho','Estrechos'],['normal','Normales'],['amplio','Amplios']].map(([v,n])=>`<option value="${v}"${g.mar===v?' selected':''}>${n}</option>`).join('')}</select></label>${btns('Aplicar')}`,o=>{V.pg={...g,font:o.font,pt:+o.pt,il:+o.il,mar:o.mar};saveV();render()})},
   pgPrint:()=>{const g=pgCfg(),P=PGS.find(p=>p[0]===g.size)||PGS[4];let st=$('#pgPrintCss');if(!st){st=document.createElement('style');st.id='pgPrintCss';document.head.appendChild(st)}st.textContent=`@page{size:${P[2]}mm ${P[3]}mm;margin:0}`;let pa=$('#printArea');if(pa)pa.remove();pa=document.createElement('div');pa.id='printArea';document.querySelectorAll('#pgout .ppage').forEach(p=>{const c=p.cloneNode(true);c.style.transform='none';pa.appendChild(c)});if(!pa.children.length){toast('Espera a que terminen de maquetarse las páginas.');return}document.body.appendChild(pa);document.body.classList.add('printing-pages');const done=()=>{document.body.classList.remove('printing-pages');pa.remove()};addEventListener('afterprint',done,{once:true});try{print()}catch(e){done();toast('El navegador no deja imprimir desde aquí.')}}
 });
 Object.assign(A,EDA,IDA,PLA,GEA,GEN,ESA,PGA);
@@ -1977,7 +1991,7 @@ const ICO=k=>{const d=ICOD[k];if(!d)return '';const [vb,b]=Array.isArray(d)?d:['
 
 try{const x=JSON.parse(localStorage.getItem('otto-x')||'{}');if(x.gz)V.gz=x.gz;if(x.cls)V.cls=x.cls}catch(e){}
 const saveX=()=>{saveV();try{localStorage.setItem('otto-x',JSON.stringify({gz:V.gz||{},cls:V.cls||{}}))}catch(e){}};
-const OTTO_VER='1.13 · 9 de diciembre de 2026';
+const OTTO_VER='1.14 · 19 de diciembre de 2026';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- nombres de secciones ---------- */
@@ -2943,6 +2957,95 @@ Object.assign(A,{
   showTog:()=>{const x=showActual();if(!x)return;const on=x.show!==true;patch(x.id,{show:on},true);render();
     toast(on?(x.type==='capitulo'?'Este capítulo':'Esta entrada')+' se verá en Show mode.':'Ya no se verá en Show mode.')}
 });
+
+/* Parche 1.14: folio con formato de novela, tipografía del cuaderno y ocultar el menú (compartido con fuentes-zurdo) */
+/* ---------- Folio: pulsar en el blanco de la hoja pone el cursor en el texto más cercano ---------- */
+document.addEventListener('pointerdown',e=>{const ed=document.getElementById('ed');if(!ed||!ed.classList.contains('folio')||ed.contains(e.target)||ed.getAttribute('contenteditable')!=='true')return;
+  if(!e.target.closest('.folwrap,.folbox,.folsheet'))return;e.preventDefault();const r=ed.getBoundingClientRect();
+  const x=Math.min(r.right-2,Math.max(r.left+2,e.clientX)),y=Math.min(r.bottom-2,Math.max(r.top+2,e.clientY));ed.focus({preventScroll:true});
+  let rg=null;if(e.clientY<r.top||e.clientY>r.bottom){rg=document.createRange();rg.selectNodeContents(ed);rg.collapse(e.clientY<r.top)}else try{if(document.caretRangeFromPoint)rg=document.caretRangeFromPoint(x,y);else if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(p){rg=document.createRange();rg.setStart(p.offsetNode,p.offset)}}}catch(_){}
+  if(!rg||!ed.contains(rg.startContainer)){rg=document.createRange();rg.selectNodeContents(ed);rg.collapse(e.clientY<r.top+20)}
+  const sl=getSelection();sl.removeAllRanges();sl.addRange(rg)},true);
+/* ---------- formato de página desde el folio ---------- */
+PGS.push(['mm','10,8 × 17,5 cm (bolsillo inglés)',108,175],['b125','12,5 × 19 cm (bolsillo)',125,190],['n135','13,5 × 21,3 cm',135,213],['m152','15,2 × 22,9 cm (6 × 9 pulgadas)',152,229],['m1522','15,5 × 22,5 cm',155,225],['m1535','15,5 × 23,5 cm',155,235],['m1624','16,2 × 23,8 cm (tapa dura)',162,238]);
+PGS.sort((a,b)=>a[2]*a[3]-b[2]*b[3]);
+/* [clave, nombre, tamaño, pt, interlineado, márgenes, maqueta medida en un libro real, letra] */
+const PGED=[['General',[['std','Novela estándar','m1523',11,1.45,'normal',0,'bask']]],
+['Tapa dura',[['nova','Nova, tapa dura','m1624',11,1.3,'normal'],['mino','Minotauro, tapa dura','m1535',11,1.3,'normal']]],
+['Tapa blanda',[['novar','Nova, tapa blanda','m1523',11,1.3,'normal'],['minor','Minotauro, con solapas','m1523',11,1.3,'normal'],['umb','Umbriel','m1523',11,1.3,'normal'],['runas','Runas (Alianza)','m1522',11,1.3,'normal'],['puck','Puck, juvenil','n135',10.5,1.3,'normal'],['a1320','Alianza 13/20','b13',10,1.25,'normal',1]]],
+['Bolsillo',[['booket','Booket (Minotauro)','b125',9.5,1.25,'estrecho'],['giga','Gigamesh, bolsillo','b125',9.5,1.25,'estrecho']]],
+['En inglés',[['ushc','Tapa dura, 6 × 9 pulgadas','m152',11,1.3,'normal'],['usmm','Bolsillo (mass market)','mm',9.5,1.25,'estrecho']]]];
+const pgEd=k=>PGED.flatMap(x=>x[1]).find(x=>x[0]===k);
+const pgEdOk=(k,g)=>{const x=pgEd(k);return !!x&&x[2]===g.size&&x[3]===+g.pt&&x[4]===+g.il&&x[5]===g.mar&&(!x[7]||x[7]===g.font)};
+const pgEdNow=g=>pgEdOk(g.ed,g)?g.ed:pgEdOk('std',g)?'std':'';
+const pgEdNota=k=>{const x=pgEd(k);return !x?'Elige una y se rellena lo de abajo; luego puedes retocarlo.':k==='std'?'Punto medio cómodo para escribir, con más aire entre líneas que un libro impreso.':x[6]?'Tamaño, letra, interlineado y márgenes medidos en las páginas de muestra de la editorial.':'El tamaño de página es el de sus libros. La letra, el interlineado y los márgenes son aproximados: la editorial no los publica.'};
+document.addEventListener('change',e=>{const f=e.target.closest&&e.target.closest('#dlgf');if(!f||!f.querySelector('[name=ed]'))return;const q=n=>f.querySelector(`[name="${n}"]`),ed=q('ed'),n=f.querySelector('.ednota');
+  if(e.target===ed){const x=pgEd(ed.value);if(x){q('size').value=x[2];q('pt').value=String(x[3]);q('il').value=String(x[4]);q('mar').value=x[5];if(x[7])q('font').value=x[7]}}
+  else if(['size','pt','il','mar','font'].includes(e.target.name)&&!pgEdOk(ed.value,{size:q('size').value,pt:q('pt').value,il:q('il').value,mar:q('mar').value,font:q('font').value}))ed.value='';
+  n.textContent=pgEdNota(ed.value)});
+A.folFmt=()=>{const g=pgCfg(),op=(a,c)=>a.map(([v,n])=>`<option value="${v}"${String(c)===String(v)?' selected':''}>${n}</option>`).join('');
+  dlg(`<h3>Formato de página</h3><p class="mut small" style="margin:0">Es el mismo para el folio y para las páginas de «Leer». Solo cambia cómo se ve; el texto no se toca.</p>
+  <label>Como los libros de…<select name="ed"><option value="">A mi medida</option>${PGED.map(([t,a])=>`<optgroup label="${t}">${a.map(x=>{const P=PGS.find(p=>p[0]===x[2]);return `<option value="${x[0]}"${pgEdNow(g)===x[0]?' selected':''}>${x[1]} · ${String(P[2]/10).replace('.',',')} × ${String(P[3]/10).replace('.',',')} cm</option>`}).join('')}</optgroup>`).join('')}</select></label><p class="mut small ednota" style="margin:0">${pgEdNota(pgEdNow(g))}</p>
+  <label>Tamaño de página<select name="size">${op(PGS.map(p=>[p[0],p[1]]),g.size)}</select></label>
+  <label>Letra<select name="font">${op([['bask','Baskervville, clásica de novela'],['serif','Literata, de libro'],['sans','Figtree, como en la app']],g.font)}</select></label>
+  <label>Tamaño de letra<select name="pt">${op([9,9.5,10,10.5,11,11.5,12,13].map(v=>[v,String(v).replace('.',',')+' pt']),g.pt)}</select></label>
+  <label>Interlineado<select name="il">${op([[1.25,'De libro impreso'],[1.3,'Compacto'],[1.45,'Normal'],[1.6,'Amplio']],g.il)}</select></label>
+  <label>Márgenes<select name="mar">${op([['estrecho','Estrechos'],['normal','Normales'],['amplio','Amplios']],g.mar)}</select></label>
+  <label class="cchk" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" name="top"${g.top?' checked':''}> En el folio, empezar cada escena arriba de la página (sin el título del capítulo ni el final de la escena anterior)</label>${btns('Aplicar')}`,
+  o=>{V.pg={...g,ed:o.ed||'',size:o.size,font:o.font,pt:+o.pt,il:+o.il,mar:o.mar,top:!!o.top};saveV();render()})};
+const folFmtBtn=()=>{const c=document.getElementById('folcnt');if(!c||document.querySelector('.folfmt'))return;
+  const g=pgCfg(),P=PGS.find(p=>p[0]===g.size)||PGS[4],f={bask:'Baskervville',serif:'Literata',sans:'Figtree'}[g.font]||'';
+  c.insertAdjacentHTML('afterend',`<button class="btn sm ghost folfmt" data-act="folFmt" title="Cambiar el tamaño de página y de letra">${pgEdNow(g)&&pgEdNow(g)!=='std'?esc(pgEd(pgEdNow(g))[1])+' · ':''}${String(P[2]/10).replace('.',',')} × ${String(P[3]/10).replace('.',',')} cm · ${f} ${String(g.pt).replace('.',',')} pt · Cambiar</button>`)};
+{const _r=render;render=function(){_r.apply(this,arguments);folFmtBtn()}}
+/* ---------- folio: reparto en hojas. Un flotante invisible con forma (solo franjas en los huecos entre hojas) hace que las líneas
+   salten de una hoja a otra, partiendo párrafos como en un libro, sea cual sea la estructura del texto (párrafos, divs o saltos de línea) ---------- */
+folioDraw=function(){const ed=document.getElementById('ed'),br=document.getElementById('folbr'),cnt=document.getElementById('folcnt'),sh=document.getElementById('folsheet');if(!ed||!br||!V.folio||!sh)return;
+  const D=pgDims(),e=get(V.escena),I=PGINFO&&PGINFO.L===V.libro&&e?PGINFO.info[e.id]:null,off=I?Math.max(0,Math.min(I.off,D.Hb-40)):0,p0=I?I.p:null;
+  const m=D.m,H=m+D.Hb+Math.round(m*1.15),STEP=H+26,z=+sh.dataset.z||1;
+  sh.style.paddingTop=(m+off)+'px';sh.style.paddingBottom='0px';
+  const d=off+Math.max(0,ed.offsetTop-(m+off)); /* el margen de un título inicial baja el bloque entero */
+  const forma=n=>{let pts='0 0';for(let i=0;i<n;i++){const a=i*STEP+D.Hb-d,b=(i+1)*STEP-d;pts+=`,0 ${a}px,100% ${a}px,100% ${b}px,0 ${b}px`}
+    ed.style.setProperty('--folh',(n*STEP-d)+'px');ed.style.setProperty('--folf',`polygon(${pts})`)};
+  const fondo=()=>{const r=document.createRange();r.selectNodeContents(ed);const b=r.getBoundingClientRect();return b.height?(b.bottom-ed.getBoundingClientRect().top)/z:0};
+  let n=Math.max(1,+ed.dataset.np||1),np=1;
+  for(let k=0;k<8;k++){forma(n);np=Math.max(1,Math.ceil((fondo()+d-D.Hb-2)/STEP)+1);if(np<=n)break;n=np+1}
+  if(np!==n)forma(np);ed.dataset.np=np;
+  let html='';for(let i=0;i<np;i++)html+=`<div class="fpage" style="top:${i*STEP}px;height:${H}px">${p0?`<span class="fnum">${p0+i}</span>`:''}</div>`;
+  br.innerHTML=html;const total=np*STEP-26;ed.style.minHeight=Math.max(0,total-(m+d))+'px';
+  const fw=sh.parentElement;if(fw){fw.style.width=D.W*z+'px';fw.style.height=total*z+'px'}
+  if(cnt)cnt.textContent=`Esta escena: ${np} ${np===1?'página':'páginas'}`+(I?` · empieza en la pág. ${p0} de ${PGINFO.total}`:(e&&strip(e.texto).trim()?' · calculando páginas del libro…':''))};
+/* ---------- folio: qué hay en el hueco de arriba (título del capítulo o final de la escena anterior) ---------- */
+{const _fd=folioDraw;
+const CH={k:'',h:0};
+const folCapH=(c,sh)=>{const k=[c.titulo,c.pov,JSON.stringify(pgCfg()),sh.dataset.z,document.fonts?document.fonts.status:''].join('|');if(CH.k===k)return CH.h;const m=document.createElement('div');m.className='folmeasure';m.style.cssText=`position:absolute;left:-99999px;top:0;width:${pgDims().W-2*pgDims().m}px;font:400 var(--pfs)/var(--plh) var(--pff)`;
+  m.innerHTML=`<div class="pcap"><div class="pct">${esc(capTit(c))}</div>${c.pov?`<div class="pcp">${esc(c.pov)}</div>`:''}</div><p style="margin:0">x</p>`;sh.appendChild(m);const h=m.lastChild.offsetTop;m.remove();CH.k=k;CH.h=h;return h};
+folioDraw=function(){const e=get(V.escena),sh=document.getElementById('folsheet'),top=!!(V.pg&&V.pg.top);if(!e||!sh||!V.folio)return _fd.apply(this,arguments);
+  const c=get(e.capituloId)||{},sib=escsOf(e.capituloId),k=sib.findIndex(x=>x.id===e.id),first=k>=0&&!sib.slice(0,k).some(x=>strip(x.texto).trim());
+  const had=PGINFO,I=had&&had.L===V.libro?had.info[e.id]:null,o=I?I.off:0;let fake=false;
+  if(top){if(I)I.off=0}else if(first){const h=folCapH(c,sh);if(I)I.off=h;else{PGINFO={L:V.libro,total:0,info:{[e.id]:{p:null,off:h}},key:had&&had.key};fake=true}}
+  try{_fd.apply(this,arguments)}finally{if(I)I.off=o;if(fake)PGINFO=had}
+  const cnt=document.getElementById('folcnt');if(fake&&cnt)cnt.textContent=cnt.textContent.replace(/ · empieza en la pág\. null de 0/,'');
+  /* las hojas parten los párrafos igual que el libro, así que su número vale al momento; solo con «empezar arriba» manda la maqueta */
+  if(cnt){const nl=top&&I&&I.end?I.end-I.p+1:+document.getElementById('ed').dataset.np||1;cnt.textContent=cnt.textContent.replace(/^Esta escena: \d+ páginas?/,`Esta escena: ${nl} ${nl===1?'página':'páginas'} de libro`)
+    .replace(/(empieza en la pág\. )(\d+) de (\d+)/,(m,a,p,t)=>a+p+' de '+Math.max(+t,+p+nl-1))}
+  const br=document.getElementById('folbr');if(!br||top)return;const D=pgDims();
+  const off=first?folCapH(c,sh):(I?Math.max(0,Math.min(o,D.Hb-40)):0);if(!off)return;
+  br.insertAdjacentHTML('beforeend',`<div class="folpre" style="top:${D.m}px;left:${D.m}px;right:${D.m}px;height:${Math.min(off,D.Hb-40)}px">${first?`<div class="pcap"><div class="pct">${esc(capTit(c))}</div>${c.pov?`<div class="pcp">${esc(c.pov)}</div>`:''}</div>`:'<div class="folant">Aquí acaba la escena anterior</div>'}</div>`)}}
+/* ---------- ocultar la barra lateral en el cuaderno ---------- */
+const navAplica=()=>{let on=false;try{on=localStorage.getItem('otto-sinnav')==='1'}catch(e){}document.body.classList.toggle('sin-nav',on);
+  document.querySelectorAll('[data-act="navT"]').forEach(b=>{const t=on?'Mostrar el menú de la izquierda':'Ocultar el menú de la izquierda';b.title=t;b.setAttribute('aria-label',t);b.setAttribute('aria-pressed',String(!on));b.textContent=on?'›':'‹'})};
+A.navT=()=>{const on=!document.body.classList.contains('sin-nav');try{localStorage.setItem('otto-sinnav',on?'1':'0')}catch(e){}navAplica()};
+{const _r=render;render=function(){_r.apply(this,arguments);navAplica()}}
+navAplica();
+/* ---------- tipografía del cuaderno ---------- */
+const EFONTS=[['','Figtree'],['bask','Baskervville']];
+const efAplica=()=>{let k='';try{k=localStorage.getItem('otto-ef')||''}catch(e){}if(!EFONTS.some(f=>f[0]===k))k='';document.documentElement.dataset.ef=k;
+  const f=EFONTS.find(f=>f[0]===k),n=EFONTS[(EFONTS.indexOf(f)+1)%EFONTS.length];
+  document.querySelectorAll('[data-act="eFf"]').forEach(b=>{b.title=b.ariaLabel='Tipografía: '+f[1]+' (pulsa para '+n[1]+')';b.dataset.ef=k})};
+A.eFf=()=>{const k=document.documentElement.dataset.ef||'',i=EFONTS.findIndex(f=>f[0]===k),n=EFONTS[(i+1)%EFONTS.length];
+  try{localStorage.setItem('otto-ef',n[0])}catch(e){}efAplica();toast('Tipografía: '+n[1])};
+{const _r=render;render=function(){_r.apply(this,arguments);efAplica()}}
+efAplica();
 
 window.OTTO_X={CLS,fmtIn,marcar};
 })();
