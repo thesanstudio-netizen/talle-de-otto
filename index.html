@@ -3170,6 +3170,18 @@ if(!(V.pg&&V.pg.v17)){V.pg=V.pg?{...V.pg,ed:'',il:1.32,mar:'m25',san:'127',esp:'
 {const _r=render;render=function(){_r.apply(this,arguments);document.documentElement.dataset.hoja=pgCfg().papel==='blanco'?'blanca':'vieja'}}
 document.documentElement.dataset.hoja=pgCfg().papel==='blanco'?'blanca':'vieja';
 
+/* Parche 1.18: --> se convierte en flecha en el cuaderno y en cualquier campo de texto. En el cuaderno «--» ya ha pasado a raya, y algunos
+   teclados móviles la ponen solos, así que también vale «—>». Va en captura para que el guardado normal reciba ya la flecha.
+   Deshacer devuelve los signos tal como estaban. */
+{const FL=/(?:-{2,}|[—–]-*)>$/;let dentro=false;
+document.addEventListener('input',e=>{if(dentro||!/^insert(Text|CompositionText|ReplacementText)$/.test(e.inputType||''))return;const el=e.target;
+  const pon=()=>{dentro=true;try{return document.execCommand('insertText',false,'→')}catch(_){return false}finally{dentro=false}};
+  if(el.isContentEditable){const s=getSelection();if(!s.rangeCount||!s.isCollapsed)return;const n=s.anchorNode,o=s.anchorOffset;if(!n||n.nodeType!==3)return;
+    const m=n.data.slice(Math.max(0,o-6),o).match(FL);if(!m)return;const r=document.createRange();r.setStart(n,o-m[0].length);r.setEnd(n,o);s.removeAllRanges();s.addRange(r);if(!pon()){n.replaceData(o-m[0].length,m[0].length,'→');s.collapse(n,o-m[0].length+1)}return}
+  if(el.tagName!=='TEXTAREA'&&!(el.tagName==='INPUT'&&(el.type==='text'||el.type==='search')))return;
+  const o=el.selectionStart;if(o==null||o!==el.selectionEnd)return;const m=el.value.slice(Math.max(0,o-6),o).match(FL);if(!m)return;
+  el.setSelectionRange(o-m[0].length,o);if(!pon())el.setRangeText('→',o-m[0].length,o,'end')},true)}
+
 window.OTTO_X={CLS,fmtIn,marcar};
 })();
 
